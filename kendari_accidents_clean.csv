@@ -1,0 +1,905 @@
+Incident_ID,Tahun,Tanggal,Jam,Kecamatan,Accident_Type,Collision_Type,Latitude,Longitude,Accident_Severity,Casualties_Count,Hour,Light_Conditions
+KDR-0001,2023,2023-01-05,09:30,KEC. POASIA,Normal,Pedestrian,,,Minor,1,9,Daylight
+KDR-0002,2023,2023-04-15,08:30,KEC. KONDA,Normal,Rear-end,,,Minor,2,8,Daylight
+KDR-0003,2023,2023-04-13,21:40,KEC. BARUGA,Normal,Pedestrian,,,Minor,2,21,Darkness - lights lit
+KDR-0004,2023,2023-04-14,09:00,KEC. KAMBU,Hit-and-Run,Side-impact,,,Minor,1,9,Daylight
+KDR-0005,2023,2023-04-13,18:30,KEC. RANOMEETO,Normal,Pedestrian,,,Minor,2,18,Darkness - lights lit
+KDR-0006,2023,2023-04-18,17:35,KEC. POASIA,Normal,Pedestrian,,,Minor,1,17,Daylight
+KDR-0007,2023,2023-04-18,09:30,KEC. KADIA,Normal,Head-on,,,Minor,1,9,Daylight
+KDR-0008,2023,2023-04-20,00:30,KEC. WUA-WUA,Normal,Head-on,,,Minor,2,0,Darkness - lights lit
+KDR-0009,2023,2023-04-21,12:30,KEC. BARUGA,Normal,Side-impact,,,Fatal,1,12,Daylight
+KDR-0010,2023,2023-04-23,17:55,KEC. BARUGA,Hit-and-Run,Side-impact,,,Fatal,2,17,Daylight
+KDR-0011,2023,2023-04-24,11:35,KEC. WOLASI,Hit-and-Run,Side-impact,,,Minor,2,11,Daylight
+KDR-0012,2023,2023-01-06,13:30,KEC. KADIA,Normal,Pedestrian,,,Minor,1,13,Daylight
+KDR-0013,2023,2023-04-25,14:35,KEC. KONDA,Normal,Rear-end,,,Minor,3,14,Daylight
+KDR-0014,2023,2023-04-25,19:30,KEC. KADIA,Normal,Head-on,,,Minor,2,19,Darkness - lights lit
+KDR-0015,2023,2023-04-26,13:00,KEC. RANOMEETO,Normal,Side-impact,,,Fatal,1,13,Daylight
+KDR-0016,2023,2023-04-27,16:00,KEC. POASIA,Normal,Side-impact,,,Minor,3,16,Daylight
+KDR-0017,2023,2023-04-27,19:00,KEC. KONDA,Normal,Head-on,,,Fatal,2,19,Darkness - lights lit
+KDR-0018,2023,2023-04-25,17:30,KEC. NAMBO,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0019,2023,2023-04-27,18:35,KEC. NAMBO,Hit-and-Run,Pedestrian,,,Minor,1,18,Darkness - lights lit
+KDR-0020,2023,2023-04-27,16:00,KEC. BARUGA,Hit-and-Run,Rear-end,,,Minor,1,16,Daylight
+KDR-0021,2023,2023-04-30,16:45,KEC. MANDONGA,Normal,Side-impact,,,Minor,2,16,Daylight
+KDR-0022,2023,2023-04-30,12:35,KEC. KAMBU,Normal,Multi-vehicle,,,Minor,1,12,Daylight
+KDR-0023,2023,2023-01-09,17:45,KEC. RANOMEETO,Normal,Pedestrian,,,Minor,2,17,Daylight
+KDR-0024,2023,2023-05-01,10:55,KEC. ABELI,Normal,Side-impact,,,Minor,1,10,Daylight
+KDR-0025,2023,2023-04-27,10:30,KEC. KADIA,Normal,Rear-end,,,Minor,1,10,Daylight
+KDR-0026,2023,2023-05-02,13:30,KEC. KAMBU,Normal,Side-impact,,,Minor,1,13,Daylight
+KDR-0027,2023,2023-05-02,13:00,KEC. RANOMEETO,Normal,Multi-vehicle,,,Fatal,1,13,Daylight
+KDR-0028,2023,2023-05-01,23:15,KEC. WUA-WUA,Normal,Head-on,,,Minor,2,23,Darkness - lights lit
+KDR-0029,2023,2023-05-04,18:00,KEC. PUUWATU,Normal,Side-impact,,,Minor,2,18,Darkness - lights lit
+KDR-0030,2023,2023-05-03,11:30,KEC. BARUGA,Hit-and-Run,Side-impact,,,Minor,1,11,Daylight
+KDR-0031,2023,2023-05-06,13:40,KEC. KENDARI BARAT,Normal,Sideswipe,,,Minor,1,13,Daylight
+KDR-0032,2023,2023-05-04,01:00,KEC. KADIA,Normal,Side-impact,,,Minor,1,1,Darkness - lights lit
+KDR-0033,2023,2023-05-08,11:20,KEC. PUUWATU,Normal,Side-impact,,,Minor,2,11,Daylight
+KDR-0034,2023,2023-01-11,14:30,KEC. PUUWATU,Normal,Pedestrian,,,Minor,1,14,Daylight
+KDR-0035,2023,2023-05-08,14:00,KEC. PUUWATU,Normal,Side-impact,,,Minor,1,14,Daylight
+KDR-0036,2023,2023-05-15,19:00,KEC. RANOMEETO,Normal,Rear-end,,,Minor,1,19,Darkness - lights lit
+KDR-0037,2023,2023-05-18,17:30,KEC. POASIA,Normal,Pedestrian,,,Minor,1,17,Daylight
+KDR-0038,2023,2023-05-16,11:43,KEC. BARUGA,Normal,Side-impact,,,Minor,2,11,Daylight
+KDR-0039,2023,2023-05-19,17:00,KEC. KENDARI BARAT,Hit-and-Run,Head-on,,,Minor,1,17,Daylight
+KDR-0040,2023,2023-05-19,19:20,KEC. PUUWATU,Normal,Pedestrian,,,Minor,1,19,Darkness - lights lit
+KDR-0041,2023,2023-05-19,19:30,KEC. RANOMEETO,Normal,Head-on,,,Minor,2,19,Darkness - lights lit
+KDR-0042,2023,2023-05-20,12:30,KEC. KENDARI,Normal,Side-impact,,,Fatal,3,12,Daylight
+KDR-0043,2023,2023-05-19,15:50,KEC. MANDONGA,Normal,Side-impact,,,Minor,3,15,Daylight
+KDR-0044,2023,2023-05-23,12:30,KEC. BARUGA,Normal,Rear-end,,,Minor,1,12,Daylight
+KDR-0045,2023,2023-01-15,23:00,KEC. RANOMEETO,Hit-and-Run,Head-on,,,Minor,2,23,Darkness - lights lit
+KDR-0046,2023,2023-05-21,15:50,KEC. WAWONII BARAT,Normal,Side-impact,,,Minor,2,15,Daylight
+KDR-0047,2023,2023-05-24,23:00,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,23,Darkness - lights lit
+KDR-0048,2023,2023-05-25,16:00,KEC. KENDARI BARAT,Normal,Rear-end,,,Minor,2,16,Daylight
+KDR-0049,2023,2023-05-29,07:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,2,7,Daylight
+KDR-0050,2023,2023-05-29,07:30,KEC. BARUGA,Normal,Side-impact,,,Minor,1,7,Daylight
+KDR-0051,2023,2023-05-29,07:32,KEC. RANOMEETO,Normal,Rear-end,,,Minor,1,7,Daylight
+KDR-0052,2023,2023-05-28,02:30,KEC. PUUWATU,Normal,Rear-end,,,Minor,4,2,Darkness - lights lit
+KDR-0053,2023,2023-05-30,09:25,KEC. ABELI,Normal,Side-impact,,,Minor,1,9,Daylight
+KDR-0054,2023,2023-05-30,14:15,KEC. NAMBO,Normal,Side-impact,,,Minor,1,14,Daylight
+KDR-0055,2023,2023-05-31,18:00,KEC. KONDA,Hit-and-Run,Pedestrian,,,Minor,1,18,Darkness - lights lit
+KDR-0056,2023,2023-01-16,11:30,KEC. KADIA,Normal,Rear-end,,,Minor,1,11,Daylight
+KDR-0057,2023,2023-05-29,18:10,KEC. WUA-WUA,Normal,Rear-end,,,Fatal,1,18,Darkness - lights lit
+KDR-0058,2023,2023-06-01,10:59,KEC. POASIA,Normal,Side-impact,,,Minor,1,10,Daylight
+KDR-0059,2023,2023-06-04,04:00,KEC. BARUGA,Normal,Single-vehicle,,,Fatal,2,4,Darkness - lights lit
+KDR-0060,2023,2023-06-05,14:15,KEC. KADIA,Normal,Rear-end,,,Minor,1,14,Daylight
+KDR-0061,2023,2023-05-29,10:00,KEC. WUA-WUA,Hit-and-Run,Rear-end,,,Minor,1,10,Daylight
+KDR-0062,2023,2023-06-08,09:15,KEC. KADIA,Normal,Side-impact,,,Minor,1,9,Daylight
+KDR-0063,2023,2023-06-06,11:00,KEC. RANOMEETO,Normal,Head-on,,,Minor,1,11,Daylight
+KDR-0064,2023,2023-06-09,20:00,KEC. WUA-WUA,Normal,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0065,2023,2023-06-10,19:00,KEC. SOROPIA,Normal,Pedestrian,,,Minor,1,19,Darkness - lights lit
+KDR-0066,2023,2023-06-11,20:30,KEC. PUUWATU,Normal,Pedestrian,,,Minor,3,20,Darkness - lights lit
+KDR-0067,2023,2023-01-17,18:30,KEC. KENDARI,Normal,Pedestrian,,,Minor,1,18,Darkness - lights lit
+KDR-0068,2023,2023-06-12,13:00,KEC. KADIA,Normal,Side-impact,,,Minor,2,13,Daylight
+KDR-0069,2023,2023-06-14,13:30,KEC. KONDA,Normal,Sideswipe,,,Minor,1,13,Daylight
+KDR-0070,2023,2023-06-16,19:30,KEC. KONDA,Normal,Rear-end,,,Minor,1,19,Darkness - lights lit
+KDR-0071,2023,2023-06-17,20:30,KEC. PUUWATU,Normal,Side-impact,,,Minor,3,20,Darkness - lights lit
+KDR-0072,2023,2023-06-21,20:00,KEC. POASIA,Normal,Pedestrian,,,Minor,1,20,Darkness - lights lit
+KDR-0073,2023,2023-06-21,13:00,KEC. KADIA,Normal,Side-impact,,,Minor,2,13,Daylight
+KDR-0074,2023,2023-06-22,15:30,KEC. RANOMEETO,Normal,Rear-end,,,Minor,2,15,Daylight
+KDR-0075,2023,2023-06-21,21:00,KEC. KADIA,Normal,Head-on,,,Minor,1,21,Darkness - lights lit
+KDR-0076,2023,2023-06-25,13:30,KEC. RANOMEETO,Normal,Multi-vehicle,,,Fatal,1,13,Daylight
+KDR-0077,2023,2023-06-26,15:00,KEC. POASIA,Normal,Side-impact,,,Minor,1,15,Daylight
+KDR-0078,2023,2023-01-17,13:00,KEC. WUA-WUA,Normal,Sideswipe,,,Minor,2,13,Daylight
+KDR-0079,2023,2023-06-27,16:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,2,16,Daylight
+KDR-0080,2023,2023-06-28,02:00,KEC. KADIA,Normal,Side-impact,,,Minor,1,2,Darkness - lights lit
+KDR-0081,2023,2023-06-29,20:25,KEC. KENDARI BARAT,Normal,Head-on,,,Fatal,2,20,Darkness - lights lit
+KDR-0082,2023,2023-06-29,12:15,KEC. KAMBU,Normal,Side-impact,,,Minor,2,12,Daylight
+KDR-0083,2023,2023-06-27,09:00,KEC. KADIA,Normal,Side-impact,,,Minor,1,9,Daylight
+KDR-0084,2023,2023-06-28,16:10,KEC. ABELI,Normal,Head-on,,,Fatal,1,16,Daylight
+KDR-0085,2023,2023-06-28,21:10,KEC. PUUWATU,Normal,Rear-end,,,Minor,1,21,Darkness - lights lit
+KDR-0086,2023,2023-07-01,09:10,KEC. WUA-WUA,Normal,Side-impact,,,Fatal,1,9,Daylight
+KDR-0087,2023,2023-06-30,09:00,KEC. PUUWATU,Hit-and-Run,Side-impact,,,Minor,1,9,Daylight
+KDR-0088,2023,2023-06-30,04:15,KEC. PUUWATU,Normal,Head-on,,,Minor,4,4,Darkness - lights lit
+KDR-0089,2023,2023-01-20,10:00,KEC. KAMBU,Hit-and-Run,Side-impact,,,Minor,2,10,Daylight
+KDR-0090,2023,2023-07-03,00:30,KEC. MANDONGA,Normal,Rear-end,,,Fatal,4,0,Darkness - lights lit
+KDR-0091,2023,2023-07-03,07:30,KEC. PUUWATU,Normal,Head-on,,,Fatal,1,7,Daylight
+KDR-0092,2023,2023-07-03,17:00,KEC. KADIA,Normal,Side-impact,,,Minor,2,17,Daylight
+KDR-0093,2023,2023-07-04,07:30,KEC. WUA-WUA,Normal,Head-on,,,Minor,1,7,Daylight
+KDR-0094,2023,2023-07-03,22:48,KEC. LALONGGASU MEETO,Normal,Rear-end,,,Minor,2,22,Darkness - lights lit
+KDR-0095,2023,2023-07-05,02:23,KEC. MANDONGA,Hit-and-Run,Side-impact,,,Minor,1,2,Darkness - lights lit
+KDR-0096,2023,2023-07-07,16:30,KEC. BARUGA,Normal,Rear-end,,,Minor,1,16,Daylight
+KDR-0097,2023,2023-07-09,11:00,KEC. PUUWATU,Normal,Pedestrian,,,Minor,1,11,Daylight
+KDR-0098,2023,2023-07-09,23:10,KEC. RANOMEETO,Normal,Rear-end,,,Minor,1,23,Darkness - lights lit
+KDR-0099,2023,2023-07-11,21:00,KEC. ABELI,Normal,Side-impact,,,Minor,4,21,Darkness - lights lit
+KDR-0100,2023,2023-01-20,01:30,KEC. ABELI,Normal,Side-impact,,,Minor,1,1,Darkness - lights lit
+KDR-0101,2023,2023-07-11,17:00,KEC. KAMBU,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0102,2023,2023-07-11,11:30,KEC. RANOMEETO,Normal,Side-impact,,,Minor,2,11,Daylight
+KDR-0103,2023,2023-07-14,15:20,KEC. KENDARI,Normal,Pedestrian,,,Minor,1,15,Daylight
+KDR-0104,2023,2023-07-11,09:00,KEC. BARUGA,Normal,Side-impact,,,Minor,4,9,Daylight
+KDR-0105,2023,2023-07-15,20:00,KEC. POASIA,Normal,Rear-end,,,Minor,4,20,Darkness - lights lit
+KDR-0106,2023,2023-07-15,23:15,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,2,23,Darkness - lights lit
+KDR-0107,2023,2023-07-20,08:30,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,8,Daylight
+KDR-0108,2023,2023-07-21,00:15,KEC. BARUGA,Normal,Head-on,,,Minor,2,0,Darkness - lights lit
+KDR-0109,2023,2023-07-21,07:40,KEC. BARUGA,Normal,Side-impact,,,Minor,2,7,Daylight
+KDR-0110,2023,2023-07-22,22:00,KEC. NAMBO,Normal,Pedestrian,,,Minor,1,22,Darkness - lights lit
+KDR-0111,2023,2023-01-23,22:00,KEC. MANDONGA,Hit-and-Run,Pedestrian,,,Minor,1,22,Darkness - lights lit
+KDR-0112,2023,2023-07-23,11:30,KEC. POASIA,Hit-and-Run,Rear-end,,,Fatal,1,11,Daylight
+KDR-0113,2023,2023-07-23,00:30,KEC. ABELI,Normal,Rear-end,,,Minor,1,0,Darkness - lights lit
+KDR-0114,2023,2023-07-24,13:00,KEC. KAMBU,Normal,Side-impact,,,Fatal,1,13,Daylight
+KDR-0115,2023,2023-07-24,18:00,KEC. MANDONGA,Normal,Side-impact,,,Minor,2,18,Darkness - lights lit
+KDR-0116,2023,2023-07-26,16:15,KEC. PUUWATU,Normal,Side-impact,,,Minor,1,16,Daylight
+KDR-0117,2023,2023-07-27,21:30,KEC. WUA-WUA,Normal,Pedestrian,,,Minor,1,21,Darkness - lights lit
+KDR-0118,2023,2023-07-28,20:30,KEC. WUA-WUA,Normal,Pedestrian,,,Minor,1,20,Darkness - lights lit
+KDR-0119,2023,2023-07-28,18:30,KEC. MANDONGA,Normal,Head-on,,,Minor,2,18,Darkness - lights lit
+KDR-0120,2023,2023-07-29,09:20,KEC. BARUGA,Hit-and-Run,Rear-end,,,Minor,1,9,Daylight
+KDR-0121,2023,2023-01-23,15:20,KEC. POASIA,Normal,Head-on,,,Minor,3,15,Daylight
+KDR-0122,2023,2023-07-31,07:30,KEC. PUUWATU,Normal,Side-impact,,,Minor,3,7,Daylight
+KDR-0123,2023,2023-07-31,15:00,KEC. KENDARI,Normal,Rear-end,,,Fatal,2,15,Daylight
+KDR-0124,2023,2023-07-31,15:30,KEC. WUA-WUA,Normal,Side-impact,,,Minor,1,15,Daylight
+KDR-0125,2023,2023-07-29,18:25,KEC. RANOMEETO,Normal,Rear-end,,,Fatal,3,18,Darkness - lights lit
+KDR-0126,2023,2023-08-03,07:15,KEC. MANDONGA,Normal,Sideswipe,,,Minor,1,7,Daylight
+KDR-0127,2023,2023-08-03,14:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,14,Daylight
+KDR-0128,2023,2023-08-03,11:30,KEC. WUA-WUA,Normal,Pedestrian,,,Minor,1,11,Daylight
+KDR-0129,2023,2023-08-04,03:15,KEC. KADIA,Normal,Single-vehicle,,,Fatal,2,3,Darkness - lights lit
+KDR-0130,2023,2023-08-07,09:15,KEC. KADIA,Hit-and-Run,Rear-end,,,Fatal,1,9,Daylight
+KDR-0131,2023,2023-08-07,17:30,KEC. PUUWATU,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0132,2023,2023-01-22,22:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,2,22,Darkness - lights lit
+KDR-0133,2023,2023-08-08,07:10,KEC. RANOMEETO,Normal,Side-impact,,,Minor,2,7,Daylight
+KDR-0134,2023,2023-08-10,01:20,KEC. PUUWATU,Normal,Side-impact,,,Minor,2,1,Darkness - lights lit
+KDR-0135,2023,2023-08-09,16:00,KEC. WUA-WUA,Normal,Pedestrian,,,Minor,1,16,Daylight
+KDR-0136,2023,2023-08-09,09:30,KEC. KONDA,Normal,Sideswipe,,,Minor,1,9,Daylight
+KDR-0137,2023,2023-08-12,17:30,KEC. MANDONGA,Normal,Rear-end,,,Fatal,1,17,Daylight
+KDR-0138,2023,2023-08-13,12:00,KEC. KONDA,Normal,Rear-end,,,Minor,1,12,Daylight
+KDR-0139,2023,2023-08-13,09:00,KEC. PUUWATU,Normal,Pedestrian,,,Minor,1,9,Daylight
+KDR-0140,2023,2023-08-17,17:00,KEC. KENDARI BARAT,Normal,Rear-end,,,Minor,1,17,Daylight
+KDR-0141,2023,2023-08-17,19:30,KEC. WUA-WUA,Normal,Rear-end,,,Minor,2,19,Darkness - lights lit
+KDR-0142,2023,2023-08-16,23:30,KEC. MANDONGA,Normal,Head-on,,,Minor,1,23,Darkness - lights lit
+KDR-0143,2023,2023-01-25,11:00,KEC. KAMBU,Normal,Pedestrian,,,Minor,1,11,Daylight
+KDR-0144,2023,2023-08-18,10:30,KEC. BARUGA,Hit-and-Run,Side-impact,,,Fatal,2,10,Daylight
+KDR-0145,2023,2023-08-18,19:30,KEC. KENDARI BARAT,Hit-and-Run,Pedestrian,,,Minor,1,19,Darkness - lights lit
+KDR-0146,2023,2023-08-19,15:45,KEC. POASIA,Normal,Side-impact,,,Minor,1,15,Daylight
+KDR-0147,2023,2023-08-20,09:30,KEC. SOROPIA,Normal,Pedestrian,,,Minor,1,9,Daylight
+KDR-0148,2023,2023-08-18,07:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,7,Daylight
+KDR-0149,2023,2023-08-19,19:30,KEC. KADIA,Normal,Side-impact,,,Minor,1,19,Darkness - lights lit
+KDR-0150,2023,2023-08-21,23:40,KEC. KAMBU,Normal,Side-impact,,,Minor,1,23,Darkness - lights lit
+KDR-0151,2023,2023-08-22,09:40,KEC. RANOMEETO,Normal,Side-impact,,,Minor,1,9,Daylight
+KDR-0152,2023,2023-08-23,14:30,KEC. WUA-WUA,Normal,Side-impact,,,Minor,2,14,Daylight
+KDR-0153,2023,2023-08-23,10:30,KEC. KAMBU,Normal,Side-impact,,,Minor,2,10,Daylight
+KDR-0154,2023,2023-01-26,14:00,KEC. KENDARI BARAT,Normal,Rear-end,,,Minor,2,14,Daylight
+KDR-0155,2023,2023-08-24,16:50,KEC. POASIA,Hit-and-Run,Sideswipe,,,Minor,2,16,Daylight
+KDR-0156,2023,2023-08-26,11:20,KEC. MANDONGA,Normal,Head-on,,,Minor,1,11,Daylight
+KDR-0157,2023,2023-08-29,08:10,KEC. WUA-WUA,Normal,Head-on,,,Minor,1,8,Daylight
+KDR-0158,2023,2023-08-29,16:30,KEC. NAMBO,Normal,Rear-end,,,Minor,1,16,Daylight
+KDR-0159,2023,2023-08-30,14:30,KEC. PUUWATU,Normal,Side-impact,,,Minor,2,14,Daylight
+KDR-0160,2023,2023-08-31,16:15,KEC. MANDONGA,Normal,Side-impact,,,Minor,2,16,Daylight
+KDR-0161,2023,2023-08-31,17:30,KEC. POASIA,Normal,Pedestrian,,,Minor,1,17,Daylight
+KDR-0162,2023,2023-09-01,13:00,KEC. BARUGA,Normal,Pedestrian,,,Minor,1,13,Daylight
+KDR-0163,2023,2023-09-02,14:30,KEC. BARUGA,Normal,Head-on,,,Minor,2,14,Daylight
+KDR-0164,2023,2023-09-02,16:30,KEC. RANOMEETO,Normal,Side-impact,,,Minor,1,16,Daylight
+KDR-0165,2023,2023-01-26,17:00,KEC. WUA-WUA,Normal,Pedestrian,,,Minor,2,17,Daylight
+KDR-0166,2023,2023-09-02,15:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,15,Daylight
+KDR-0167,2023,2023-09-08,01:00,KEC. BARUGA,Normal,Side-impact,,,Minor,2,1,Darkness - lights lit
+KDR-0168,2023,2023-09-08,18:30,KEC. MANDONGA,Normal,Head-on,,,Minor,1,18,Darkness - lights lit
+KDR-0169,2023,2023-09-09,18:30,KEC. ABELI,Normal,Head-on,,,Minor,3,18,Darkness - lights lit
+KDR-0170,2023,2023-09-10,09:17,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,2,9,Daylight
+KDR-0171,2023,2023-09-11,23:20,KEC. ABELI,Normal,Head-on,,,Minor,2,23,Darkness - lights lit
+KDR-0172,2023,2023-09-12,14:00,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,14,Daylight
+KDR-0173,2023,2023-09-12,10:45,KEC. KAMBU,Normal,Side-impact,,,Minor,1,10,Daylight
+KDR-0174,2023,2023-09-12,15:30,KEC. KENDARI,Normal,Rear-end,,,Minor,2,15,Daylight
+KDR-0175,2023,2023-09-10,22:00,KEC. KADIA,Normal,Side-impact,,,Minor,2,22,Darkness - lights lit
+KDR-0176,2023,2023-01-27,11:30,KEC. BARUGA,Hit-and-Run,Side-impact,,,Minor,1,11,Daylight
+KDR-0177,2023,2023-09-10,11:30,KEC. KADIA,Normal,Side-impact,,,Minor,2,11,Daylight
+KDR-0178,2023,2023-09-13,14:00,KEC. KADIA,Normal,Side-impact,,,Minor,2,14,Daylight
+KDR-0179,2023,2023-09-13,13:00,KEC. KAMBU,Normal,Rear-end,,,Minor,1,13,Daylight
+KDR-0180,2023,2023-09-16,22:00,KEC. KENDARI BARAT,Normal,Head-on,,,Minor,2,22,Darkness - lights lit
+KDR-0181,2023,2023-09-17,16:30,KEC. RANOMEETO BARAT,Normal,Head-on,,,Minor,3,16,Daylight
+KDR-0182,2023,2023-09-19,00:00,KEC. KENDARI BARAT,Normal,Head-on,,,Minor,1,0,Darkness - lights lit
+KDR-0183,2023,2023-09-18,09:30,KEC. KONDA,Normal,Side-impact,,,Minor,1,9,Daylight
+KDR-0184,2023,2023-09-17,19:25,KEC. PUUWATU,Normal,Side-impact,,,Minor,1,19,Darkness - lights lit
+KDR-0185,2023,2023-09-22,16:30,KEC. KAMBU,Normal,Head-on,,,Minor,1,16,Daylight
+KDR-0186,2023,2023-09-28,20:30,KEC. BARUGA,Normal,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0187,2023,2023-09-29,15:30,KEC. POASIA,Normal,Head-on,,,Minor,1,15,Daylight
+KDR-0188,2023,2023-09-30,14:00,KEC. PUUWATU,Normal,Sideswipe,,,Fatal,1,14,Daylight
+KDR-0189,2023,2023-10-01,09:30,KEC. POASIA,Normal,Pedestrian,,,Minor,1,9,Daylight
+KDR-0190,2023,2023-10-01,20:00,KEC. POASIA,Normal,Pedestrian,,,Minor,1,20,Darkness - lights lit
+KDR-0191,2023,2023-10-03,06:00,KEC. LALONGGASU MEETO,Normal,Side-impact,,,Minor,1,6,Daylight
+KDR-0192,2023,2023-09-29,15:00,KEC. RANOMEETO,Normal,Side-impact,,,Minor,1,15,Daylight
+KDR-0193,2023,2023-09-30,20:00,KEC. KADIA,Normal,Sideswipe,,,Minor,1,20,Darkness - lights lit
+KDR-0194,2023,2023-10-03,16:00,KEC. POASIA,Normal,Rear-end,,,Minor,2,16,Daylight
+KDR-0195,2023,2023-10-04,09:00,KEC. BARUGA,Normal,Side-impact,,,Fatal,2,9,Daylight
+KDR-0196,2023,2023-09-28,15:30,KEC. BARUGA,Normal,Pedestrian,,,Minor,1,15,Daylight
+KDR-0197,2023,2023-01-26,14:30,KEC. POASIA,Normal,Rear-end,,,Minor,1,14,Daylight
+KDR-0198,2023,2023-10-05,11:00,KEC. KONDA,Normal,Side-impact,,,Minor,1,11,Daylight
+KDR-0199,2023,2023-10-05,18:00,KEC. MANDONGA,Normal,Pedestrian,,,Minor,3,18,Darkness - lights lit
+KDR-0200,2023,2023-10-06,01:00,KEC. POASIA,Normal,Head-on,,,Minor,1,1,Darkness - lights lit
+KDR-0201,2023,2023-10-07,12:30,KEC. RANOMEETO,Normal,Side-impact,,,Minor,2,12,Daylight
+KDR-0202,2023,2023-10-08,12:30,KEC. RANOMEETO,Normal,Head-on,,,Minor,1,12,Daylight
+KDR-0203,2023,2023-10-09,19:00,KEC. MANDONGA,Normal,Side-impact,,,Minor,2,19,Darkness - lights lit
+KDR-0204,2023,2023-10-10,13:00,KEC. WAWONII UTARA,Normal,Sideswipe,,,Minor,1,13,Daylight
+KDR-0205,2023,2023-10-10,18:00,KEC. KAMBU,Hit-and-Run,Head-on,,,Minor,1,18,Darkness - lights lit
+KDR-0206,2023,2023-10-11,19:15,KEC. PUUWATU,Normal,Side-impact,,,Minor,2,19,Darkness - lights lit
+KDR-0207,2023,2023-10-09,23:20,KEC. PUUWATU,Normal,Head-on,,,Fatal,3,23,Darkness - lights lit
+KDR-0208,2023,2023-01-27,21:30,KEC. WOLASI,Normal,Head-on,,,Minor,1,21,Darkness - lights lit
+KDR-0209,2023,2023-10-13,01:00,KEC. BARUGA,Normal,Side-impact,,,Minor,1,1,Darkness - lights lit
+KDR-0210,2023,2023-10-13,13:00,KEC. WUA-WUA,Normal,Side-impact,,,Minor,2,13,Daylight
+KDR-0211,2023,2023-10-14,11:00,KEC. WUA-WUA,Normal,Side-impact,,,Minor,3,11,Daylight
+KDR-0212,2023,2023-10-14,21:30,KEC. PUUWATU,Hit-and-Run,Side-impact,,,Minor,1,21,Darkness - lights lit
+KDR-0213,2023,2023-10-16,10:00,KEC. WUA-WUA,Normal,Sideswipe,,,Serious,1,10,Daylight
+KDR-0214,2023,2023-10-17,16:30,KEC. POASIA,Normal,Head-on,,,Minor,1,16,Daylight
+KDR-0215,2023,2023-10-19,15:30,KEC. BARUGA,Normal,Head-on,,,Fatal,1,15,Daylight
+KDR-0216,2023,2023-10-19,15:00,KEC. WUA-WUA,Normal,Side-impact,,,Minor,2,15,Daylight
+KDR-0217,2023,2023-10-20,17:30,KEC. WUA-WUA,Normal,Pedestrian,,,Minor,3,17,Daylight
+KDR-0218,2023,2023-10-19,02:00,KEC. KADIA,Normal,Head-on,,,Fatal,2,2,Darkness - lights lit
+KDR-0219,2023,2023-01-29,16:30,KEC. PUUWATU,Normal,Side-impact,,,Minor,1,16,Daylight
+KDR-0220,2023,2023-10-22,01:00,KEC. KAMBU,Normal,Side-impact,,,Fatal,2,1,Darkness - lights lit
+KDR-0221,2023,2023-10-25,21:30,KEC. KENDARI BARAT,Hit-and-Run,Side-impact,,,Minor,1,21,Darkness - lights lit
+KDR-0222,2023,2023-10-25,19:00,KEC. KAMBU,Normal,Head-on,,,Minor,1,19,Darkness - lights lit
+KDR-0223,2023,2023-10-25,19:45,KEC. KAMBU,Normal,Side-impact,,,Minor,1,19,Darkness - lights lit
+KDR-0224,2023,2023-10-26,17:00,KEC. WOLASI,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0225,2023,2023-10-28,16:30,KEC. KONDA,Normal,Head-on,,,Minor,4,16,Daylight
+KDR-0226,2023,2023-10-10,05:30,KEC. MANDONGA,Hit-and-Run,Sideswipe,,,Minor,1,5,Darkness - lights lit
+KDR-0227,2023,2023-10-30,15:00,KEC. BARUGA,Hit-and-Run,Head-on,,,Minor,1,15,Daylight
+KDR-0228,2023,2023-10-30,22:20,KEC. KADIA,Normal,Side-impact,,,Minor,2,22,Darkness - lights lit
+KDR-0229,2023,2023-10-30,17:30,KEC. KENDARI,Normal,Pedestrian,,,Minor,1,17,Daylight
+KDR-0230,2023,2023-01-30,10:45,KEC. KAMBU,Hit-and-Run,Pedestrian,,,Minor,1,10,Daylight
+KDR-0231,2023,2023-10-31,02:00,KEC. MANDONGA,Normal,Head-on,,,Fatal,1,2,Darkness - lights lit
+KDR-0232,2023,2023-11-03,15:00,KEC. WAWONII SELATAN,Normal,Head-on,,,Minor,1,15,Daylight
+KDR-0233,2023,2023-11-06,12:30,KEC. WOLASI,Normal,Side-impact,,,Minor,1,12,Daylight
+KDR-0234,2023,2023-11-06,20:15,KEC. MANDONGA,Normal,Head-on,,,Minor,1,20,Darkness - lights lit
+KDR-0235,2023,2023-11-05,01:00,KEC. KENDARI BARAT,Normal,Side-impact,,,Fatal,2,1,Darkness - lights lit
+KDR-0236,2023,2023-11-04,11:30,KEC. MANDONGA,Hit-and-Run,Side-impact,,,Minor,2,11,Daylight
+KDR-0237,2023,2023-11-08,13:00,KEC. POASIA,Normal,Side-impact,,,Minor,2,13,Daylight
+KDR-0238,2023,2023-11-10,07:00,KEC. POASIA,Normal,Pedestrian,,,Fatal,1,7,Daylight
+KDR-0239,2023,2023-11-10,02:00,KEC. WUA-WUA,Normal,Side-impact,,,Minor,1,2,Darkness - lights lit
+KDR-0240,2023,2023-11-11,10:00,KEC. ABELI,Hit-and-Run,Head-on,,,Minor,1,10,Daylight
+KDR-0241,2023,2023-01-30,14:00,KEC. WOLASI,Normal,Head-on,,,Minor,2,14,Daylight
+KDR-0242,2023,2023-11-12,13:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,13,Daylight
+KDR-0243,2023,2023-11-12,16:10,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,16,Daylight
+KDR-0244,2023,2023-11-13,20:00,KEC. RANOMEETO,Hit-and-Run,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0245,2023,2023-11-15,14:40,KEC. KENDARI BARAT,Hit-and-Run,Head-on,,,Minor,1,14,Daylight
+KDR-0246,2023,2023-11-15,11:00,KEC. KAMBU,Hit-and-Run,Head-on,,,Minor,1,11,Daylight
+KDR-0247,2023,2023-11-15,11:00,KEC. MANDONGA,Normal,Head-on,,,Minor,1,11,Daylight
+KDR-0248,2023,2023-11-18,07:00,KEC. POASIA,Normal,Head-on,,,Minor,1,7,Daylight
+KDR-0249,2023,2023-11-19,14:45,KEC. BARUGA,Normal,Side-impact,,,Minor,1,14,Daylight
+KDR-0250,2023,2023-11-14,17:00,KEC. MANDONGA,Normal,Head-on,,,Minor,1,17,Daylight
+KDR-0251,2023,2023-11-24,08:00,KEC. KADIA,Normal,Head-on,,,Fatal,1,8,Daylight
+KDR-0252,2023,2023-01-31,15:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,2,15,Daylight
+KDR-0253,2023,2023-11-22,06:30,KEC. KENDARI BARAT,Normal,Pedestrian,,,Minor,1,6,Daylight
+KDR-0254,2023,2023-11-27,15:00,KEC. KADIA,Normal,Pedestrian,,,Minor,1,15,Daylight
+KDR-0255,2023,2023-11-26,02:00,KEC. PUUWATU,Normal,Rear-end,,,Fatal,3,2,Darkness - lights lit
+KDR-0256,2023,2023-11-25,23:00,KEC. RANOMEETO,Hit-and-Run,Head-on,,,Minor,1,23,Darkness - lights lit
+KDR-0257,2023,2023-11-28,22:30,KEC. KAMBU,Hit-and-Run,Rear-end,,,Minor,1,22,Darkness - lights lit
+KDR-0258,2023,2023-12-02,09:20,KEC. MANDONGA,Hit-and-Run,Pedestrian,,,Minor,1,9,Daylight
+KDR-0259,2023,2023-12-02,06:45,KEC. KONDA,Normal,Side-impact,,,Minor,2,6,Daylight
+KDR-0260,2023,2023-12-06,13:30,KEC. POASIA,Hit-and-Run,Side-impact,,,Minor,1,13,Daylight
+KDR-0261,2023,2023-12-07,10:30,KEC. KONDA,Normal,Pedestrian,,,Minor,1,10,Daylight
+KDR-0262,2023,2023-12-08,11:00,KEC. NAMBO,Normal,Head-on,,,Minor,1,11,Daylight
+KDR-0263,2023,2023-02-01,11:45,KEC. KAMBU,Normal,Pedestrian,,,Minor,1,11,Daylight
+KDR-0264,2023,2023-12-09,14:00,KEC. MANDONGA,Normal,Pedestrian,,,Minor,1,14,Daylight
+KDR-0265,2023,2023-12-09,22:30,KEC. MANDONGA,Normal,Sideswipe,,,Minor,2,22,Darkness - lights lit
+KDR-0266,2023,2023-12-06,19:20,KEC. POASIA,Normal,Pedestrian,,,Minor,1,19,Darkness - lights lit
+KDR-0267,2023,2023-12-12,15:00,KEC. MANDONGA,Normal,Side-impact,,,Minor,3,15,Daylight
+KDR-0268,2023,2023-12-12,20:00,KEC. POASIA,Normal,Side-impact,,,Minor,2,20,Darkness - lights lit
+KDR-0269,2023,2023-12-12,18:30,KEC. MANDONGA,Normal,Pedestrian,,,Minor,1,18,Darkness - lights lit
+KDR-0270,2023,2023-12-15,15:30,KEC. KAMBU,Normal,Rear-end,,,Minor,1,15,Daylight
+KDR-0271,2023,2023-12-15,18:00,KEC. KAMBU,Hit-and-Run,Rear-end,,,Fatal,3,18,Darkness - lights lit
+KDR-0272,2023,2023-12-13,09:30,KEC. WAWONII TIMUR,Normal,Rear-end,,,Minor,4,9,Daylight
+KDR-0273,2023,2023-12-16,14:30,KEC. PUUWATU,Normal,Side-impact,,,Minor,1,14,Daylight
+KDR-0274,2023,2023-02-01,21:45,KEC. KADIA,Normal,Side-impact,,,Minor,3,21,Darkness - lights lit
+KDR-0275,2023,2023-12-17,16:00,KEC. RANOMEETO,Normal,Pedestrian,,,Minor,1,16,Daylight
+KDR-0276,2023,2023-12-15,16:00,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,16,Daylight
+KDR-0277,2023,2023-12-17,19:30,KEC. BARUGA,Hit-and-Run,Pedestrian,,,Minor,1,19,Darkness - lights lit
+KDR-0278,2023,2023-12-18,11:30,KEC. KAMBU,Normal,Side-impact,,,Minor,1,11,Daylight
+KDR-0279,2023,2023-12-17,01:30,KEC. KADIA,Normal,Head-on,,,Fatal,2,1,Darkness - lights lit
+KDR-0280,2023,2023-12-19,14:00,KEC. ABELI,Normal,Head-on,,,Minor,2,14,Daylight
+KDR-0281,2023,2023-12-21,08:30,KEC. RANOMEETO,Normal,Side-impact,,,Minor,1,8,Daylight
+KDR-0282,2023,2023-12-20,04:20,KEC. PUUWATU,Normal,Side-impact,,,Fatal,2,4,Darkness - lights lit
+KDR-0283,2023,2023-12-24,13:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,13,Daylight
+KDR-0284,2023,2023-12-24,23:00,KEC. KADIA,Hit-and-Run,Side-impact,,,Minor,1,23,Darkness - lights lit
+KDR-0285,2023,2023-02-01,20:45,KEC. KAMBU,Hit-and-Run,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0286,2023,2023-12-24,00:30,KEC. BARUGA,Normal,Side-impact,,,Minor,4,0,Darkness - lights lit
+KDR-0287,2023,2023-12-26,22:00,KEC. BARUGA,Normal,Head-on,,,Minor,1,22,Darkness - lights lit
+KDR-0288,2023,2023-12-27,18:30,KEC. KENDARI BARAT,Normal,Rear-end,,,Minor,1,18,Darkness - lights lit
+KDR-0289,2023,2023-12-28,21:00,KEC. PUUWATU,Normal,Pedestrian,,,Minor,1,21,Darkness - lights lit
+KDR-0290,2023,2023-12-29,04:45,KEC. POASIA,Hit-and-Run,Pedestrian,,,Fatal,1,4,Darkness - lights lit
+KDR-0291,2023,2023-12-28,09:30,KEC. KONDA,Normal,Side-impact,,,Minor,1,9,Daylight
+KDR-0292,2023,2023-02-03,08:30,KEC. PUUWATU,Normal,Side-impact,,,Minor,1,8,Daylight
+KDR-0293,2023,2023-02-01,07:00,KEC. RANOMEETO,Normal,Side-impact,,,Minor,1,7,Daylight
+KDR-0294,2023,2023-02-03,13:30,KEC. ABELI,Normal,Side-impact,,,Minor,1,13,Daylight
+KDR-0295,2023,2023-01-02,08:15,KEC. MANDONGA,Hit-and-Run,Side-impact,,,Minor,1,8,Daylight
+KDR-0296,2023,2023-02-06,14:00,KEC. WUA-WUA,Normal,Side-impact,,,Fatal,1,14,Daylight
+KDR-0297,2023,2023-02-05,20:45,KEC. KAMBU,Hit-and-Run,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0298,2023,2023-02-10,20:00,KEC. BARUGA,Normal,Rear-end,,,Minor,1,20,Darkness - lights lit
+KDR-0299,2023,2023-02-11,17:30,KEC. KONDA,Normal,Head-on,,,Minor,1,17,Daylight
+KDR-0300,2023,2023-02-11,15:10,KEC. MANDONGA,Normal,Sideswipe,,,Minor,1,15,Daylight
+KDR-0301,2023,2023-02-12,13:30,KEC. ABELI,Normal,Side-impact,,,Minor,1,13,Daylight
+KDR-0302,2023,2023-02-13,23:45,KEC. KENDARI BARAT,Normal,Head-on,,,Fatal,2,23,Darkness - lights lit
+KDR-0303,2023,2023-02-11,20:55,KEC. KAMBU,Normal,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0304,2023,2023-02-15,12:30,KEC. KENDARI BARAT,Normal,Rear-end,,,Minor,1,12,Daylight
+KDR-0305,2023,2023-02-16,16:35,KEC. BARUGA,Normal,Side-impact,,,Minor,2,16,Daylight
+KDR-0306,2023,2023-01-02,14:30,KEC. KADIA,Normal,Side-impact,,,Fatal,4,14,Daylight
+KDR-0307,2023,2023-02-18,17:00,KEC. WUA-WUA,Hit-and-Run,Pedestrian,,,Fatal,1,17,Daylight
+KDR-0308,2023,2023-02-18,13:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,13,Daylight
+KDR-0309,2023,2023-02-17,11:05,KEC. BARUGA,Normal,Pedestrian,,,Minor,1,11,Daylight
+KDR-0310,2023,2023-02-20,18:20,KEC. POASIA,Normal,Side-impact,,,Minor,1,18,Darkness - lights lit
+KDR-0311,2023,2023-02-23,15:00,KEC. PUUWATU,Hit-and-Run,Side-impact,,,Minor,1,15,Daylight
+KDR-0312,2023,2023-02-26,11:00,KEC. RANOMEETO,Normal,Pedestrian,,,Minor,1,11,Daylight
+KDR-0313,2023,2023-02-25,19:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,2,19,Darkness - lights lit
+KDR-0314,2023,2023-02-27,16:15,KEC. KAMBU,Normal,Pedestrian,,,Minor,1,16,Daylight
+KDR-0315,2023,2023-03-01,03:45,KEC. MANDONGA,Normal,Side-impact,,,Fatal,1,3,Darkness - lights lit
+KDR-0316,2023,2023-03-02,18:30,KEC. KAMBU,Hit-and-Run,Side-impact,,,Minor,1,18,Darkness - lights lit
+KDR-0317,2023,2023-01-02,16:10,KEC. POASIA,Hit-and-Run,Side-impact,,,Minor,1,16,Daylight
+KDR-0318,2023,2023-02-28,15:00,KEC. KONDA,Normal,Head-on,,,Minor,1,15,Daylight
+KDR-0319,2023,2023-03-02,06:00,KEC. RANOMEETO,Normal,Side-impact,,,Minor,3,6,Daylight
+KDR-0320,2023,2023-03-04,07:00,KEC. KENDARI BARAT,Normal,Pedestrian,,,Fatal,1,7,Daylight
+KDR-0321,2023,2023-03-05,09:45,KEC. KADIA,Normal,Side-impact,,,Minor,2,9,Daylight
+KDR-0322,2023,2023-03-05,16:10,KEC. KONDA,Normal,Side-impact,,,Fatal,1,16,Daylight
+KDR-0323,2023,2023-03-03,17:18,KEC. PUUWATU,Normal,Pedestrian,,,Minor,1,17,Daylight
+KDR-0324,2023,2023-03-06,17:00,KEC. POASIA,Normal,Side-impact,,,Fatal,2,17,Daylight
+KDR-0325,2023,2023-03-08,08:00,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,2,8,Daylight
+KDR-0326,2023,2023-03-07,18:10,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,18,Darkness - lights lit
+KDR-0327,2023,2023-03-11,12:30,KEC. KONDA,Normal,Side-impact,,,Minor,2,12,Daylight
+KDR-0328,2023,2023-01-02,17:30,KEC. RANOMEETO,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0329,2023,2023-03-10,19:10,KEC. BARUGA,Normal,Side-impact,,,Minor,1,19,Darkness - lights lit
+KDR-0330,2023,2023-03-12,06:00,KEC. WAWONII BARAT,Normal,Head-on,,,Minor,1,6,Daylight
+KDR-0331,2023,2023-03-15,22:00,KEC. PUUWATU,Normal,Side-impact,,,Minor,1,22,Darkness - lights lit
+KDR-0332,2023,2023-03-15,20:40,KEC. KENDARI BARAT,Hit-and-Run,Pedestrian,,,Minor,1,20,Darkness - lights lit
+KDR-0333,2023,2023-03-15,20:00,KEC. WUA-WUA,Hit-and-Run,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0334,2023,2023-03-17,14:45,KEC. KENDARI BARAT,Normal,Head-on,,,Fatal,1,14,Daylight
+KDR-0335,2023,2023-03-20,04:50,KEC. MANDONGA,Hit-and-Run,Side-impact,,,Minor,1,4,Darkness - lights lit
+KDR-0336,2023,2023-03-20,10:00,KEC. RANOMEETO,Normal,Rear-end,,,Minor,1,10,Daylight
+KDR-0337,2023,2023-03-21,13:00,KEC. PUUWATU,Normal,Side-impact,,,Fatal,2,13,Daylight
+KDR-0338,2023,2023-03-24,13:00,KEC. WUA-WUA,Normal,Multi-vehicle,,,Fatal,3,13,Daylight
+KDR-0339,2023,2023-01-01,16:30,KEC. ABELI,Normal,Rear-end,,,Minor,1,16,Daylight
+KDR-0340,2023,2023-03-23,17:00,KEC. KONDA,Normal,Side-impact,,,Minor,2,17,Daylight
+KDR-0341,2023,2023-03-24,17:00,KEC. KENDARI,Normal,Multi-vehicle,,,Minor,2,17,Daylight
+KDR-0342,2023,2023-03-29,08:00,KEC. BARUGA,Normal,Pedestrian,,,Fatal,2,8,Daylight
+KDR-0343,2023,2023-03-29,17:30,KEC. RANOMEETO,Normal,Pedestrian,,,Minor,1,17,Daylight
+KDR-0344,2023,2023-03-30,06:30,KEC. KAMBU,Normal,Side-impact,,,Minor,1,6,Daylight
+KDR-0345,2023,2023-03-27,07:00,KEC. KAMBU,Hit-and-Run,Side-impact,,,Minor,1,7,Daylight
+KDR-0346,2023,2023-04-01,09:00,KEC. KADIA,Normal,Side-impact,,,Minor,1,9,Daylight
+KDR-0347,2023,2023-04-01,21:00,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,21,Darkness - lights lit
+KDR-0348,2023,2023-04-02,15:30,KEC. BARUGA,Normal,Head-on,,,Fatal,1,15,Daylight
+KDR-0349,2023,2023-04-01,05:25,KEC. KENDARI BARAT,Hit-and-Run,Head-on,,,Fatal,1,5,Darkness - lights lit
+KDR-0350,2023,2023-01-05,02:00,KEC. BARUGA,Normal,Rear-end,,,Fatal,1,2,Darkness - lights lit
+KDR-0351,2023,2023-04-03,14:30,KEC. KONDA,Normal,Head-on,,,Fatal,2,14,Daylight
+KDR-0352,2023,2023-04-03,19:15,KEC. MANDONGA,Normal,Rear-end,,,Minor,2,19,Darkness - lights lit
+KDR-0353,2023,2023-04-04,15:00,KEC. KAMBU,Normal,Side-impact,,,Minor,2,15,Daylight
+KDR-0354,2023,2023-04-04,17:58,KEC. POASIA,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0355,2023,2023-04-12,07:30,KEC. RANOMEETO,Normal,Rear-end,,,Minor,2,7,Daylight
+KDR-0356,2023,2023-04-12,08:30,KEC. BARUGA,Normal,Rear-end,,,Minor,1,8,Daylight
+KDR-0357,2023,2023-04-12,22:35,KEC. MANDONGA,Normal,Head-on,,,Minor,2,22,Darkness - lights lit
+KDR-0358,2023,2023-04-13,10:55,KEC. WUA-WUA,Normal,Side-impact,,,Minor,2,10,Daylight
+KDR-0359,2023,2023-04-13,13:35,KEC. KAMBU,Normal,Side-impact,,,Minor,2,13,Daylight
+KDR-0360,2023,2023-04-13,17:15,KEC. KENDARI BARAT,Normal,Head-on,,,Minor,2,17,Daylight
+KDR-0361,2023,2023-07-30,17:30,KEC. RANOMEETO BARAT,Normal,Side-impact,,,Fatal,1,17,Daylight
+KDR-0362,2023,2023-07-30,17:30,KEC. RANOMEETO BARAT,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0363,2024,2024-01-01,00:30,KEC. BARUGA,Normal,Head-on,,,Minor,2,0,Darkness - lights lit
+KDR-0364,2024,2024-07-01,11:25,KEC. BARUGA,Normal,Pedestrian,,,Minor,1,11,Daylight
+KDR-0365,2024,2024-06-04,13:00,KEC. RANOMEETO,Normal,Head-on,,,Minor,1,13,Daylight
+KDR-0366,2024,2024-06-04,17:30,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0367,2024,2024-06-04,17:20,KEC. POASIA,Normal,Side-impact,,,Minor,2,17,Daylight
+KDR-0368,2024,2024-05-04,12:00,KEC. ABELI,Normal,Side-impact,,,Minor,1,12,Daylight
+KDR-0369,2024,2024-11-04,20:30,KEC. PUUWATU,Hit-and-Run,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0370,2024,2024-04-13,13:00,KEC. KONDA,Normal,Side-impact,,,Fatal,3,13,Daylight
+KDR-0371,2024,2024-04-13,14:00,KEC. LANDONO,Normal,Pedestrian,,,Minor,2,14,Daylight
+KDR-0372,2024,2024-10-04,16:00,KEC. KAMBU,Normal,Side-impact,,,Minor,1,16,Daylight
+KDR-0373,2024,2024-04-15,18:30,KEC. RANOMEETO,Normal,Pedestrian,,,Minor,1,18,Darkness - lights lit
+KDR-0374,2024,2024-04-16,18:30,KEC. BARUGA,Normal,Side-impact,,,Fatal,2,18,Darkness - lights lit
+KDR-0375,2024,2024-08-01,12:30,KEC. BARUGA,Hit-and-Run,Side-impact,,,Minor,1,12,Daylight
+KDR-0376,2024,2024-04-15,18:20,KEC. WUA-WUA,Normal,Side-impact,,,Minor,1,18,Darkness - lights lit
+KDR-0377,2024,2024-04-17,10:15,KEC. KONDA,Normal,Head-on,,,Minor,1,10,Daylight
+KDR-0378,2024,2024-04-17,23:50,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,23,Darkness - lights lit
+KDR-0379,2024,2024-04-18,21:30,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,21,Darkness - lights lit
+KDR-0380,2024,2024-04-18,21:15,KEC. RANOMEETO,Normal,Head-on,,,Minor,1,21,Darkness - lights lit
+KDR-0381,2024,2024-04-22,17:20,KEC. KAMBU,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0382,2024,2024-04-22,06:00,KEC. KAMBU,Hit-and-Run,Side-impact,,,Minor,1,6,Daylight
+KDR-0383,2024,2024-04-25,16:00,KEC. BARUGA,Normal,Side-impact,,,Minor,2,16,Daylight
+KDR-0384,2024,2024-04-25,22:00,KEC. KAMBU,Normal,Side-impact,,,Minor,1,22,Darkness - lights lit
+KDR-0385,2024,2024-04-25,09:00,KEC. RANOMEETO,Hit-and-Run,Head-on,,,Minor,1,9,Daylight
+KDR-0386,2024,2024-01-15,01:20,KEC. KAMBU,Normal,Head-on,,,Fatal,2,1,Darkness - lights lit
+KDR-0387,2024,2024-04-26,05:45,KEC. BARUGA,Normal,Rear-end,,,Minor,2,5,Darkness - lights lit
+KDR-0388,2024,2024-04-26,07:15,KEC. POASIA,Normal,Pedestrian,,,Minor,1,7,Daylight
+KDR-0389,2024,2024-04-23,21:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,21,Darkness - lights lit
+KDR-0390,2024,2024-04-27,10:45,KEC. KAMBU,Normal,Side-impact,,,Fatal,1,10,Daylight
+KDR-0391,2024,2024-04-27,08:00,KEC. POASIA,Normal,Pedestrian,,,Minor,1,8,Daylight
+KDR-0392,2024,2024-04-27,18:00,KEC. KAMBU,Normal,Side-impact,,,Minor,1,18,Darkness - lights lit
+KDR-0393,2024,2024-04-28,11:00,KEC. RANOMEETO,Hit-and-Run,Side-impact,,,Minor,2,11,Daylight
+KDR-0394,2024,2024-04-27,19:00,KEC. RANOMEETO,Normal,Pedestrian,,,Minor,1,19,Darkness - lights lit
+KDR-0395,2024,2024-04-30,13:35,KEC. KONDA,Normal,Pedestrian,,,Fatal,1,13,Daylight
+KDR-0396,2024,2024-04-30,07:35,KEC. POASIA,Normal,Side-impact,,,Minor,2,7,Daylight
+KDR-0397,2024,2024-01-15,05:00,KEC. PUUWATU,Normal,Head-on,,,Minor,2,5,Darkness - lights lit
+KDR-0398,2024,2024-02-05,20:30,KEC. KADIA,Normal,Sideswipe,,,Minor,1,20,Darkness - lights lit
+KDR-0399,2024,2024-01-05,04:35,KEC. POASIA,Hit-and-Run,Side-impact,,,Minor,1,4,Darkness - lights lit
+KDR-0400,2024,2024-04-30,11:00,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,11,Daylight
+KDR-0401,2024,2024-03-05,04:00,KEC. BARUGA,Normal,Side-impact,,,Fatal,1,4,Darkness - lights lit
+KDR-0402,2024,2024-06-05,13:05,KEC. WUA-WUA,Normal,Side-impact,,,Minor,2,13,Daylight
+KDR-0403,2024,2024-02-05,14:30,KEC. POASIA,Normal,Head-on,,,Minor,1,14,Daylight
+KDR-0404,2024,2024-08-05,17:45,KEC. PUUWATU,Normal,Head-on,,,Fatal,2,17,Daylight
+KDR-0405,2024,2024-09-05,19:30,KEC. BARUGA,Normal,Rear-end,,,Minor,1,19,Darkness - lights lit
+KDR-0406,2024,2024-10-05,09:00,KEC. MANDONGA,Hit-and-Run,Head-on,,,Minor,1,9,Daylight
+KDR-0407,2024,2024-12-05,18:10,KEC. RANOMEETO,Normal,Side-impact,,,Minor,3,18,Darkness - lights lit
+KDR-0408,2024,2024-01-17,21:30,KEC. BARUGA,Normal,Side-impact,,,Minor,3,21,Darkness - lights lit
+KDR-0409,2024,2024-05-13,12:30,KEC. ABELI,Normal,Side-impact,,,Minor,1,12,Daylight
+KDR-0410,2024,2024-05-13,20:30,KEC. RANOMEETO,Normal,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0411,2024,2024-05-13,18:45,KEC. KAMBU,Normal,Side-impact,,,Minor,2,18,Darkness - lights lit
+KDR-0412,2024,2024-05-14,01:30,KEC. PUUWATU,Normal,Side-impact,,,Minor,1,1,Darkness - lights lit
+KDR-0413,2024,2024-05-15,10:10,KEC. BARUGA,Normal,Pedestrian,,,Minor,3,10,Daylight
+KDR-0414,2024,2024-05-14,20:45,KEC. RANOMEETO,Normal,Side-impact,,,Fatal,2,20,Darkness - lights lit
+KDR-0415,2024,2024-05-16,17:00,KEC. KAMBU,Normal,Head-on,,,Minor,2,17,Daylight
+KDR-0416,2024,2024-12-05,20:10,KEC. WUA-WUA,Normal,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0417,2024,2024-05-17,08:00,KEC. KAMBU,Normal,Head-on,,,Minor,2,8,Daylight
+KDR-0418,2024,2024-05-19,06:30,KEC. POASIA,Hit-and-Run,Head-on,,,Minor,1,6,Daylight
+KDR-0419,2024,2024-01-18,06:30,KEC. BARUGA,Normal,Pedestrian,,,Minor,2,6,Daylight
+KDR-0420,2024,2024-05-22,12:00,KEC. POASIA,Normal,Side-impact,,,Minor,2,12,Daylight
+KDR-0421,2024,2024-05-22,15:00,KEC. WUA-WUA,Normal,Side-impact,,,Minor,1,15,Daylight
+KDR-0422,2024,2024-05-23,18:20,KEC. POASIA,Normal,Pedestrian,,,Minor,1,18,Darkness - lights lit
+KDR-0423,2024,2024-05-24,05:45,KEC. PUUWATU,Normal,Head-on,,,Fatal,2,5,Darkness - lights lit
+KDR-0424,2024,2024-05-24,20:30,KEC. PUUWATU,Normal,Head-on,,,Fatal,2,20,Darkness - lights lit
+KDR-0425,2024,2024-05-25,08:30,KEC. POASIA,Normal,Rear-end,,,Minor,1,8,Daylight
+KDR-0426,2024,2024-05-28,19:30,KEC. KAMBU,Normal,Side-impact,,,Minor,2,19,Darkness - lights lit
+KDR-0427,2024,2024-05-27,18:00,KEC. KAMBU,Normal,Head-on,,,Minor,1,18,Darkness - lights lit
+KDR-0428,2024,2024-05-28,19:00,KEC. KAMBU,Normal,Pedestrian,,,Minor,1,19,Darkness - lights lit
+KDR-0429,2024,2024-05-30,14:35,KEC. BARUGA,Normal,Side-impact,,,Minor,1,14,Daylight
+KDR-0430,2024,2024-01-19,08:35,KEC. WUA-WUA,Normal,Side-impact,,,Fatal,1,8,Daylight
+KDR-0431,2024,2024-05-30,07:30,KEC. RANOMEETO,Normal,Side-impact,,,Minor,2,7,Daylight
+KDR-0432,2024,2024-01-06,04:00,KEC. BARUGA,Normal,Side-impact,,,Minor,2,4,Darkness - lights lit
+KDR-0433,2024,2024-05-31,11:00,KEC. KENDARI BARAT,Normal,Pedestrian,,,Minor,1,11,Daylight
+KDR-0434,2024,2024-02-06,21:45,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,3,21,Darkness - lights lit
+KDR-0435,2024,2024-01-06,00:30,KEC. POASIA,Normal,Rear-end,,,Minor,1,0,Darkness - lights lit
+KDR-0436,2024,2024-03-06,09:00,KEC. KAMBU,Hit-and-Run,Head-on,,,Minor,1,9,Daylight
+KDR-0437,2024,2024-03-06,03:00,KEC. KADIA,Normal,Rear-end,,,Minor,1,3,Darkness - lights lit
+KDR-0438,2024,2024-04-06,05:30,KEC. POASIA,Normal,Pedestrian,,,Minor,1,5,Darkness - lights lit
+KDR-0439,2024,2024-04-06,18:30,KEC. POASIA,Normal,Side-impact,,,Minor,2,18,Darkness - lights lit
+KDR-0440,2024,2024-06-06,22:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,2,22,Darkness - lights lit
+KDR-0441,2024,2024-01-19,16:00,KEC. RANOMEETO,Normal,Head-on,,,Minor,3,16,Daylight
+KDR-0442,2024,2024-09-06,18:30,KEC. RANOMEETO,Normal,Pedestrian,,,Minor,1,18,Darkness - lights lit
+KDR-0443,2024,2024-09-06,11:30,KEC. BARUGA,Normal,Rear-end,,,Minor,1,11,Daylight
+KDR-0444,2024,2024-11-06,11:35,KEC. RANOMEETO,Normal,Pedestrian,,,Minor,1,11,Daylight
+KDR-0445,2024,2024-12-06,20:00,KEC. PUUWATU,Normal,Side-impact,,,Minor,3,20,Darkness - lights lit
+KDR-0446,2024,2024-06-13,20:00,KEC. KAMBU,Normal,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0447,2024,2024-06-13,12:00,KEC. KADIA,Hit-and-Run,Side-impact,,,Minor,2,12,Daylight
+KDR-0448,2024,2024-06-13,18:45,KEC. BARUGA,Normal,Head-on,,,Minor,1,18,Darkness - lights lit
+KDR-0449,2024,2024-06-15,09:30,KEC. BARUGA,Normal,Side-impact,,,Minor,2,9,Daylight
+KDR-0450,2024,2024-06-17,11:30,KEC. KENDARI BARAT,Normal,Pedestrian,,,Minor,1,11,Daylight
+KDR-0451,2024,2024-06-16,17:15,KEC. RANOMEETO,Normal,Pedestrian,,,Minor,1,17,Daylight
+KDR-0452,2024,2024-01-18,18:15,KEC. BARUGA,Normal,Pedestrian,,,Minor,1,18,Darkness - lights lit
+KDR-0453,2024,2024-06-16,14:30,KEC. KAMBU,Normal,Pedestrian,,,Minor,2,14,Daylight
+KDR-0454,2024,2024-06-17,14:50,KEC. MANDONGA,Normal,Pedestrian,,,Fatal,2,14,Daylight
+KDR-0455,2024,2024-06-19,06:45,KEC. WOLASI,Normal,Rear-end,,,Minor,1,6,Daylight
+KDR-0456,2024,2024-05-17,01:00,KEC. WAWONII UTARA,Normal,Side-impact,,,Minor,1,1,Darkness - lights lit
+KDR-0457,2024,2024-06-21,16:10,KEC. MANDONGA,Normal,Head-on,,,Minor,3,16,Daylight
+KDR-0458,2024,2024-06-21,12:00,KEC. BARUGA,Normal,Sideswipe,,,Minor,3,12,Daylight
+KDR-0459,2024,2024-06-22,16:15,KEC. POASIA,Normal,Pedestrian,,,Minor,1,16,Daylight
+KDR-0460,2024,2024-06-24,00:30,KEC. KADIA,Normal,Pedestrian,,,Minor,1,0,Darkness - lights lit
+KDR-0461,2024,2024-06-24,09:00,KEC. KAMBU,Normal,Rear-end,,,Fatal,1,9,Daylight
+KDR-0462,2024,2024-06-25,01:00,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,1,Darkness - lights lit
+KDR-0463,2024,2024-01-21,01:30,KEC. WUA-WUA,Normal,Pedestrian,,,Minor,1,1,Darkness - lights lit
+KDR-0464,2024,2024-06-25,20:45,KEC. KENDARI,Hit-and-Run,Sideswipe,,,Fatal,1,20,Darkness - lights lit
+KDR-0465,2024,2024-06-27,08:00,KEC. MANDONGA,Normal,Side-impact,,,Minor,2,8,Daylight
+KDR-0466,2024,2024-06-30,00:15,KEC. KADIA,Normal,Side-impact,,,Minor,2,0,Darkness - lights lit
+KDR-0467,2024,2024-06-28,13:30,KEC. KAMBU,Hit-and-Run,Rear-end,,,Minor,2,13,Daylight
+KDR-0468,2024,2024-06-30,18:30,KEC. MANDONGA,Normal,Head-on,,,Minor,1,18,Darkness - lights lit
+KDR-0469,2024,2024-01-07,16:30,KEC. RANOMEETO,Normal,Head-on,,,Minor,1,16,Daylight
+KDR-0470,2024,2024-03-07,09:00,KEC. PUUWATU,Hit-and-Run,Sideswipe,,,Minor,1,9,Daylight
+KDR-0471,2024,2024-03-07,10:30,KEC. KONDA,Normal,Sideswipe,,,Serious,1,10,Daylight
+KDR-0472,2024,2024-06-07,15:15,KEC. BARUGA,Normal,Sideswipe,,,Minor,1,15,Daylight
+KDR-0473,2024,2024-07-07,18:30,KEC. WOLASI,Normal,Head-on,,,Fatal,1,18,Darkness - lights lit
+KDR-0474,2024,2024-01-01,03:30,KEC. WUA-WUA,Normal,Head-on,,,Fatal,1,3,Darkness - lights lit
+KDR-0475,2024,2024-01-19,11:25,KEC. KONDA,Normal,Sideswipe,,,Minor,1,11,Daylight
+KDR-0476,2024,2024-06-07,18:30,KEC. KADIA,Normal,Side-impact,,,Minor,1,18,Darkness - lights lit
+KDR-0477,2024,2024-09-07,21:00,KEC. BARUGA,Normal,Side-impact,,,Minor,1,21,Darkness - lights lit
+KDR-0478,2024,2024-09-07,05:00,KEC. KADIA,Normal,Pedestrian,,,Minor,1,5,Darkness - lights lit
+KDR-0479,2024,2024-10-07,11:10,KEC. BARUGA,Normal,Side-impact,,,Minor,2,11,Daylight
+KDR-0480,2024,2024-10-07,14:50,KEC. RANOMEETO,Normal,Rear-end,,,Minor,2,14,Daylight
+KDR-0481,2024,2024-12-07,10:30,KEC. MANDONGA,Hit-and-Run,Rear-end,,,Minor,1,10,Daylight
+KDR-0482,2024,2024-11-07,19:00,KEC. POASIA,Hit-and-Run,Head-on,,,Minor,1,19,Darkness - lights lit
+KDR-0483,2024,2024-12-07,03:00,KEC. POASIA,Normal,Side-impact,,,Minor,1,3,Darkness - lights lit
+KDR-0484,2024,2024-12-07,20:00,KEC. PUUWATU,Normal,Side-impact,,,Minor,2,20,Darkness - lights lit
+KDR-0485,2024,2024-07-13,19:30,KEC. RANOMEETO,Normal,Head-on,,,Minor,1,19,Darkness - lights lit
+KDR-0486,2024,2024-01-23,11:00,KEC. PUUWATU,Normal,Pedestrian,,,Minor,1,11,Daylight
+KDR-0487,2024,2024-07-14,10:15,KEC. MANDONGA,Normal,Pedestrian,,,Minor,1,10,Daylight
+KDR-0488,2024,2024-07-15,15:00,KEC. PUUWATU,Normal,Pedestrian,,,Minor,1,15,Daylight
+KDR-0489,2024,2024-07-15,08:15,KEC. KADIA,Hit-and-Run,Side-impact,,,Minor,1,8,Daylight
+KDR-0490,2024,2024-07-15,21:00,KEC. POASIA,Normal,Head-on,,,Fatal,2,21,Darkness - lights lit
+KDR-0491,2024,2024-07-17,07:10,KEC. KENDARI BARAT,Normal,Rear-end,,,Fatal,1,7,Daylight
+KDR-0492,2024,2024-07-18,08:00,KEC. KENDARI BARAT,Normal,Head-on,,,Minor,4,8,Daylight
+KDR-0493,2024,2024-07-20,09:00,KEC. BARUGA,Normal,Side-impact,,,Minor,1,9,Daylight
+KDR-0494,2024,2024-07-20,17:00,KEC. BARUGA,Normal,Side-impact,,,Minor,2,17,Daylight
+KDR-0495,2024,2024-09-07,18:40,KEC. SOROPIA,Normal,Head-on,,,Fatal,2,18,Darkness - lights lit
+KDR-0496,2024,2024-07-21,13:00,KEC. WOLASI,Normal,Head-on,,,Minor,2,13,Daylight
+KDR-0497,2024,2024-01-25,03:00,KEC. POASIA,Normal,Sideswipe,,,Minor,2,3,Darkness - lights lit
+KDR-0498,2024,2024-07-20,18:30,KEC. KADIA,Normal,Side-impact,,,Minor,1,18,Darkness - lights lit
+KDR-0499,2024,2024-07-22,07:40,KEC. POASIA,Normal,Pedestrian,,,Fatal,1,7,Daylight
+KDR-0500,2024,2024-07-22,08:30,KEC. PUUWATU,Normal,Head-on,,,Minor,2,8,Daylight
+KDR-0501,2024,2024-07-24,18:30,KEC. RANOMEETO BARAT,Normal,Head-on,,,Minor,2,18,Darkness - lights lit
+KDR-0502,2024,2024-07-24,06:45,KEC. MANDONGA,Normal,Side-impact,,,Minor,2,6,Daylight
+KDR-0503,2024,2024-07-27,15:00,KEC. WAWONII TIMUR LAUT,Normal,Head-on,,,Fatal,4,15,Daylight
+KDR-0504,2024,2024-07-27,21:30,KEC. RANOMEETO,Normal,Side-impact,,,Minor,2,21,Darkness - lights lit
+KDR-0505,2024,2024-07-28,18:30,KEC. KAMBU,Normal,Side-impact,,,Minor,3,18,Darkness - lights lit
+KDR-0506,2024,2024-07-28,09:30,KEC. KADIA,Normal,Side-impact,,,Minor,1,9,Daylight
+KDR-0507,2024,2024-07-30,17:00,KEC. PUUWATU,Normal,Rear-end,,,Fatal,1,17,Daylight
+KDR-0508,2024,2024-01-26,07:00,KEC. KONDA,Normal,Side-impact,,,Fatal,2,7,Daylight
+KDR-0509,2024,2024-07-30,07:15,KEC. RANOMEETO,Normal,Side-impact,,,Minor,3,7,Daylight
+KDR-0510,2024,2024-07-31,11:30,KEC. KADIA,Normal,Rear-end,,,Minor,1,11,Daylight
+KDR-0511,2024,2024-01-08,06:40,KEC. POASIA,Normal,Head-on,,,Minor,1,6,Daylight
+KDR-0512,2024,2024-03-08,07:30,KEC. RANOMEETO BARAT,Normal,Pedestrian,,,Fatal,2,7,Daylight
+KDR-0513,2024,2024-03-08,12:45,KEC. POASIA,Hit-and-Run,Side-impact,,,Minor,1,12,Daylight
+KDR-0514,2024,2024-03-08,02:00,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,2,Darkness - lights lit
+KDR-0515,2024,2024-03-08,19:30,KEC. BARUGA,Normal,Side-impact,,,Minor,1,19,Darkness - lights lit
+KDR-0516,2024,2024-04-08,19:20,KEC. RANOMEETO,Normal,Rear-end,,,Minor,1,19,Darkness - lights lit
+KDR-0517,2024,2024-05-08,06:00,KEC. RANOMEETO,Hit-and-Run,Side-impact,,,Fatal,1,6,Daylight
+KDR-0518,2024,2024-05-08,22:00,KEC. KONDA,Normal,Head-on,,,Fatal,4,22,Darkness - lights lit
+KDR-0519,2024,2024-01-28,01:00,KEC. BARUGA,Normal,Side-impact,,,Fatal,1,1,Darkness - lights lit
+KDR-0520,2024,2024-06-08,01:00,KEC. KADIA,Normal,Head-on,,,Fatal,1,1,Darkness - lights lit
+KDR-0521,2024,2024-06-08,06:30,KEC. POASIA,Normal,Head-on,,,Minor,2,6,Daylight
+KDR-0522,2024,2024-09-08,22:00,KEC. RANOMEETO,Normal,Head-on,,,Minor,1,22,Darkness - lights lit
+KDR-0523,2024,2024-10-08,13:25,KEC. BARUGA,Normal,Side-impact,,,Minor,1,13,Daylight
+KDR-0524,2024,2024-11-08,08:15,KEC. KENDARI BARAT,Hit-and-Run,Head-on,,,Minor,2,8,Daylight
+KDR-0525,2024,2024-08-13,10:30,KEC. PUUWATU,Normal,Head-on,,,Minor,1,10,Daylight
+KDR-0526,2024,2024-12-08,19:30,KEC. MANDONGA,Normal,Head-on,,,Minor,1,19,Darkness - lights lit
+KDR-0527,2024,2024-08-15,12:30,KEC. BARUGA,Normal,Rear-end,,,Minor,2,12,Daylight
+KDR-0528,2024,2024-08-16,13:00,KEC. PUUWATU,Normal,Side-impact,,,Minor,1,13,Daylight
+KDR-0529,2024,2024-08-15,08:30,KEC. KAMBU,Normal,Side-impact,,,Minor,1,8,Daylight
+KDR-0530,2024,2024-01-29,15:00,KEC. RANOMEETO,Normal,Rear-end,,,Minor,2,15,Daylight
+KDR-0531,2024,2024-08-17,23:00,KEC. KADIA,Normal,Side-impact,,,Minor,3,23,Darkness - lights lit
+KDR-0532,2024,2024-08-16,20:30,KEC. KENDARI BARAT,Normal,Head-on,,,Minor,1,20,Darkness - lights lit
+KDR-0533,2024,2024-08-19,09:30,KEC. RANOMEETO,Hit-and-Run,Side-impact,,,Minor,1,9,Daylight
+KDR-0534,2024,2024-08-20,19:55,KEC. KADIA,Hit-and-Run,Head-on,,,Fatal,1,19,Darkness - lights lit
+KDR-0535,2024,2024-08-20,16:30,KEC. WUA-WUA,Hit-and-Run,Side-impact,,,Minor,1,16,Daylight
+KDR-0536,2024,2024-08-24,14:00,KEC. BARUGA,Normal,Pedestrian,,,Minor,2,14,Daylight
+KDR-0537,2024,2024-08-25,22:30,KEC. RANOMEETO,Normal,Side-impact,,,Minor,1,22,Darkness - lights lit
+KDR-0538,2024,2024-08-25,06:30,KEC. MANDONGA,Normal,Head-on,,,Minor,1,6,Daylight
+KDR-0539,2024,2024-08-26,06:00,KEC. POASIA,Hit-and-Run,Sideswipe,,,Minor,1,6,Daylight
+KDR-0540,2024,2024-08-25,14:35,KEC. KENDARI BARAT,Normal,Multi-vehicle,,,Minor,1,14,Daylight
+KDR-0541,2024,2024-01-30,21:10,KEC. WUA-WUA,Normal,Rear-end,,,Minor,1,21,Darkness - lights lit
+KDR-0542,2024,2024-01-29,06:50,KEC. WUA-WUA,Normal,Rear-end,,,Minor,1,6,Daylight
+KDR-0543,2024,2024-01-31,14:30,KEC. KENDARI BARAT,Normal,Rear-end,,,Minor,2,14,Daylight
+KDR-0544,2024,2024-01-31,14:00,KEC. ABELI,Hit-and-Run,Head-on,,,Minor,2,14,Daylight
+KDR-0545,2024,2024-02-01,00:30,KEC. KAMBU,Normal,Side-impact,,,Minor,2,0,Darkness - lights lit
+KDR-0546,2024,2024-03-02,12:35,KEC. RANOMEETO,Normal,Side-impact,,,Minor,4,12,Daylight
+KDR-0547,2024,2024-04-02,05:40,KEC. WUA-WUA,Normal,Pedestrian,,,Minor,2,5,Darkness - lights lit
+KDR-0548,2024,2024-05-02,13:30,KEC. WUA-WUA,Normal,Pedestrian,,,Minor,1,13,Daylight
+KDR-0549,2024,2024-05-02,23:30,KEC. KADIA,Normal,Side-impact,,,Minor,2,23,Darkness - lights lit
+KDR-0550,2024,2024-07-02,14:30,KEC. POASIA,Normal,Side-impact,,,Minor,2,14,Daylight
+KDR-0551,2024,2024-08-02,10:20,KEC. BARUGA,Normal,Rear-end,,,Minor,4,10,Daylight
+KDR-0552,2024,2024-09-02,04:20,KEC. PUUWATU,Hit-and-Run,Pedestrian,,,Minor,1,4,Darkness - lights lit
+KDR-0553,2024,2024-06-02,14:00,KEC. BARUGA,Normal,Rear-end,,,Minor,1,14,Daylight
+KDR-0554,2024,2024-09-02,17:50,KEC. BARUGA,Normal,Pedestrian,,,Minor,1,17,Daylight
+KDR-0555,2024,2024-11-02,17:00,KEC. ABELI,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0556,2024,2024-01-01,10:00,KEC. KENDARI BARAT,Normal,Rear-end,,,Fatal,1,10,Daylight
+KDR-0557,2024,2024-02-13,05:30,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,5,Darkness - lights lit
+KDR-0558,2024,2024-02-13,17:00,KEC. KENDARI BARAT,Normal,Sideswipe,,,Minor,1,17,Daylight
+KDR-0559,2024,2024-02-15,22:25,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,22,Darkness - lights lit
+KDR-0560,2024,2024-02-16,10:30,KEC. KADIA,Normal,Side-impact,,,Minor,2,10,Daylight
+KDR-0561,2024,2024-02-16,01:00,KEC. BARUGA,Normal,Rear-end,,,Minor,2,1,Darkness - lights lit
+KDR-0562,2024,2024-02-18,20:45,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0563,2024,2024-02-19,09:00,KEC. POASIA,Normal,Side-impact,,,Minor,1,9,Daylight
+KDR-0564,2024,2024-02-19,23:30,KEC. KAMBU,Normal,Pedestrian,,,Minor,1,23,Darkness - lights lit
+KDR-0565,2024,2024-02-18,12:30,KEC. RANOMEETO,Normal,Side-impact,,,Minor,1,12,Daylight
+KDR-0566,2024,2024-02-20,22:40,KEC. KENDARI BARAT,Normal,Side-impact,,,Fatal,3,22,Darkness - lights lit
+KDR-0567,2024,2024-03-01,16:00,KEC. KAMBU,Normal,Rear-end,,,Minor,1,16,Daylight
+KDR-0568,2024,2024-02-22,07:30,KEC. MANDONGA,Normal,Head-on,,,Minor,1,7,Daylight
+KDR-0569,2024,2024-02-22,14:30,KEC. BARUGA,Normal,Side-impact,,,Minor,1,14,Daylight
+KDR-0570,2024,2024-02-21,16:25,KEC. WUA-WUA,Normal,Side-impact,,,Minor,2,16,Daylight
+KDR-0571,2024,2024-02-23,17:30,KEC. KENDARI,Normal,Head-on,,,Fatal,2,17,Daylight
+KDR-0572,2024,2024-02-24,17:30,KEC. WUA-WUA,Normal,Side-impact,,,Fatal,1,17,Daylight
+KDR-0573,2024,2024-02-25,11:15,KEC. WUA-WUA,Normal,Sideswipe,,,Minor,1,11,Daylight
+KDR-0574,2024,2024-02-17,17:30,KEC. KADIA,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0575,2024,2024-02-28,02:00,KEC. MANDONGA,Normal,Rear-end,,,Minor,3,2,Darkness - lights lit
+KDR-0576,2024,2024-01-03,10:00,KEC. PUUWATU,Normal,Pedestrian,,,Minor,1,10,Daylight
+KDR-0577,2024,2024-02-29,22:30,KEC. MANDONGA,Normal,Side-impact,,,Minor,2,22,Darkness - lights lit
+KDR-0578,2024,2024-04-01,14:50,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,14,Daylight
+KDR-0579,2024,2024-02-29,17:00,KEC. RANOMEETO,Hit-and-Run,Pedestrian,,,Minor,1,17,Daylight
+KDR-0580,2024,2024-01-03,16:00,KEC. POASIA,Normal,Sideswipe,,,Minor,1,16,Daylight
+KDR-0581,2024,2024-02-21,07:00,KEC. KAMBU,Normal,Side-impact,,,Minor,1,7,Daylight
+KDR-0582,2024,2024-04-03,16:10,KEC. KADIA,Hit-and-Run,Side-impact,,,Minor,1,16,Daylight
+KDR-0583,2024,2024-05-03,16:00,KEC. BARUGA,Normal,Pedestrian,,,Minor,1,16,Daylight
+KDR-0584,2024,2024-08-03,07:00,KEC. RANOMEETO,Hit-and-Run,Head-on,,,Minor,1,7,Daylight
+KDR-0585,2024,2024-11-03,17:30,KEC. WOLASI,Normal,Side-impact,,,Minor,2,17,Daylight
+KDR-0586,2024,2024-11-03,07:40,KEC. KADIA,Normal,Rear-end,,,Minor,1,7,Daylight
+KDR-0587,2024,2024-08-03,13:00,KEC. WAWONII BARAT,Normal,Pedestrian,,,Minor,1,13,Daylight
+KDR-0588,2024,2024-03-15,14:00,KEC. MANDONGA,Normal,Side-impact,,,Minor,2,14,Daylight
+KDR-0589,2024,2024-03-01,07:00,KEC. KENDARI BARAT,Normal,Rear-end,,,Minor,1,7,Daylight
+KDR-0590,2024,2024-03-17,21:30,KEC. KAMBU,Normal,Head-on,,,Minor,3,21,Darkness - lights lit
+KDR-0591,2024,2024-03-18,12:00,KEC. KADIA,Normal,Head-on,,,Minor,1,12,Daylight
+KDR-0592,2024,2024-03-18,13:30,KEC. KADIA,Normal,Rear-end,,,Minor,4,13,Daylight
+KDR-0593,2024,2024-03-17,07:25,KEC. SOROPIA,Normal,Pedestrian,,,Minor,1,7,Daylight
+KDR-0594,2024,2024-03-19,09:45,KEC. RANOMEETO,Normal,Pedestrian,,,Minor,1,9,Daylight
+KDR-0595,2024,2024-03-19,07:15,KEC. KONDA,Normal,Side-impact,,,Minor,1,7,Daylight
+KDR-0596,2024,2024-03-19,17:00,KEC. KAMBU,Normal,Pedestrian,,,Minor,1,17,Daylight
+KDR-0597,2024,2024-03-20,16:00,KEC. KAMBU,Hit-and-Run,Pedestrian,,,Minor,1,16,Daylight
+KDR-0598,2024,2024-03-20,13:30,KEC. POASIA,Normal,Side-impact,,,Minor,2,13,Daylight
+KDR-0599,2024,2024-03-23,16:30,KEC. KAMBU,Normal,Side-impact,,,Minor,1,16,Daylight
+KDR-0600,2024,2024-06-01,07:00,KEC. KENDARI BARAT,Normal,Side-impact,,,Minor,1,7,Daylight
+KDR-0601,2024,2024-03-22,17:30,KEC. KONDA,Normal,Head-on,,,Minor,2,17,Daylight
+KDR-0602,2024,2024-03-25,07:30,KEC. PUUWATU,Hit-and-Run,Side-impact,,,Minor,1,7,Daylight
+KDR-0603,2024,2024-03-24,15:00,KEC. WAWONII TENGAH,Normal,Head-on,,,Minor,3,15,Daylight
+KDR-0604,2024,2024-03-23,16:30,KEC. RANOMEETO,Normal,Rear-end,,,Minor,3,16,Daylight
+KDR-0605,2024,2024-03-21,16:00,KEC. RANOMEETO,Hit-and-Run,Side-impact,,,Fatal,1,16,Daylight
+KDR-0606,2024,2024-03-28,14:25,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,14,Daylight
+KDR-0607,2024,2024-03-29,17:00,KEC. KADIA,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0608,2024,2024-03-28,16:00,KEC. KAMBU,Normal,Side-impact,,,Minor,1,16,Daylight
+KDR-0609,2024,2024-03-30,10:00,KEC. PUUWATU,Normal,Pedestrian,,,Minor,1,10,Daylight
+KDR-0610,2024,2024-03-29,22:00,KEC. POASIA,Normal,Side-impact,,,Minor,1,22,Darkness - lights lit
+KDR-0611,2024,2024-07-01,10:25,KEC. KONDA,Normal,Rear-end,,,Minor,1,10,Daylight
+KDR-0612,2024,2024-03-31,18:25,KEC. KAMBU,Normal,Pedestrian,,,Fatal,1,18,Darkness - lights lit
+KDR-0613,2024,2024-01-04,06:00,KEC. MANDONGA,Hit-and-Run,Pedestrian,,,Minor,1,6,Daylight
+KDR-0614,2024,2024-01-04,19:00,KEC. WOLASI,Hit-and-Run,Pedestrian,,,Minor,1,19,Darkness - lights lit
+KDR-0615,2024,2024-01-04,12:00,KEC. PUUWATU,Normal,Side-impact,,,Minor,3,12,Daylight
+KDR-0616,2024,2024-01-04,22:00,KEC. KENDARI,Normal,Head-on,,,Minor,2,22,Darkness - lights lit
+KDR-0617,2024,2024-03-30,19:00,KEC. PUUWATU,Normal,Pedestrian,,,Minor,1,19,Darkness - lights lit
+KDR-0618,2024,2024-03-04,21:30,KEC. ABELI,Normal,Side-impact,,,Minor,1,21,Darkness - lights lit
+KDR-0619,2024,2024-04-04,17:00,KEC. POASIA,Normal,Side-impact,,,Minor,1,17,Daylight
+KDR-0620,2024,2024-05-04,10:00,KEC. BARUGA,Normal,Side-impact,,,Minor,1,10,Daylight
+KDR-0621,2024,2024-05-04,22:00,KEC. POASIA,Normal,Pedestrian,,,Minor,1,22,Darkness - lights lit
+KDR-0622,2025,2025-05-01,20:00,KEC. RANOMEETO,Normal,Side-impact,,,Minor,1,20,Darkness - lights lit
+KDR-0623,2025,2025-06-01,17:40,KEC. MANDONGA,Normal,Pedestrian,,,Minor,1,17,Daylight
+KDR-0624,2025,2025-07-01,18:30,KEC. KAMBU,Normal,Side-impact,,,Serious,1,18,Darkness - lights lit
+KDR-0625,2025,2025-08-01,20:00,KEC. MANDONGA,Normal,Side-impact,,,Minor,2,20,Darkness - lights lit
+KDR-0626,2025,2025-08-01,08:30,KEC. PUUWATU,Normal,Side-impact,,,Minor,2,8,Daylight
+KDR-0627,2025,2025-09-01,09:15,KEC. BARUGA,Normal,Side-impact,,,Minor,1,9,Daylight
+KDR-0628,2025,2025-10-01,14:30,KEC. PUUWATU,Normal,Head-on,,,Minor,2,14,Daylight
+KDR-0629,2025,2025-11-01,07:30,KEC. KAMBU,Normal,Side-impact,,,Minor,1,7,Daylight
+KDR-0630,2025,2025-08-01,10:00,KEC. RANOMEETO,Hit-and-Run,Sideswipe,,,Minor,1,10,Daylight
+KDR-0631,2025,2025-11-01,13:00,KEC. KAMBU,Normal,Side-impact,,,Minor,2,13,Daylight
+KDR-0632,2025,2025-11-01,15:00,KEC. KAMBU,Hit-and-Run,Side-impact,,,Minor,1,15,Daylight
+KDR-0633,2025,2025-12-01,03:00,KEC. POASIA,Normal,Head-on,,,Fatal,2,3,Darkness - lights lit
+KDR-0634,2025,2025-01-14,10:15,KEC. KADIA,Hit-and-Run,Side-impact,,,Minor,1,10,Daylight
+KDR-0635,2025,2025-01-14,09:30,KEC. KENDARI BARAT,Hit-and-Run,Side-impact,,,Minor,1,9,Daylight
+KDR-0636,2025,2025-01-15,08:30,KEC. KAMBU,Hit-and-Run,Side-impact,,,Minor,2,8,Daylight
+KDR-0637,2025,2025-01-16,13:15,KEC. MANDONGA,Normal,Side-impact,,,Minor,2,13,Daylight
+KDR-0638,2025,2025-01-16,07:30,KEC. PUUWATU,Normal,Head-on,,,Minor,2,7,Daylight
+KDR-0639,2025,2025-01-17,16:00,KEC. KAMBU,Hit-and-Run,Side-impact,,,Minor,1,16,Daylight
+KDR-0640,2025,2025-01-17,17:30,KEC. BARUGA,Normal,Side-impact,,,Minor,3,17,Daylight
+KDR-0641,2025,2025-01-16,16:00,KEC. POASIA,Normal,Side-impact,,,Minor,4,16,Daylight
+KDR-0642,2025,2025-02-01,23:30,KEC. BARUGA,Normal,Side-impact,,,Minor,2,23,Darkness - lights lit
+KDR-0643,2025,2025-01-19,01:30,KEC. KADIA,Normal,Head-on,,,Minor,1,1,Darkness - lights lit
+KDR-0644,2025,2025-01-19,18:30,KEC. WUA-WUA,Normal,Pedestrian,,,Minor,1,18,Darkness - lights lit
+KDR-0645,2025,2025-01-19,20:30,KEC. KAMBU,Normal,Side-impact,,,Minor,3,20,Darkness - lights lit
+KDR-0646,2025,2025-01-18,11:00,KEC. KAMBU,Normal,Side-impact,,,Fatal,2,11,Daylight
+KDR-0647,2025,2025-01-20,11:30,KEC. RANOMEETO,Normal,Side-impact,,,Minor,1,11,Daylight
+KDR-0648,2025,2025-01-21,09:00,KEC. POASIA,Normal,Pedestrian,,,Minor,1,9,Daylight
+KDR-0649,2025,2025-01-21,12:55,KEC. RANOMEETO,Normal,Side-impact,,,Minor,2,12,Daylight
+KDR-0650,2025,2025-01-21,23:25,KEC. POASIA,Normal,Single-vehicle,,,Fatal,1,23,Darkness - lights lit
+KDR-0651,2025,2025-01-22,11:40,KEC. POASIA,Normal,Pedestrian,,,Minor,3,11,Daylight
+KDR-0652,2025,2025-01-23,15:15,KEC. ABELI,Normal,Side-impact,,,Minor,2,15,Daylight
+KDR-0653,2025,2025-02-01,09:00,KEC. BARUGA,Hit-and-Run,Side-impact,,,Minor,1,9,Daylight
+KDR-0654,2025,2025-01-25,21:30,KEC. KAMBU,Normal,Rear-end,,,Minor,1,21,Darkness - lights lit
+KDR-0655,2025,2025-01-25,21:35,KEC. KENDARI BARAT,Normal,Pedestrian,,,Minor,1,21,Darkness - lights lit
+KDR-0656,2025,2025-01-26,17:00,KEC. BARUGA,Normal,Pedestrian,,,Minor,1,17,Daylight
+KDR-0657,2025,2025-01-25,22:15,KEC. POASIA,Normal,Side-impact,,,Minor,1,22,Darkness - lights lit
+KDR-0658,2025,2025-01-27,19:30,KEC. KENDARI BARAT,Normal,Rear-end,,,Minor,1,19,Darkness - lights lit
+KDR-0659,2025,2025-01-27,20:50,KEC. BARUGA,Normal,Pedestrian,,,Minor,1,20,Darkness - lights lit
+KDR-0660,2025,2025-01-29,11:00,KEC. PUUWATU,Normal,Sideswipe,,,Minor,1,11,Daylight
+KDR-0661,2025,2025-01-28,11:00,KEC. PUUWATU,Normal,Side-impact,,,Minor,1,11,Daylight
+KDR-0662,2025,2025-01-29,22:20,KEC. BARUGA,Normal,Pedestrian,,,Minor,1,22,Darkness - lights lit
+KDR-0663,2025,2025-01-30,09:30,KEC. RANOMEETO,Normal,Rear-end,,,Minor,1,9,Daylight
+KDR-0664,2025,2025-01-01,02:45,KEC. BARUGA,Normal,Single-vehicle,,,Minor,1,2,Darkness - lights lit
+KDR-0665,2025,2025-01-02,08:00,KEC. BARUGA,Normal,Sideswipe,,,Minor,2,8,Daylight
+KDR-0666,2025,2025-02-02,03:50,KEC. PUUWATU,Normal,Side-impact,,,Minor,1,3,Darkness - lights lit
+KDR-0667,2025,2025-02-02,13:30,KEC. POASIA,Normal,Side-impact,,,Minor,1,13,Daylight
+KDR-0668,2025,2025-02-02,11:30,KEC. KONDA,Normal,Side-impact,,,Minor,1,11,Daylight
+KDR-0669,2025,2025-03-02,08:20,KEC. KAMBU,Normal,Rear-end,,,Minor,3,8,Daylight
+KDR-0670,2025,2025-03-02,15:30,KEC. BARUGA,Normal,Pedestrian,,,Minor,2,15,Daylight
+KDR-0671,2025,2025-04-02,14:30,KEC. MANDONGA,Normal,Rear-end,,,Minor,1,14,Daylight
+KDR-0672,2025,2025-04-02,10:30,KEC. BARUGA,Hit-and-Run,Sideswipe,,,Minor,1,10,Daylight
+KDR-0673,2025,2025-05-02,20:30,KEC. RANOMEETO,Hit-and-Run,Sideswipe,,,Minor,1,20,Darkness - lights lit
+KDR-0674,2025,2025-05-02,10:00,KEC. KENDARI,Normal,Side-impact,,,Minor,3,10,Daylight
+KDR-0675,2025,2025-03-01,12:40,KEC. ABELI,Hit-and-Run,Pedestrian,,,Minor,1,12,Daylight
+KDR-0676,2025,2025-05-02,07:10,KEC. KONDA,Normal,Side-impact,,,Minor,4,7,Daylight
+KDR-0677,2025,2025-07-02,10:30,KEC. PUUWATU,Normal,Side-impact,,,Minor,2,10,Daylight
+KDR-0678,2025,2025-07-02,05:00,KEC. KADIA,Hit-and-Run,Side-impact,,,Minor,2,5,Darkness - lights lit
+KDR-0679,2025,2025-07-02,17:00,KEC. RANOMEETO BARAT,Normal,Pedestrian,,,Minor,2,17,Daylight
+KDR-0680,2025,2025-08-02,12:10,KEC. BARUGA,Normal,Sideswipe,,,Minor,2,12,Daylight
+KDR-0681,2025,2025-12-02,08:30,KEC. BARUGA,Normal,Side-impact,,,Minor,1,8,Daylight
+KDR-0682,2025,2025-12-02,16:35,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,16,Daylight
+KDR-0683,2025,2025-02-13,13:30,KEC. WUA-WUA,Normal,Pedestrian,,,Minor,3,13,Daylight
+KDR-0684,2025,2025-02-13,19:00,KEC. WUA-WUA,Normal,Sideswipe,,,Minor,1,19,Darkness - lights lit
+KDR-0685,2025,2025-02-13,06:30,KEC. KENDARI BARAT,Normal,Head-on,,,Fatal,1,6,Daylight
+KDR-0686,2025,2025-04-01,13:30,KEC. KADIA,Normal,Pedestrian,,,Minor,1,13,Daylight
+KDR-0687,2025,2025-02-14,08:30,KEC. MANDONGA,Normal,Side-impact,,,Minor,1,8,Daylight
+KDR-0688,2025,2025-02-15,08:45,KEC. KAMBU,Normal,Side-impact,,,Minor,1,8,Daylight
+KDR-0689,2025,2025-02-14,13:20,KEC. KADIA,Normal,Pedestrian,,,Minor,1,13,Daylight
+KDR-0690,2025,2025-02-16,16:30,KEC. WUA-WUA,Normal,Pedestrian,,,Minor,1,16,Daylight
+KDR-0691,2025,2025-02-19,16:00,KEC. RANOMEETO BARAT,Normal,Pedestrian,,,Minor,1,16,Daylight
+KDR-0692,2025,2025-02-19,21:00,KEC. KADIA,Hit-and-Run,Side-impact,,,Minor,1,21,Darkness - lights lit
+KDR-0693,2025,2025-02-20,17:00,KEC. BARUGA,Normal,Pedestrian,,,Minor,1,17,Daylight
+KDR-0694,2025,2025-02-21,09:30,KEC. RANOMEETO,Normal,Side-impact,,,Minor,1,9,Daylight
+KDR-0695,2025,2025-05-01,10:00,KEC. PUUWATU,Normal,Rear-end,,,Minor,2,10,Daylight
+KDR-0696,2025,2025-05-01,17:00,KEC. KADIA,Hit-and-Run,Head-on,,,Minor,1,17,Daylight
+KDR-0697,2025,2025-03-02,11:00,KEC. RANOMEETO,Hit-and-Run,Single-vehicle,,,Minor,1,11,Daylight
+KDR-0698,2026,2026-01-07,08:15,KEC. BARUGA,Normal,Rear-end,-4.0371102,122.4958852,Minor,1,8,Daylight
+KDR-0699,2026,2026-03-18,09:35,KEC. KENDARI BARAT,Normal,Rear-end,-3.966169,122.539894,Minor,1,9,Daylight
+KDR-0700,2026,2026-03-19,09:30,KEC. KONDA,Normal,Rear-end,-4.0663789,122.481861,Minor,1,9,Daylight
+KDR-0701,2026,2026-03-23,11:30,KEC. PUUWATU,Normal,Head-on,-3.9520479,122.4975522,Minor,2,11,Daylight
+KDR-0702,2026,2026-03-23,14:30,KEC. BARUGA,Normal,Side-impact,-4.0296042,122.4959577,Minor,3,14,Daylight
+KDR-0703,2026,2026-03-22,09:30,KEC. ABELI,Normal,Side-impact,-3.9866641,122.5829715,Minor,5,9,Daylight
+KDR-0704,2026,2026-03-24,10:30,KEC. KAMBU,Normal,Pedestrian,-4.0185894,122.5147784,Minor,1,10,Daylight
+KDR-0705,2026,2026-03-24,11:35,KEC. KENDARI BARAT,Normal,Rear-end,-3.96155557,122.5326721,Minor,1,11,Daylight
+KDR-0706,2026,2026-03-25,22:30,KEC. KENDARI BARAT,Hit-and-Run,Pedestrian,-3.966206,122.557075,Minor,1,22,Darkness - lights lit
+KDR-0707,2026,2026-03-27,13:35,KEC. KONDA,Normal,Rear-end,,,Minor,3,13,Daylight
+KDR-0708,2026,2026-03-28,10:15,KEC. KADIA,Normal,Head-on,-3.9850927,122.4927866,Minor,4,10,Daylight
+KDR-0709,2026,2026-01-08,12:35,KEC. BARUGA,Normal,Side-impact,-4.0331761,122.5166026,Minor,1,12,Daylight
+KDR-0710,2026,2026-03-31,17:45,KEC. KONDA,Normal,Side-impact,-4.1192174,122.4839544,Minor,4,17,Daylight
+KDR-0711,2026,2026-03-31,15:30,KEC. RANOMEETO,Normal,Side-impact,-4.0427679,122.4623167,Minor,2,15,Daylight
+KDR-0712,2026,2026-04-01,10:00,KEC. KAMBU,Normal,Side-impact,-4.0074648,122.5177768,Minor,2,10,Daylight
+KDR-0713,2026,2026-04-01,10:00,KEC. POASIA,Normal,Side-impact,-4.00600594,122.5448362,Minor,1,10,Daylight
+KDR-0714,2026,2026-04-01,18:00,KEC. KENDARI BARAT,Normal,Side-impact,-3.9662922,122.5376224,Minor,2,18,Darkness - lights lit
+KDR-0715,2026,2026-04-01,23:30,KEC. KAMBU,Normal,Rear-end,-3.98600613,122.5278005,Minor,1,23,Darkness - lights lit
+KDR-0716,2026,2026-03-31,20:00,KEC. WAWONII UTARA,Normal,Head-on,-4.0197219,123.1289985,Minor,2,20,Darkness - lights lit
+KDR-0717,2026,2026-04-02,06:00,KEC. WUA-WUA,Normal,Rear-end,-3.985557,122.4901403,Minor,1,6,Daylight
+KDR-0718,2026,2026-04-02,20:30,KEC. KENDARI BARAT,Normal,Rear-end,-3.9668424,122.5617227,Minor,1,20,Darkness - lights lit
+KDR-0719,2026,2026-04-02,20:30,KEC. KADIA,Normal,Rear-end,-3.9886621,122.5060746,Minor,2,20,Darkness - lights lit
+KDR-0720,2026,2026-01-08,13:20,KEC. MANDONGA,Normal,Side-impact,-3.9747236,122.5130886,Minor,1,13,Daylight
+KDR-0721,2026,2026-04-01,23:55,KEC. WUA-WUA,Normal,Side-impact,-4.0026821,122.4981058,Minor,2,23,Darkness - lights lit
+KDR-0722,2026,2026-04-04,16:30,KEC. KONDA,Normal,Pedestrian,-4.1131391,122.4714781,Minor,2,16,Daylight
+KDR-0723,2026,2026-04-05,03:30,KEC. MANDONGA,Normal,Side-impact,-3.9690978,122.5137638,Minor,4,3,Darkness - lights lit
+KDR-0724,2026,2026-04-05,17:40,KEC. PUUWATU,Normal,Side-impact,-3.963644,122.50935,Minor,2,17,Daylight
+KDR-0725,2026,2026-04-06,06:40,KEC. PUUWATU,Normal,Side-impact,-3.9650323,122.4741204,Minor,2,6,Daylight
+KDR-0726,2026,2026-04-05,11:40,KEC. MANDONGA,Normal,Side-impact,-3.9697132,122.5106065,Minor,2,11,Daylight
+KDR-0727,2026,2026-04-06,21:30,KEC. BARUGA,Normal,Pedestrian,-4.0235731,122.5036325,Minor,1,21,Darkness - lights lit
+KDR-0728,2026,2026-04-03,10:30,KEC. PUUWATU,Normal,Side-impact,-3.9708675,122.4675296,Minor,1,10,Daylight
+KDR-0729,2026,2026-04-07,13:45,KEC. RANOMEETO BARAT,Normal,Head-on,-4.0229059,122.3760451,Fatal,3,13,Daylight
+KDR-0730,2026,2026-04-05,20:30,KEC. KADIA,Normal,Side-impact,-4.0011998,122.5097915,Minor,4,20,Darkness - lights lit
+KDR-0731,2026,2026-01-08,07:15,KEC. KONDA,Normal,Side-impact,-4.054467,122.4818784,Fatal,1,7,Daylight
+KDR-0732,2026,2026-04-08,15:45,KEC. BARUGA,Normal,Rear-end,-4.02934,122.4993188,Minor,1,15,Daylight
+KDR-0733,2026,2026-04-09,09:30,KEC. KONDA,Normal,Side-impact,-4.0567592,122.475945,Minor,3,9,Daylight
+KDR-0734,2026,2026-04-10,18:05,KEC. POASIA,Normal,Pedestrian,-4.0125268,122.5524668,Minor,1,18,Darkness - lights lit
+KDR-0735,2026,2026-04-10,13:30,KEC. KENDARI BARAT,Hit-and-Run,Pedestrian,-3.9612982,122.5262549,Minor,1,13,Daylight
+KDR-0736,2026,2026-04-09,16:30,KEC. PUUWATU,Normal,Rear-end,-3.9560727,122.5027426,Minor,1,16,Daylight
+KDR-0737,2026,2026-04-12,10:30,KEC. BARUGA,Normal,Side-impact,-4.0240182,122.4972475,Minor,1,10,Daylight
+KDR-0738,2026,2026-04-13,11:00,KEC. KAMBU,Normal,Pedestrian,-4.0168289,122.5320944,Minor,1,11,Daylight
+KDR-0739,2026,2026-04-13,10:00,KEC. BARUGA,Normal,Side-impact,-4.0327503,122.5127292,Minor,2,10,Daylight
+KDR-0740,2026,2026-04-15,09:30,KEC. KADIA,Normal,Side-impact,-3.9830003,122.5101707,Minor,2,9,Daylight
+KDR-0741,2026,2026-04-15,16:00,KEC. WUA-WUA,Normal,Rear-end,-3.3793807,122.4862283,Minor,1,16,Daylight
+KDR-0742,2026,2026-01-11,11:35,KEC. KAMBU,Normal,Rear-end,-3.9804035,122.5317853,Minor,1,11,Daylight
+KDR-0743,2026,2026-04-15,23:30,KEC. KAMBU,Normal,Rear-end,-4.0411884,122.5535209,Minor,3,23,Darkness - lights lit
+KDR-0744,2026,2026-04-16,01:40,KEC. PUUWATU,Hit-and-Run,Head-on,-3.9668745,122.4640387,Minor,2,1,Darkness - lights lit
+KDR-0745,2026,2026-04-18,17:20,KEC. KENDARI BARAT,Normal,Pedestrian,-3.9666578,122.525122,Minor,1,17,Daylight
+KDR-0746,2026,2026-04-19,06:20,KEC. PUUWATU,Normal,Head-on,-3.9559158,122.5024731,Minor,1,6,Daylight
+KDR-0747,2026,2026-04-19,19:40,KEC. KENDARI BARAT,Hit-and-Run,Side-impact,-3.9682576,122.5626343,Minor,1,19,Darkness - lights lit
+KDR-0748,2026,2026-04-20,10:30,KEC. KENDARI BARAT,Normal,Pedestrian,-3.9713213,122.5773986,Minor,1,10,Daylight
+KDR-0749,2026,2026-04-20,08:30,KEC. RANOMEETO,Normal,Side-impact,-4.0541161,122.4486234,Minor,1,8,Daylight
+KDR-0750,2026,2026-04-21,07:00,KEC. WAWONII TENGAH,Normal,Side-impact,-4.1185456,122.9684144,Minor,3,7,Daylight
+KDR-0751,2026,2026-04-21,17:30,KEC. KENDARI,Hit-and-Run,Rear-end,-3.9723144,122.5888425,Minor,1,17,Daylight
+KDR-0752,2026,2026-04-21,11:30,KEC. KADIA,Normal,Side-impact,-3.9944206,122.5101536,Minor,2,11,Daylight
+KDR-0753,2026,2026-01-11,15:15,KEC. KENDARI BARAT,Normal,Side-impact,-3.9666545,122.5550467,Minor,2,15,Daylight
+KDR-0754,2026,2026-04-21,14:00,KEC. POASIA,Normal,Rear-end,-4.0224674,122.5373696,Minor,2,14,Daylight
+KDR-0755,2026,2026-04-22,21:30,KEC. BARUGA,Normal,Head-on,-4.0512092,122.4862102,Minor,1,21,Darkness - lights lit
+KDR-0756,2026,2026-04-22,18:30,KEC. KONDA,Normal,Pedestrian,-4.1056596,122.5143807,Minor,1,18,Darkness - lights lit
+KDR-0757,2026,2026-04-24,11:30,KEC. KENDARI BARAT,Normal,Side-impact,-3.961246,122.5314097,Fatal,2,11,Daylight
+KDR-0758,2026,2026-04-22,12:00,KEC. BARUGA,Hit-and-Run,Side-impact,-4.036371,122.4723281,Minor,1,12,Daylight
+KDR-0759,2026,2026-04-24,08:15,KEC. KONDA,Normal,Side-impact,-4.0569251,122.4758203,Minor,2,8,Daylight
+KDR-0760,2026,2026-04-24,09:30,KEC. KAMBU,Normal,Side-impact,-4.000517,122.5273516,Minor,1,9,Daylight
+KDR-0761,2026,2026-04-25,12:30,KEC. KENDARI BARAT,Normal,Pedestrian,-3.9692684,122.5718675,Minor,1,12,Daylight
+KDR-0762,2026,2026-04-25,11:50,KEC. KENDARI BARAT,Normal,Rear-end,-3.9687118,122.5324421,Fatal,1,11,Daylight
+KDR-0763,2026,2026-04-26,11:50,KEC. KADIA,Hit-and-Run,Head-on,-3.9932476,122.5130953,Fatal,1,11,Daylight
+KDR-0764,2026,2026-01-12,07:30,KEC. RANOMEETO,Normal,Side-impact,-4.0614416,122.4257079,Minor,3,7,Daylight
+KDR-0765,2026,2026-04-27,06:30,KEC. KENDARI BARAT,Normal,Pedestrian,-3.9663447,122.5466581,Minor,2,6,Daylight
+KDR-0766,2026,2026-04-24,11:40,KEC. KAMBU,Normal,Rear-end,-4.0076792,122.517704,Minor,2,11,Daylight
+KDR-0767,2026,2026-04-26,12:30,KEC. KAMBU,Normal,Side-impact,-4.0167065,122.5352316,Minor,1,12,Daylight
+KDR-0768,2026,2026-04-28,12:55,KEC. WUA-WUA,Normal,Head-on,-4.0015904,122.4943078,Fatal,2,12,Daylight
+KDR-0769,2026,2026-04-28,14:20,KEC. KENDARI BARAT,Normal,Sideswipe,-3.9630605,122.5434706,Minor,1,14,Daylight
+KDR-0770,2026,2026-04-25,11:00,KEC. RANOMEETO,Hit-and-Run,Side-impact,-4.0374299,122.4657805,Minor,1,11,Daylight
+KDR-0771,2026,2026-04-29,18:15,KEC. WOLASI,Normal,Side-impact,-4.1577545,122.4919551,Fatal,2,18,Darkness - lights lit
+KDR-0772,2026,2026-04-29,17:50,KEC. POASIA,Hit-and-Run,Pedestrian,,,Minor,1,17,Daylight
+KDR-0773,2026,2026-04-30,07:30,KEC. BARUGA,Normal,Side-impact,,,Minor,1,7,Daylight
+KDR-0774,2026,2026-04-30,09:30,KEC. BARUGA,Normal,Side-impact,-4.0354075,122.4970044,Minor,2,9,Daylight
+KDR-0775,2026,2026-01-12,18:45,KEC. KAMBU,Normal,Side-impact,-3.9984649,122.5160209,Minor,2,18,Darkness - lights lit
+KDR-0776,2026,2026-05-02,21:15,KEC. WOLASI,Normal,Side-impact,-4.2076478,122.492447,Fatal,2,21,Darkness - lights lit
+KDR-0777,2026,2026-05-03,11:30,KEC. WUA-WUA,Normal,Side-impact,-3.9921369,122.5030326,Minor,1,11,Daylight
+KDR-0778,2026,2026-01-12,21:00,KEC. ABELI,Normal,Head-on,-3.9923827,122.5815966,Minor,1,21,Darkness - lights lit
+KDR-0779,2026,2026-05-02,15:30,KEC. KONDA,Normal,Rear-end,-4.056895,122.470988,Minor,1,15,Daylight
+KDR-0780,2026,2026-05-04,18:30,KEC. MANDONGA,Hit-and-Run,Side-impact,-3.9653835,122.5226725,Minor,1,18,Darkness - lights lit
+KDR-0781,2026,2026-05-04,18:35,KEC. LALONGGASU MEETO,Normal,Pedestrian,-3.8923363,122.4892327,Minor,1,18,Darkness - lights lit
+KDR-0782,2026,2026-05-05,08:25,KEC. KADIA,Normal,Side-impact,-3.9759059,122.5081392,Minor,1,8,Daylight
+KDR-0783,2026,2026-05-05,04:00,KEC. BARUGA,Normal,Head-on,-4.0242463,122.5091042,Minor,1,4,Darkness - lights lit
+KDR-0784,2026,2026-05-07,07:25,KEC. MANDONGA,Normal,Head-on,-3.9551789,122.5174204,Minor,3,7,Daylight
+KDR-0785,2026,2026-05-07,16:00,KEC. KADIA,Hit-and-Run,Pedestrian,-3.9815711,122.5153584,Minor,1,16,Daylight
+KDR-0786,2026,2026-05-07,11:30,KEC. BARUGA,Normal,Rear-end,-4.0404546,122.4933804,Minor,2,11,Daylight
+KDR-0787,2026,2026-05-07,11:30,KEC. RANOMEETO,Normal,Rear-end,-4.0435382,122.4630268,Minor,1,11,Daylight
+KDR-0788,2026,2026-05-09,01:40,KEC. PUUWATU,Normal,Head-on,-3.9664835,122.4645822,Minor,2,1,Darkness - lights lit
+KDR-0789,2026,2026-01-10,18:30,KEC. KAMBU,Hit-and-Run,Side-impact,-4.0126051,122.5167786,Minor,1,18,Darkness - lights lit
+KDR-0790,2026,2026-05-06,19:40,KEC. KONDA,Normal,Side-impact,-4.0574495,122.4741888,Minor,1,19,Darkness - lights lit
+KDR-0791,2026,2026-05-09,22:30,KEC. POASIA,Normal,Rear-end,-4.0099896,122.5530401,Minor,1,22,Darkness - lights lit
+KDR-0792,2026,2026-05-11,14:00,KEC. SOROPIA,Normal,Head-on,-3.9078022,122.6513709,Minor,1,14,Daylight
+KDR-0793,2026,2026-05-12,00:55,KEC. KADIA,Normal,Head-on,-3.9891511,122.5104171,Minor,3,0,Darkness - lights lit
+KDR-0794,2026,2026-05-13,17:00,KEC. BARUGA,Normal,Pedestrian,-4.0432512,122.4816501,Minor,1,17,Daylight
+KDR-0795,2026,2026-05-14,06:10,KEC. RANOMEETO,Hit-and-Run,Side-impact,-4.0367433,122.4712196,Minor,3,6,Daylight
+KDR-0796,2026,2026-05-16,01:45,KEC. MANDONGA,Normal,Head-on,-3.9778064,122.5300039,Minor,3,1,Darkness - lights lit
+KDR-0797,2026,2026-05-15,11:30,KEC. MANDONGA,Normal,Head-on,-3.9459216,122.5058644,Minor,4,11,Daylight
+KDR-0798,2026,2026-05-16,19:30,KEC. BARUGA,Normal,Side-impact,-4.0688777,122.5287544,Minor,1,19,Darkness - lights lit
+KDR-0799,2026,2026-05-16,15:00,KEC. BARUGA,Hit-and-Run,Pedestrian,-4.0374366,122.4871697,Minor,1,15,Daylight
+KDR-0800,2026,2026-01-12,06:35,KEC. KAMBU,Normal,Sideswipe,-4.0229089,122.5362327,Minor,1,6,Daylight
+KDR-0801,2026,2026-05-19,19:30,KEC. MANDONGA,Normal,Head-on,-3.9311159,122.4995089,Minor,1,19,Darkness - lights lit
+KDR-0802,2026,2026-05-19,20:00,KEC. KADIA,Normal,Sideswipe,-3.9841546,122.4968451,Minor,2,20,Darkness - lights lit
+KDR-0803,2026,2026-05-19,15:30,KEC. MANDONGA,Normal,Rear-end,-3.9742623,122.526096,Minor,1,15,Daylight
+KDR-0804,2026,2026-05-19,11:30,KEC. MANDONGA,Normal,Rear-end,-3.9750687,122.5137554,Minor,1,11,Daylight
+KDR-0805,2026,2026-05-17,12:11,KEC. BARUGA,Normal,Side-impact,-4.0353831,122.4967626,Minor,2,12,Daylight
+KDR-0806,2026,2026-05-20,12:11,KEC. RANOMEETO,Normal,Pedestrian,-4.0432318,122.4674662,Minor,1,12,Daylight
+KDR-0807,2026,2026-05-21,07:40,KEC. BARUGA,Normal,Rear-end,-4.0338386,122.5118853,Minor,2,7,Daylight
+KDR-0808,2026,2026-05-23,11:35,KEC. PUUWATU,Normal,Head-on,-3.98158875,122.4568738,Fatal,1,11,Daylight
+KDR-0809,2026,2026-01-13,18:15,KEC. PUUWATU,Normal,Head-on,-3.98625,122.458365,Fatal,2,18,Darkness - lights lit
+KDR-0810,2026,2026-05-25,15:35,KEC. WUA-WUA,Hit-and-Run,Pedestrian,-4.0031269,122.4974734,Minor,1,15,Daylight
+KDR-0811,2026,2026-05-26,12:15,KEC. POASIA,Normal,Pedestrian,-4.0000054,122.5409172,Minor,1,12,Daylight
+KDR-0812,2026,2026-05-26,11:40,KEC. KADIA,Normal,Side-impact,-3.98911515,122.5173251,Minor,3,11,Daylight
+KDR-0813,2026,2026-05-27,08:15,KEC. WUA-WUA,Hit-and-Run,Head-on,-3.9951628,122.5010535,Minor,1,8,Daylight
+KDR-0814,2026,2026-05-26,17:30,KEC. WAWONII BARAT,Normal,Pedestrian,-4.0165352,123.0475586,Minor,2,17,Daylight
+KDR-0815,2026,2026-05-27,10:30,KEC. RANOMEETO,Normal,Head-on,-4.036247,122.4721349,Minor,2,10,Daylight
+KDR-0816,2026,2026-05-28,13:25,KEC. PUUWATU,Normal,Side-impact,-3.9643161,122.5054201,Minor,1,13,Daylight
+KDR-0817,2026,2026-01-14,10:35,KEC. RANOMEETO BARAT,Normal,Side-impact,,,Minor,1,10,Daylight
+KDR-0818,2026,2026-05-28,14:30,KEC. KADIA,Normal,Side-impact,-3.9998308,122.5102867,Minor,2,14,Daylight
+KDR-0819,2026,2026-05-29,22:15,KEC. KONDA,Normal,Side-impact,-4.1273388,122.4998006,Minor,1,22,Darkness - lights lit
+KDR-0820,2026,2026-05-30,11:00,KEC. RANOMEETO,Normal,Rear-end,-4.0661762,122.4078759,Minor,1,11,Daylight
+KDR-0821,2026,2026-01-09,16:30,KEC. RANOMEETO BARAT,Normal,Sideswipe,-4.0823632,122.3482427,Fatal,1,16,Daylight
+KDR-0822,2026,2026-01-20,11:45,KEC. POASIA,Normal,Side-impact,-4.009432,122.54146,Minor,1,11,Daylight
+KDR-0823,2026,2026-01-21,17:00,KEC. POASIA,Normal,Rear-end,-3.9986652,122.5459859,Minor,2,17,Daylight
+KDR-0824,2026,2026-01-22,16:25,KEC. KADIA,Normal,Side-impact,-3.986732,122.5130869,Minor,3,16,Daylight
+KDR-0825,2026,2026-01-22,22:30,KEC. WAWONII BARAT,Normal,Head-on,-4.0271206,122.9876149,Minor,2,22,Darkness - lights lit
+KDR-0826,2026,2026-01-24,08:30,KEC. KONDA,Hit-and-Run,Side-impact,-4.0743855,122.4884569,Minor,1,8,Daylight
+KDR-0827,2026,2026-01-27,11:40,KEC. KAMBU,Normal,Head-on,-4.0186068,122.5189495,Minor,1,11,Daylight
+KDR-0828,2026,2026-01-01,04:00,KEC. MANDONGA,Normal,Side-impact,-3.9714638,122.5194863,Minor,1,4,Darkness - lights lit
+KDR-0829,2026,2026-01-27,06:00,KEC. KENDARI BARAT,Normal,Head-on,-3.9688138,122.5769252,Minor,3,6,Daylight
+KDR-0830,2026,2026-01-29,07:45,KEC. KENDARI,Normal,Side-impact,-3.967647,122.607154,Minor,1,7,Daylight
+KDR-0831,2026,2026-01-29,11:00,KEC. BARUGA,Hit-and-Run,Pedestrian,-4.010155,122.450494,Minor,1,11,Daylight
+KDR-0832,2026,2026-01-28,20:35,KEC. KAMBU,Hit-and-Run,Side-impact,-4.0095813,122.5175183,Minor,1,20,Darkness - lights lit
+KDR-0833,2026,2026-01-30,16:00,KEC. KONDA,Normal,Pedestrian,-4.111593,122.507668,Minor,2,16,Daylight
+KDR-0834,2026,2026-01-30,18:00,KEC. WUA-WUA,Normal,Pedestrian,-4.0054427,122.5058956,Minor,1,18,Darkness - lights lit
+KDR-0835,2026,2026-01-29,18:30,KEC. PUUWATU,Hit-and-Run,Head-on,-3.9646951,122.5041173,Minor,1,18,Darkness - lights lit
+KDR-0836,2026,2026-01-29,18:30,KEC. WUA-WUA,Normal,Pedestrian,-3.9963825,122.5007484,Fatal,1,18,Darkness - lights lit
+KDR-0837,2026,2026-01-31,08:30,KEC. KADIA,Normal,Rear-end,-3.992959,122.5134044,Minor,3,8,Daylight
+KDR-0838,2026,2026-01-31,18:50,KEC. BARUGA,Normal,Head-on,-4.0182978,122.499697,Minor,1,18,Darkness - lights lit
+KDR-0839,2026,2026-01-02,14:25,KEC. KONDA,Normal,Side-impact,-4.104441,122.4636692,Minor,2,14,Daylight
+KDR-0840,2026,2026-01-29,13:25,KEC. KAMBU,Normal,Sideswipe,-4.030328,122.543413,Minor,1,13,Daylight
+KDR-0841,2026,2026-02-05,06:30,KEC. PUUWATU,Normal,Side-impact,-3.9605985,122.5161436,Minor,2,6,Daylight
+KDR-0842,2026,2026-02-05,14:00,KEC. KADIA,Hit-and-Run,Side-impact,-3.9853262,122.4947171,Minor,1,14,Daylight
+KDR-0843,2026,2026-02-05,18:30,KEC. KADIA,Normal,Pedestrian,-3.9857861,122.5004648,Minor,2,18,Darkness - lights lit
+KDR-0844,2026,2026-02-06,13:30,KEC. KAMBU,Hit-and-Run,Sideswipe,-3.9965772,122.5142352,Minor,1,13,Daylight
+KDR-0845,2026,2026-02-08,20:30,KEC. KENDARI BARAT,Normal,Pedestrian,-3.9643964,122.5264088,Minor,1,20,Darkness - lights lit
+KDR-0846,2026,2026-02-07,13:35,KEC. KADIA,Normal,Side-impact,-3.977323,122.512915,Minor,3,13,Daylight
+KDR-0847,2026,2026-02-10,18:30,KEC. BARUGA,Hit-and-Run,Pedestrian,-4.0371336,122.4831947,Minor,1,18,Darkness - lights lit
+KDR-0848,2026,2026-02-13,14:40,KEC. POASIA,Normal,Pedestrian,-4.019514,122.543852,Minor,2,14,Daylight
+KDR-0849,2026,2026-02-12,18:10,KEC. RANOMEETO,Normal,Rear-end,-4.0850436,122.391216,Minor,2,18,Darkness - lights lit
+KDR-0850,2026,2026-01-03,18:00,KEC. POASIA,Normal,Rear-end,-4.0099468,122.5611866,Minor,3,18,Darkness - lights lit
+KDR-0851,2026,2026-02-12,16:00,KEC. KONDA,Normal,Side-impact,-4.0637104,122.4664114,Minor,2,16,Daylight
+KDR-0852,2026,2026-02-14,22:00,KEC. KADIA,Normal,Pedestrian,-3.9917439,122.510407,Minor,2,22,Darkness - lights lit
+KDR-0853,2026,2026-02-14,22:30,KEC. PUUWATU,Normal,Head-on,-3.9730937,122.5047556,Minor,4,22,Darkness - lights lit
+KDR-0854,2026,2026-02-14,11:35,KEC. WUA-WUA,Hit-and-Run,Pedestrian,-4.0099508,122.4833543,Minor,1,11,Daylight
+KDR-0855,2026,2026-02-17,19:30,KEC. PUUWATU,Normal,Rear-end,-3.9739295,122.5035607,Minor,3,19,Darkness - lights lit
+KDR-0856,2026,2026-02-18,21:20,KEC. KENDARI BARAT,Normal,Side-impact,-3.9623642,122.5248554,Minor,1,21,Darkness - lights lit
+KDR-0857,2026,2026-02-17,08:00,KEC. KADIA,Hit-and-Run,Pedestrian,-3.979373,122.5230765,Minor,1,8,Daylight
+KDR-0858,2026,2026-02-19,13:35,KEC. RANOMEETO,Normal,Side-impact,-4.0385299,122.4669573,Fatal,5,13,Daylight
+KDR-0859,2026,2026-02-20,05:30,KEC. KAMBU,Normal,Sideswipe,-3.9798239,122.5322513,Minor,5,5,Darkness - lights lit
+KDR-0860,2026,2026-02-20,06:30,KEC. BARUGA,Normal,Side-impact,-4.0326437,122.4977487,Minor,2,6,Daylight
+KDR-0861,2026,2026-01-04,14:30,KEC. KAMBU,Normal,Side-impact,-4.0108224,122.517073,Minor,1,14,Daylight
+KDR-0862,2026,2026-02-22,05:10,KEC. PUUWATU,Normal,Pedestrian,-3.9665049,122.4872214,Minor,1,5,Darkness - lights lit
+KDR-0863,2026,2026-02-22,06:00,KEC. WUA-WUA,Hit-and-Run,Side-impact,-3.9871637,122.4930682,Minor,1,6,Daylight
+KDR-0864,2026,2026-02-22,10:00,KEC. RANOMEETO,Hit-and-Run,Pedestrian,-4.0951141,122.3547963,Minor,1,10,Daylight
+KDR-0865,2026,2026-02-23,13:30,KEC. KADIA,Hit-and-Run,Rear-end,,,Minor,3,13,Daylight
+KDR-0866,2026,2026-02-23,15:00,KEC. KENDARI BARAT,Normal,Rear-end,-3.9621755,122.5343441,Minor,3,15,Daylight
+KDR-0867,2026,2026-02-25,08:35,KEC. KADIA,Normal,Side-impact,-3.999193,122.5080641,Fatal,1,8,Daylight
+KDR-0868,2026,2026-02-23,23:00,KEC. MANDONGA,Normal,Pedestrian,-3.9659986,122.5148857,Minor,1,23,Darkness - lights lit
+KDR-0869,2026,2026-02-25,17:35,KEC. KADIA,Hit-and-Run,Sideswipe,-3.9932001,122.5131835,Minor,1,17,Daylight
+KDR-0870,2026,2026-02-26,21:10,KEC. BARUGA,Normal,Side-impact,-4.0359062,122.476637,Fatal,3,21,Darkness - lights lit
+KDR-0871,2026,2026-02-26,16:30,KEC. WAWONII TIMUR,Normal,Side-impact,-4.1032157,123.2485902,Fatal,1,16,Daylight
+KDR-0872,2026,2026-01-04,18:30,KEC. SOROPIA,Normal,Rear-end,-3.9287598,122.647144,Minor,1,18,Darkness - lights lit
+KDR-0873,2026,2026-02-25,12:35,KEC. KAMBU,Normal,Head-on,-4.007585,122.518382,Minor,1,12,Daylight
+KDR-0874,2026,2026-02-27,09:00,KEC. RANOMEETO,Normal,Side-impact,-4.0363279,122.4722734,Minor,2,9,Daylight
+KDR-0875,2026,2026-02-27,15:10,KEC. WUA-WUA,Hit-and-Run,Side-impact,-4.0055711,122.4990063,Minor,1,15,Daylight
+KDR-0876,2026,2026-03-01,14:30,KEC. KONDA,Normal,Side-impact,-4.0964621,122.4558127,Minor,2,14,Daylight
+KDR-0877,2026,2026-03-04,10:35,KEC. BARUGA,Normal,Pedestrian,-4.0211861,122.5019162,Minor,1,10,Daylight
+KDR-0878,2026,2026-03-04,13:00,KEC. RANOMEETO,Hit-and-Run,Pedestrian,-4.0440709,122.4610423,Minor,1,13,Daylight
+KDR-0879,2026,2026-03-04,17:30,KEC. POASIA,Normal,Pedestrian,-3.9970605,122.5555402,Minor,1,17,Daylight
+KDR-0880,2026,2026-03-05,19:30,KEC. RANOMEETO,Hit-and-Run,Head-on,-4.0491628,122.4681911,Minor,1,19,Darkness - lights lit
+KDR-0881,2026,2026-03-05,12:30,KEC. RANOMEETO,Normal,Side-impact,-4.041471,122.4659102,Minor,1,12,Daylight
+KDR-0882,2026,2026-03-06,15:35,KEC. PUUWATU,Normal,Head-on,-3.9664638,122.4830311,Minor,1,15,Daylight
+KDR-0883,2026,2026-01-05,12:35,KEC. POASIA,Normal,Side-impact,-4.0093057,122.5418985,Minor,2,12,Daylight
+KDR-0884,2026,2026-03-06,10:05,KEC. POASIA,Normal,Head-on,-4.012442,122.535353,Minor,4,10,Daylight
+KDR-0885,2026,2026-03-06,17:30,KEC. KAMBU,Hit-and-Run,Side-impact,-4.01632,122.53561,Minor,1,17,Daylight
+KDR-0886,2026,2026-03-06,11:20,KEC. BARUGA,Normal,Pedestrian,-4.037544,122.486796,Minor,2,11,Daylight
+KDR-0887,2026,2026-03-06,19:00,KEC. WUA-WUA,Hit-and-Run,Pedestrian,-4.0028958,122.4950628,Minor,1,19,Darkness - lights lit
+KDR-0888,2026,2026-03-07,20:30,KEC. RANOMEETO,Hit-and-Run,Head-on,-4.036901,122.470774,Minor,1,20,Darkness - lights lit
+KDR-0889,2026,2026-03-06,12:30,KEC. KENDARI BARAT,Normal,Side-impact,-3.9687553,122.53111,Minor,2,12,Daylight
+KDR-0890,2026,2026-03-06,18:10,KEC. POASIA,Normal,Side-impact,-4.015473,122.5416062,Minor,1,18,Darkness - lights lit
+KDR-0891,2026,2026-03-09,11:45,KEC. WUA-WUA,Hit-and-Run,Side-impact,-3.995722,122.4994291,Minor,1,11,Daylight
+KDR-0892,2026,2026-03-09,12:15,KEC. BARUGA,Normal,Rear-end,-4.0259366,122.5037545,Minor,2,12,Daylight
+KDR-0893,2026,2026-03-09,19:30,KEC. BARUGA,Normal,Pedestrian,-4.0369858,122.4796961,Fatal,1,19,Darkness - lights lit
+KDR-0894,2026,2026-01-06,12:00,KEC. POASIA,Normal,Pedestrian,-4.0206574,122.5527856,Minor,1,12,Daylight
+KDR-0895,2026,2026-03-10,17:30,KEC. POASIA,Normal,Head-on,-4.0062063,122.5649977,Minor,2,17,Daylight
+KDR-0896,2026,2026-03-11,07:15,KEC. KAMBU,Normal,Rear-end,-3.9904933,122.534266,Minor,2,7,Daylight
+KDR-0897,2026,2026-03-11,14:00,KEC. BARUGA,Normal,Side-impact,-4.0355871,122.4956153,Minor,1,14,Daylight
+KDR-0898,2026,2026-03-11,16:30,KEC. PUUWATU,Normal,Sideswipe,-3.9651403,122.5020674,Minor,1,16,Daylight
+KDR-0899,2026,2026-03-12,16:30,KEC. PUUWATU,Normal,Multi-vehicle,-3.9644717,122.5119399,Minor,2,16,Daylight
+KDR-0900,2026,2026-03-13,20:00,KEC. WUA-WUA,Normal,Pedestrian,-3.9981395,122.487042,Minor,1,20,Darkness - lights lit
+KDR-0901,2026,2026-03-13,01:35,KEC. PUUWATU,Normal,Side-impact,-3.9647633,122.4708136,Minor,1,1,Darkness - lights lit
+KDR-0902,2026,2026-03-16,10:30,KEC. KENDARI BARAT,Normal,Sideswipe,-3.9692383,122.5763528,Minor,1,10,Daylight
+KDR-0903,2026,2026-03-17,16:00,KEC. PUUWATU,Normal,Head-on,-3.9812061,122.4589888,Fatal,4,16,Daylight
+KDR-0904,2026,2026-03-16,23:45,KEC. WUA-WUA,Normal,Side-impact,-3.9961481,122.4996963,Minor,5,23,Darkness - lights lit
