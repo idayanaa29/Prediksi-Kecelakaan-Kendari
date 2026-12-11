@@ -15,6 +15,15 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown("""
+    <style>
+    .stApp { background-color: #FFFFFF; color: #102A43; }
+    h1, h2, h3 { color: #0F2C59 !important; }
+    div[data-testid="stMetricValue"] { color: #0F2C59 !important; font-weight: bold; }
+    .stTabs [aria-selected="true"] { background-color: #0F2C59 !important; color: #FFFFFF !important; border-radius: 6px 6px 0px 0px; }
+    </style>
+""", unsafe_allow_html=True)
+
 @st.cache_resource
 def load_and_train_assets():
     df_kdr = pd.read_csv('kendari_accidents_clean.csv')
@@ -136,16 +145,7 @@ def hitung_rute_ke_rs_astar(lat_kejadian, lon_kejadian, prediksi_keparahan):
         'faktor_penalti': faktor_penalti
     }
 
-st.title("🚑 Sistem Prediksi Keparahan Kecelakaan & Rute Darurat Kota Kendari")
-st.markdown("Implementasi **Decision Tree, Random Forest, dan Algoritma A-Star ($A^*$)** untuk Penentuan Prioritas & Jalur Respons Darurat Menuju Rumah Sakit Rujukan.")
-
-tab1, tab2, tab3 = st.tabs([
-    "🗺️ Simulasi Prediksi & Peta Rute A*",
-    "📊 Evaluasi Performa Model ML",
-    "📘 Ringkasan Metodologi & Arsitektur Sistem"
-])
-
-with tab1:
+def render_tab_simulasi():
     lokasi_referensi = {
         "Klik Langsung di Peta / Input Koordinat Manual": (None, None),
         "Simpang Bundaran Tank Anduonohu (Poasia)": (-4.0084, 122.5482),
@@ -208,11 +208,7 @@ with tab1:
     pred_rf = best_rf.predict(input_enc)[0]
     hasil_rute = hitung_rute_ke_rs_astar(lat_input, lon_input, pred_rf)
 
-    label_indo = {
-        'Minor': 'RINGAN (Minor)',
-        'Moderate': 'SEDANG (Moderate)',
-        'Severe': 'BERAT / FATAL (Severe)'
-    }
+    label_indo = {'Minor': 'RINGAN (Minor)', 'Moderate': 'SEDANG (Moderate)', 'Severe': 'BERAT / FATAL (Severe)'}
 
     with col_hasil:
         st.subheader("3. Hasil Klasifikasi & Navigasi Darurat")
