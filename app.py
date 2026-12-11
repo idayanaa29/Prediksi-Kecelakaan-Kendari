@@ -1,12 +1,13 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import joblib
 import osmnx as ox
 import networkx as nx
 import folium
 from streamlit_folium import st_folium
 from math import radians, sin, cos, sqrt, atan2
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
 
 st.set_page_config(
     page_title="Sistem Prediksi Kecelakaan & Rute Darurat Kendari",
@@ -15,12 +16,61 @@ st.set_page_config(
 )
 
 @st.cache_resource
-def load_assets():
-    paket = joblib.load('model_kecelakaan_kendari.pkl')
-    G = ox.load_graphml('graf_jalan_kendari.graphml')
-    return paket['best_dt'], paket['best_rf'], paket['feature_columns'], paket['node_pos_layanan'], G
+def load_and_train_assets():
+    df_kdr = pd.read_csv('kendari_accidents_clean.csv')
+    
+    def map_time_of_day(hour):
+        if 6 <= hour < 12: return 'Morning'
+        elif 12 <= hour < 18: return 'Afternoon'
+        elif 18 <= hour < 21: return 'Evening'
+        else: return 'Night'
+    df_kdr['Time of Day'] = df_kdr['Hour'].apply(map_time_of_day)
+    df_kdr['Day of Week'] = pd.to_datetime(df_kdr['Tanggal'], errors='coerce').dt.day_name().fillna('Monday')
+    
+    kec_urban = ['KADIA', 'MANDONGA', 'WUA-WUA', 'KAMBU', 'BARUGA', 'POASIA', 'KENDARI', 'KENDARI BARAT', 'ABELI', 'PUUWATU', 'NAMBO']
+    df_kdr['Urban/Rural'] = df_kdr['Kecamatan'].apply(
+        lambda x: 'Urban' if any(u in str(x).upper() for u in kec_urban) else 'Rural'
+    )
+    df_kdr['Road Type'] = df_kdr['Kecamatan'].apply(
+        lambda x: 'Highway' if any(r in str(x).upper() for r in ['RANOMEETO', 'KONDA', 'WOLASI']) else 'Main Road'
+    )
+    df_kdr['Number of Vehicles Involved'] = df_kdr['Collision_Type'].apply(
+        lambda t: 1 if t == 'Single-vehicle' else (3 if t == 'Multi-vehicle' else 2)
+    )
+    df_kdr['Pedestrians Involved'] = df_kdr['Collision_Type'].apply(
+        lambda t: 1 if t == 'Pedestrian' else 0
+    )
 
-best_dt, best_rf, feature_cols, node_pos_layanan, G_kendari = load_assets()
+    fitur_terpilih = [
+        'Time of Day', 'Day of Week', 'Urban/Rural',
+        'Road Type', 'Number of Vehicles Involved', 'Pedestrians Involved'
+    ]
+    map_label_target = {'Minor': 'Minor', 'Serious': 'Moderate', 'Fatal': 'Severe'}
+    y_train = df_kdr['Accident_Severity'].map(map_label_target).fillna('Minor')
+    X_train_enc = pd.get_dummies(df_kdr[fitur_terpilih], drop_first=False)
+
+    best_dt = DecisionTreeClassifier(max_depth=10, min_samples_split=10, class_weight='balanced', random_state=42)
+    best_rf = RandomForestClassifier(n_estimators=50, max_depth=8, min_samples_split=10, class_weight='balanced', random_state=42)
+    best_dt.fit(X_train_enc, y_train)
+    best_rf.fit(X_train_enc, y_train)
+
+    G = ox.load_graphml('graf_jalan_kendari.graphml')
+
+    pos_layanan_kendari = {
+        'RSUD Bahteramas (Baruga)': (-4.0309, 122.4952),
+        'RSUD Kota Kendari (Kadia)': (-3.9926, 122.5126),
+        'RS Bhayangkara Kendari (Mandonga)': (-3.9781, 122.5173),
+        'RS Santa Anna (Kendari Barat)': (-3.9678, 122.5484),
+        'RS Hermina Kendari (Wua-Wua)': (-3.9981, 122.5028)
+    }
+    node_pos_layanan = {}
+    for nama_pos, (lat, lon) in pos_layanan_kendari.items():
+        node_id = ox.distance.nearest_nodes(G, X=lon, Y=lat)
+        node_pos_layanan[nama_pos] = {'node_id': node_id, 'lat': lat, 'lon': lon}
+
+    return best_dt, best_rf, X_train_enc.columns.tolist(), node_pos_layanan, G
+
+best_dt, best_rf, feature_cols, node_pos_layanan, G_kendari = load_and_train_assets()
 
 def heuristik_haversine(u, v):
     lat1, lon1 = float(G_kendari.nodes[u]['y']), float(G_kendari.nodes[u]['x'])
@@ -167,46 +217,3 @@ with tab1:
     with col_hasil:
         st.subheader("3. Hasil Klasifikasi & Navigasi Darurat")
         m1, m2 = st.columns(2)
-        m1.metric("Prediksi Decision Tree", label_indo[pred_dt])
-        m2.metric("Prediksi Random Forest (Utama)", label_indo[pred_rf])
-
-        if pred_rf == 'Severe':
-            st.error(f"STATUS DARURAT TINGGI: Prioritas sirene ambulans aktif (-35% penalti hambatan). Rujukan IGD trauma lengkap terdekat: {hasil_rute['rs_tujuan']}.")
-        elif pred_rf == 'Moderate':
-            st.warning(f"STATUS PRIORITAS MENENGAH: Penalti hambatan lalu lintas -15%. Rujukan terdekat: {hasil_rute['rs_tujuan']}.")
-        else:
-            st.success(f"STATUS PRIORITAS STANDAR: Lalu lintas normal menuju rumah sakit terdekat: {hasil_rute['rs_tujuan']}.")
-
-        r1, r2, r3 = st.columns(3)
-        r1.metric("Jarak Lintasan A*", f"{hasil_rute['jarak_km']} km")
-        r2.metric("Estimasi Waktu Tiba", f"{hasil_rute['estimasi_menit']} menit")
-        r3.metric("Simpul Persimpangan", f"{len(hasil_rute['rute_nodes'])} titik")
-
-        s = chr(47)
-        g_road = f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=m&x=" + "{x}&y={y}&z={z}"
-        g_hybrid = f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=y&x=" + "{x}&y={y}&z={z}"
-
-        peta = folium.Map(location=[lat_input, lon_input], zoom_start=14, tiles=g_road, attr='Google Maps', control_scale=True)
-        folium.TileLayer(tiles=g_hybrid, attr='Google Satellite Hybrid', name='Google Satelit (Hybrid)', overlay=False, control=True).add_to(peta)
-
-        if hasil_rute['rute_nodes']:
-            koordinat_jalur = [(float(G_kendari.nodes[n]['y']), float(G_kendari.nodes[n]['x'])) for n in hasil_rute['rute_nodes']]
-            folium.PolyLine(koordinat_jalur, color='#1a73e8', weight=6, opacity=0.9, tooltip="Jalur Navigasi A*").add_to(peta)
-
-        folium.Marker(
-            [lat_input, lon_input],
-            popup=f"LOKASI KEJADIAN ({label_indo[pred_rf]})",
-            tooltip="Titik Lokasi Kejadian",
-            icon=folium.Icon(color='red', icon='exclamation-sign')
-        ).add_to(peta)
-
-        info_rs = node_pos_layanan[hasil_rute['rs_tujuan']]
-        folium.Marker(
-            [info_rs['lat'], info_rs['lon']],
-            popup=f"TUJUAN: {hasil_rute['rs_tujuan']} ({hasil_rute['jarak_km']} km)",
-            tooltip=hasil_rute['rs_tujuan'],
-            icon=folium.Icon(color='blue', icon='plus-sign')
-        ).add_to(peta)
-
-        folium.LayerControl().add_to(peta)
-        peta.fit_bounds([[lat_input, lon_input], [info_rs['lat'], info_rs['lon']]], padding=(35, 35))
