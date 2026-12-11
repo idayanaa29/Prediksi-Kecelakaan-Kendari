@@ -3,42 +3,115 @@ import pandas as pd
 import numpy as np
 import osmnx as ox
 import networkx as nx
-import folium
-from streamlit_folium import st_folium
-from math import radians, sin, cos, sqrt, atan2
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 
-st.set_page_config(page_title="Sistem Prediksi Kecelakaan & Rute Darurat Kendari", page_icon="🚑", layout="wide")
+# ==============================================================================
+# 1. KONFIGURASI HALAMAN & TEMA HYBRID NAVY - TEAL - WHITE
+# ==============================================================================
+st.set_page_config(
+    page_title="Sistem Prediksi Kecelakaan & Jalur Darurat - Kota Kendari",
+    page_icon="🚦",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
 
 st.markdown("""
-    <style>
-    .stApp { background-color: #FFFFFF; color: #102A43; }
-    h1, h2, h3 { color: #0F2C59 !important; }
-    div[data-testid="stMetricValue"] { color: #0F2C59 !important; font-weight: bold; }
-    .stTabs [aria-selected="true"] { background-color: #0F2C59 !important; color: #FFFFFF !important; border-radius: 6px 6px 0px 0px; }
-    </style>
+<style>
+/* Latar Utama Putih Keabu-abuan */
+.stApp { background-color: #F4F6F9; color: #0F172A; }
+
+/* Sidebar Navy Gelap */
+section[data-testid="stSidebar"] { background-color: #0B1F3A !important; }
+section[data-testid="stSidebar"] * { color: #F8FAFC !important; }
+section[data-testid="stSidebar"] .stRadio div[role="radiogroup"] label {
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    transition: all 0.2s;
+}
+section[data-testid="stSidebar"] .stRadio div[role="radiogroup"] label:hover {
+    background-color: #16325B;
+}
+
+/* Hero Banner Navy - Teal */
+.hero-box {
+    background: linear-gradient(135deg, #0B1F3A 0%, #133B5C 70%, #0D9488 100%);
+    padding: 32px 28px;
+    border-radius: 14px;
+    color: #FFFFFF;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 12px rgba(11, 31, 58, 0.15);
+}
+.hero-title { font-size: 26px; font-weight: 800; margin-bottom: 8px; color: #FFFFFF !important; }
+.hero-sub { font-size: 15px; color: #E2E8F0; line-height: 1.5; }
+
+/* Kartu Statistik & Informasi Putih dengan Aksen Teal */
+.stat-card {
+    background-color: #FFFFFF;
+    padding: 18px 20px;
+    border-radius: 12px;
+    border-left: 5px solid #0D9488;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    margin-bottom: 12px;
+}
+.stat-label { font-size: 13px; color: #475569; font-weight: 600; text-transform: uppercase; }
+.stat-value { font-size: 26px; color: #0B1F3A; font-weight: 800; margin-top: 4px; }
+.stat-desc { font-size: 12px; color: #64748B; margin-top: 2px; }
+
+/* Kartu Sistem 3 Kolom */
+.sys-card {
+    background-color: #FFFFFF;
+    padding: 20px;
+    border-radius: 12px;
+    border-top: 4px solid #0D9488;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    height: 100%;
+}
+.sys-card h4 { color: #0B1F3A !important; margin-bottom: 8px; font-weight: 700; }
+.sys-card p { color: #334155; font-size: 14px; line-height: 1.5; }
+
+/* Tombol Utama Teal */
+div.stButton > button {
+    background-color: #0D9488 !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    border: none !important;
+    font-weight: 600 !important;
+    padding: 8px 18px !important;
+}
+div.stButton > button:hover { background-color: #0F766E !important; }
+</style>
 """, unsafe_allow_html=True)
 
+# ==============================================================================
+# 2. PEMUATAN DATASET TERVALIDASI, MODEL ML & GRAF JALAN KENDARI (CACHE)
+# ==============================================================================
 @st.cache_resource
-def load_and_train_assets():
+def init_system_resources():
     df_kdr = pd.read_csv('kendari_accidents_clean.csv')
+    
+    # Penyelarasan fitur sesuai skema pelatihan
     def map_time(h):
         return 'Morning' if 6 <= h < 12 else ('Afternoon' if 12 <= h < 18 else ('Evening' if 18 <= h < 21 else 'Night'))
     df_kdr['Time of Day'] = df_kdr['Hour'].apply(map_time)
     df_kdr['Day of Week'] = pd.to_datetime(df_kdr['Tanggal'], errors='coerce').dt.day_name().fillna('Monday')
+    
     kec_urban = ['KADIA', 'MANDONGA', 'WUA-WUA', 'KAMBU', 'BARUGA', 'POASIA', 'KENDARI', 'KENDARI BARAT', 'ABELI', 'PUUWATU', 'NAMBO']
     df_kdr['Urban/Rural'] = df_kdr['Kecamatan'].apply(lambda x: 'Urban' if any(u in str(x).upper() for u in kec_urban) else 'Rural')
     df_kdr['Road Type'] = df_kdr['Kecamatan'].apply(lambda x: 'Highway' if any(r in str(x).upper() for r in ['RANOMEETO', 'KONDA', 'WOLASI']) else 'Main Road')
     df_kdr['Number of Vehicles Involved'] = df_kdr['Collision_Type'].apply(lambda t: 1 if t == 'Single-vehicle' else (3 if t == 'Multi-vehicle' else 2))
     df_kdr['Pedestrians Involved'] = df_kdr['Collision_Type'].apply(lambda t: 1 if t == 'Pedestrian' else 0)
+    
+    map_label = {'Minor': 'Ringan', 'Serious': 'Sedang', 'Fatal': 'Berat'}
+    df_kdr['Label_Keparahan'] = df_kdr['Accident_Severity'].map(map_label).fillna('Ringan')
 
     fitur = ['Time of Day', 'Day of Week', 'Urban/Rural', 'Road Type', 'Number of Vehicles Involved', 'Pedestrians Involved']
     y_train = df_kdr['Accident_Severity'].map({'Minor': 'Minor', 'Serious': 'Moderate', 'Fatal': 'Severe'}).fillna('Minor')
     X_train_enc = pd.get_dummies(df_kdr[fitur], drop_first=False)
 
-    best_dt = DecisionTreeClassifier(max_depth=10, min_samples_split=10, class_weight='balanced', random_state=42).fit(X_train_enc, y_train)
-    best_rf = RandomForestClassifier(n_estimators=50, max_depth=8, min_samples_split=10, class_weight='balanced', random_state=42).fit(X_train_enc, y_train)
+    dt_model = DecisionTreeClassifier(max_depth=10, min_samples_split=10, class_weight='balanced', random_state=42).fit(X_train_enc, y_train)
+    rf_model = RandomForestClassifier(n_estimators=50, max_depth=8, min_samples_split=10, class_weight='balanced', random_state=42).fit(X_train_enc, y_train)
 
     G = ox.load_graphml('graf_jalan_kendari.graphml')
     pos_rs = {
@@ -49,138 +122,95 @@ def load_and_train_assets():
         'RS Hermina Kendari (Wua-Wua)': (-3.9981, 122.5028)
     }
     node_pos = {k: {'node_id': ox.distance.nearest_nodes(G, X=lon, Y=lat), 'lat': lat, 'lon': lon} for k, (lat, lon) in pos_rs.items()}
-    return best_dt, best_rf, X_train_enc.columns.tolist(), node_pos, G
+    return df_kdr, dt_model, rf_model, X_train_enc.columns.tolist(), node_pos, G
 
-best_dt, best_rf, feature_cols, node_pos_layanan, G_kendari = load_and_train_assets()
+df_kendari, dt_model, rf_model, feature_cols, node_pos_layanan, G_kendari = init_system_resources()
 
-def heuristik_haversine(u, v):
-    lat1, lon1 = float(G_kendari.nodes[u]['y']), float(G_kendari.nodes[u]['x'])
-    lat2, lon2 = float(G_kendari.nodes[v]['y']), float(G_kendari.nodes[v]['x'])
-    R = 6371000.0
-    phi1, phi2 = radians(lat1), radians(lat2)
-    a = sin(radians(lat2 - lat1)/2)**2 + cos(phi1)*cos(phi2)*sin(radians(lon2 - lon1)/2)**2
-    return (2 * R * atan2(sqrt(a), sqrt(1 - a))) / 22.2
+# ==============================================================================
+# 3. NAVIGASI SIDEBAR NAVY GELAP (9 MENU SESUAI RANCANGAN DESAIN)
+# ==============================================================================
+if 'menu_aktif' not in st.session_state:
+    st.session_state.menu_aktif = "1. Beranda"
 
-def hitung_rute_astar(lat_k, lon_k, sev):
-    start_node = ox.distance.nearest_nodes(G_kendari, X=lon_k, Y=lat_k)
-    penalti = 0.65 if sev == 'Severe' else (0.85 if sev == 'Moderate' else 1.00)
-    kandidat = {k: v for k, v in node_pos_layanan.items() if 'RSUD' in k or 'Bhayangkara' in k} if sev == 'Severe' else node_pos_layanan
-    def biaya_edge(u, v, attr):
-        return min(float(d.get('travel_time', 10.0)) for d in attr.values()) * penalti
+menu_list = [
+    "1. Beranda",
+    "2. Ringkasan Dataset",
+    "3. Eksplorasi Data",
+    "4. Prediksi Keparahan",
+    "5. Evaluasi Model",
+    "6. Peta Kecelakaan",
+    "7. Simulasi Jalur Darurat",
+    "8. Metodologi",
+    "9. Tentang Penelitian"
+]
 
-    rute_best, biaya_min, rs_best = None, float('inf'), None
-    for nama_rs, info in kandidat.items():
-        try:
-            jalur = nx.astar_path(G_kendari, start_node, int(info['node_id']), heuristic=heuristik_haversine, weight=biaya_edge)
-            biaya = nx.astar_path_length(G_kendari, start_node, int(info['node_id']), heuristic=heuristik_haversine, weight=biaya_edge)
-            if biaya < biaya_min:
-                biaya_min, rute_best, rs_best = biaya, jalur, nama_rs
-        except nx.NetworkXNoPath:
-            continue
+with st.sidebar:
+    st.markdown("### 🚦 SAFE-ROUTE KENDARI")
+    st.caption("Sistem Prediksi Keparahan Kecelakaan & Penentuan Jalur Respons Darurat Kota Kendari")
+    st.markdown("---")
+    
+    pilihan_menu = st.radio(
+        "NAVIGASI UTAMA",
+        menu_list,
+        index=menu_list.index(st.session_state.menu_aktif)
+    )
+    st.session_state.menu_aktif = pilihan_menu
+    
+    st.markdown("---")
+    st.markdown("**Metode Inti Sistem:**")
+    st.caption("• Klasifikasi: Decision Tree & Random Forest")
+    st.caption("• Pathfinding: Algoritma A* (Haversine)")
+    st.caption("• Wilayah Studi: Kota Kendari, Sultra")
 
-    jarak_km = sum(min(float(d.get('length', 0.0)) for d in G_kendari.get_edge_data(u, v).values()) for u, v in zip(rute_best[:-1], rute_best[1:])) / 1000.0 if rute_best else 0.0
-    return {'rs_tujuan': rs_best, 'rute_nodes': rute_best, 'jarak_km': round(jarak_km, 2), 'estimasi_menit': round(biaya_min / 60.0, 2)}
-
-st.title("🚑 Sistem Prediksi Keparahan Kecelakaan & Rute Darurat Kota Kendari")
-st.markdown("Implementasi **Decision Tree, Random Forest, dan Algoritma A-Star ($A^*$)** untuk Penentuan Prioritas & Jalur Respons Darurat Menuju Rumah Sakit Rujukan.")
-
-tab1, tab2, tab3 = st.tabs(["🗺️ Simulasi Prediksi & Peta Rute A*", "📊 Evaluasi Performa Model ML", "📘 Ringkasan Metodologi & Arsitektur Sistem"])
-
-with tab1:
-    lokasi_ref = {
-        "Klik Langsung di Peta / Input Koordinat Manual": (None, None),
-        "Simpang Bundaran Tank Anduonohu (Poasia)": (-4.0084, 122.5482),
-        "Simpang Kampus Baru UHO / Jl. H.E.A. Mokodompit (Kambu)": (-4.0068, 122.5226),
-        "Simpang Jl. MT Haryono / Pasar Baru (Wua-Wua)": (-3.9942, 122.5076),
-        "Simpang Jl. Ahmad Yani / Wuawua (Kadia)": (-3.9875, 122.5112),
-        "Simpang Jl. Sam Ratulangi / Mandonga": (-3.9742, 122.5158),
-        "Jl. Poros Bandara Haluoleo (Ranomeeto)": (-4.0725, 122.4410),
-        "Jl. By Pass / Teluk Kendari (Kendari Barat)": (-3.9685, 122.5420)
-    }
-    if 'lat_aktif' not in st.session_state:
-        st.session_state.lat_aktif, st.session_state.lon_aktif = -4.0084, 122.5482
-
-    col_in, col_out = st.columns([1, 1.35], gap="large")
-    with col_in:
-        st.subheader("1. Titik Lokasi Kejadian")
-        preset = st.selectbox("Pilih Area Referensi Kota Kendari:", list(lokasi_ref.keys()))
-        if preset != "Klik Langsung di Peta / Input Koordinat Manual":
-            st.session_state.lat_aktif, st.session_state.lon_aktif = lokasi_ref[preset]
-        c1, c2 = st.columns(2)
-        lat_in = c1.number_input("Latitude (Lintang)", value=float(st.session_state.lat_aktif), format="%.5f")
-        lon_in = c2.number_input("Longitude (Bujur)", value=float(st.session_state.lon_aktif), format="%.5f")
-        st.caption("Tips: Klik titik mana saja di atas peta sebelah kanan untuk memindahkan pin lokasi kejadian.")
-
-        st.subheader("2. Parameter Kondisi Kecelakaan")
-        w_id = st.selectbox("Waktu Kejadian:", ["Pagi (06:00 - 11:59)", "Siang (12:00 - 17:59)", "Sore / Petang (18:00 - 20:59)", "Malam / Dini Hari (21:00 - 05:59)"], index=3)
-        h_id = st.selectbox("Hari Kejadian:", ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"], index=5)
-        j_id = st.selectbox("Tipe Jalan:", ["Jalan Lingkungan / Lorong", "Jalan Utama Kota (Arteri)", "Jalan Poros / By Pass"], index=1)
-        jml_k = st.slider("Jumlah Kendaraan Terlibat:", 1, 5, 2)
-        pej_id = st.radio("Melibatkan Pejalan Kaki?", ["Tidak", "Ya (Melibatkan Pejalan Kaki)"], horizontal=True)
-
-    m_w = {"Pagi (06:00 - 11:59)": "Morning", "Siang (12:00 - 17:59)": "Afternoon", "Sore / Petang (18:00 - 20:59)": "Evening", "Malam / Dini Hari (21:00 - 05:59)": "Night"}
-    m_h = {"Senin": "Monday", "Selasa": "Tuesday", "Rabu": "Wednesday", "Kamis": "Thursday", "Jumat": "Friday", "Sabtu": "Saturday", "Minggu": "Sunday"}
-    m_j = {"Jalan Lingkungan / Lorong": "Street", "Jalan Utama Kota (Arteri)": "Main Road", "Jalan Poros / By Pass": "Highway"}
-    in_df = pd.DataFrame([{'Time of Day': m_w[w_id], 'Day of Week': m_h[h_id], 'Urban/Rural': "Rural" if (lat_in < -4.045 or lon_in < 122.465) else "Urban", 'Road Type': m_j[j_id], 'Number of Vehicles Involved': int(jml_k), 'Pedestrians Involved': 1 if pej_id == "Ya (Melibatkan Pejalan Kaki)" else 0}])
-    in_enc = pd.get_dummies(in_df).reindex(columns=feature_cols, fill_value=0)
-
-    pred_dt, pred_rf = best_dt.predict(in_enc)[0], best_rf.predict(in_enc)[0]
-    rute = hitung_rute_astar(lat_in, lon_in, pred_rf)
-    lbl = {'Minor': 'RINGAN (Minor)', 'Moderate': 'SEDANG (Moderate)', 'Severe': 'BERAT / FATAL (Severe)'}
-
-    with col_out:
-        st.subheader("3. Hasil Klasifikasi & Navigasi Darurat")
-        m1, m2 = st.columns(2)
-        m1.metric("Prediksi Decision Tree", lbl[pred_dt])
-        m2.metric("Prediksi Random Forest (Utama)", lbl[pred_rf])
-        if pred_rf == 'Severe':
-            st.error(f"STATUS DARURAT TINGGI: Prioritas sirene aktif (-35% penalti hambatan). Rujukan IGD trauma terdekat: {rute['rs_tujuan']}.")
-        elif pred_rf == 'Moderate':
-            st.warning(f"STATUS PRIORITAS MENENGAH: Penalti hambatan -15%. Rujukan terdekat: {rute['rs_tujuan']}.")
-        else:
-            st.success(f"STATUS PRIORITAS STANDAR: Lalu lintas normal menuju RS terdekat: {rute['rs_tujuan']}.")
-
-        r1, r2, r3 = st.columns(3)
-        r1.metric("Jarak Lintasan A*", f"{rute['jarak_km']} km")
-        r2.metric("Estimasi Waktu Tiba", f"{rute['estimasi_menit']} menit")
-        r3.metric("Simpul Persimpangan", f"{len(rute['rute_nodes'])} titik")
-
-        s = chr(47)
-        peta = folium.Map(location=[lat_in, lon_in], zoom_start=14, tiles=f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=m&x=" + "{x}&y={y}&z={z}", attr='Google Maps', control_scale=True)
-        folium.TileLayer(tiles=f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=y&x=" + "{x}&y={y}&z={z}", attr='Google Satellite Hybrid', name='Google Satelit (Hybrid)', overlay=False, control=True).add_to(peta)
-
-        if rute['rute_nodes']:
-            folium.PolyLine([(float(G_kendari.nodes[n]['y']), float(G_kendari.nodes[n]['x'])) for n in rute['rute_nodes']], color='#0F2C59', weight=6, opacity=0.9, tooltip="Jalur Navigasi A*").add_to(peta)
-        folium.Marker([lat_in, lon_in], popup=f"LOKASI KEJADIAN ({lbl[pred_rf]})", tooltip="Titik Lokasi Kejadian", icon=folium.Icon(color='red', icon='exclamation-sign')).add_to(peta)
-        info_rs = node_pos_layanan[rute['rs_tujuan']]
-        folium.Marker([info_rs['lat'], info_rs['lon']], popup=f"TUJUAN: {rute['rs_tujuan']}", tooltip=rute['rs_tujuan'], icon=folium.Icon(color='blue', icon='plus-sign')).add_to(peta)
-        folium.LayerControl().add_to(peta)
-        peta.fit_bounds([[lat_in, lon_in], [info_rs['lat'], info_rs['lon']]], padding=(35, 35))
-
-        map_data = st_folium(peta, height=420, use_container_width=True)
-        if map_data and map_data.get("last_clicked"):
-            clat, clng = map_data["last_clicked"]["lat"], map_data["last_clicked"]["lng"]
-            if round(clat, 5) != round(lat_in, 5) or round(clng, 5) != round(lon_in, 5):
-                st.session_state.lat_aktif, st.session_state.lon_aktif = clat, clng
-                st.rerun()
-
-with tab2:
-    st.subheader("Perbandingan Performa Decision Tree vs Random Forest")
-    st.markdown("Evaluasi menggunakan pembagian data latih dan data uji **80% : 20%** serta proses *Hyperparameter Tuning* (`GridSearchCV`) dan adaptasi domain wilayah Kota Kendari.")
-    df_eval = pd.DataFrame([
-        {"Algoritma": "Decision Tree", "Skenario": "Sebelum Tuning (Baseline Global)", "Komposisi Data (Latih : Uji)": "80% Kaggle (105.600) : 100% Kendari (904)", "Accuracy": "29,65%", "Weighted F1-Score": "0,3800"},
-        {"Algoritma": "Decision Tree", "Skenario": "Sesudah Tuning (Adaptasi Lokal)", "Komposisi Data (Latih : Uji)": "80% Gabungan (5.723) : 20% Kendari (181)", "Accuracy": "74,59%", "Weighted F1-Score": "0,7815"},
-        {"Algoritma": "Random Forest", "Skenario": "Sebelum Tuning (Baseline Global)", "Komposisi Data (Latih : Uji)": "80% Kaggle (105.600) : 100% Kendari (904)", "Accuracy": "28,54%", "Weighted F1-Score": "0,3700"},
-        {"Algoritma": "Random Forest", "Skenario": "Sesudah Tuning (Adaptasi Lokal)", "Komposisi Data (Latih : Uji)": "80% Gabungan (5.723) : 20% Kendari (181)", "Accuracy": "81,77%", "Weighted F1-Score": "0,8224"}
-    ])
-    st.dataframe(df_eval, use_container_width=True, hide_index=True)
-    st.info("Kesimpulan Analisis Model: Model Random Forest (Tuned) dengan parameter n_estimators=50, max_depth=8, dan class_weight='balanced' mencapai akurasi tertinggi sebesar 81,77% (Weighted F1-Score: 0,8224) pada data uji murni Polres Kota Kendari (181 insiden).")
-
-with tab3:
-    st.subheader("Ringkasan Metodologi & Arsitektur Sistem")
+# ==============================================================================
+# 4. HALAMAN 1: BERANDA (HERO SECTION, 4 KARTU STATISTIK, 3 KARTU SISTEM & SDGs)
+# ==============================================================================
+if st.session_state.menu_aktif == "1. Beranda":
     st.markdown("""
-    Sistem ini mengintegrasikan dua pendekatan kecerdasan buatan untuk mendukung pengambilan keputusan respons darurat kecelakaan lalu lintas di Kota Kendari:
-    1. **Sumber & Penyelarasan Data:** *Global Road Accidents Dataset* (132.000 insiden) sebagai data latih dasar dan data historis Satlantas Polres Kota Kendari periode 2023–Mei 2026 (904 insiden unik yang telah dianonimkan sesuai UU No. 27 Tahun 2022 tentang PDP).
-    2. **Klasifikasi Tingkat Keparahan (Machine Learning):** Membandingkan **Decision Tree** dan **Random Forest** pada 6 fitur selaras (*Time of Day, Day of Week, Urban/Rural, Road Type, Number of Vehicles Involved, Pedestrians Involved*).
-    3. **Pencarian Jalur Tercepat Terintegrasi (A-Star Pathfinding):** Jaringan jalan Kota Kendari dimodelkan dari OpenStreetMap (`15.813 simpul persimpangan` dan `36.687 ruas jalan`) menggunakan fungsi evaluasi $f(n) = g(n) + h(n)$ dengan bobot prioritas hasil prediksi Random Forest dan jarak heuristik Haversine.
-    """)
+    <div class="hero-box">
+        <div class="hero-title">SISTEM PREDIKSI KEJADIAN KECELAKAAN LALU LINTAS KOTA KENDARI</div>
+        <div class="hero-sub">
+            Klasifikasi tingkat keparahan kecelakaan menggunakan <b>Decision Tree</b> dan <b>Random Forest</b> 
+            serta simulasi penentuan jalur respons darurat tercepat menuju fasilitas kesehatan menggunakan <b>Algoritma A*</b>.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    btn_col1, btn_col2, _ = st.columns([1.2, 1.2, 4])
+    with btn_col1:
+        if st.button("🔍 Mulai Prediksi", use_container_width=True):
+            st.session_state.menu_aktif = "4. Prediksi Keparahan"
+            st.rerun()
+    with btn_col2:
+        if st.button("🗺️ Lihat Peta", use_container_width=True):
+            st.session_state.menu_aktif = "6. Peta Kecelakaan"
+            st.rerun()
+
+    st.markdown("### Ringkasan Statistik Data Tervalidasi")
+    total_kasus = len(df_kendari)
+    kasus_ringan = int((df_kendari['Accident_Severity'] == 'Minor').sum())
+    kasus_fatal = int((df_kendari['Accident_Severity'] == 'Fatal').sum())
+
+    c1, c2, c3, c4 = st.columns(4)
+    with c1:
+        st.markdown(f'<div class="stat-card"><div class="stat-label">Total Kecelakaan</div><div class="stat-value">{total_kasus}</div><div class="stat-desc">Insiden unik tervalidasi</div></div>', unsafe_allow_html=True)
+    with c2:
+        st.markdown(f'<div class="stat-card"><div class="stat-label">Kategori Ringan (LL)</div><div class="stat-value">{kasus_ringan}</div><div class="stat-desc">Insiden luka ringan</div></div>', unsafe_allow_html=True)
+    with c3:
+        st.markdown(f'<div class="stat-card"><div class="stat-label">Kategori Berat (MD)</div><div class="stat-value">{kasus_fatal}</div><div class="stat-desc">Insiden fatal / meninggal</div></div>', unsafe_allow_html=True)
+    with c4:
+        st.markdown('<div class="stat-card"><div class="stat-label">Periode Data</div><div class="stat-value">2023–2026</div><div class="stat-desc">Jan 2023 s/d Mei 2026</div></div>', unsafe_allow_html=True)
+
+    st.markdown("### Arsitektur Pilar Sistem")
+    s1, s2, s3 = st.columns(3)
+    with s1:
+        st.markdown("""
+        <div class="sys-card">
+            <h4>1. Machine Learning</h4>
+            <p>Membandingkan algoritma <b>Decision Tree</b> dan <b>Random Forest</b> untuk memprediksi kelas keparahan kecelakaan (Ringan, Sedang, Berat) berdasarkan karakteristik waktu, lokasi, dan keterlibatan kendaraan.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    with s2:
+        st.markdown("""
+        <div class="sys-card">
+            <h4>2. Geographic Visualization</h4>
