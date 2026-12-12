@@ -1,7 +1,6 @@
 [theme]
-base = "light"
-primaryColor = "#405B72"             # Biru baja (steel blue) untuk tombol prediksi dan aksen aktif
-backgroundColor = "#E8E9E2"          # Putih tulang/hangat untuk kanvas utama agar nyaman dilihat lama
-secondaryBackgroundColor = "#B2C1C5" # Abu-abu kebiruan lembut untuk sidebar dan kotak input
-textColor = "#141E2B"                # Navy sangat gelap untuk teks utama agar kontras tinggi
+primaryColor = "#405B72"
+backgroundColor = "#E8E9E2"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#141E2B"
 font = "sans serif"
