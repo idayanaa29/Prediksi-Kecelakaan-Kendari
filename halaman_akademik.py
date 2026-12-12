@@ -64,7 +64,7 @@ def render_tentang_penelitian():
     st.markdown(
         '<div class="sys-card" style="margin-bottom:16px;">'
         '<h3 style="color:#26394D;margin-bottom:6px;">Sistem Prediksi Keparahan Kecelakaan Lalu Lintas dan Penentuan Jalur Respons Darurat Kota Kendari Menggunakan Decision Tree, Random Forest, dan Algoritma A*</h3>'
-        '<p style="color:#405B72;font-weight:600;margin:0;">Program Studi Ilmu Komputer / Teknik Informatika &bull; Universitas Halu Oleo (Kendari)</p>'
+        '<p style="color:#405B72;font-weight:600;margin:0;">Program Studi Teknik Informatika, Fakultas Teknik &bull; Universitas Halu Oleo</p>'
         '</div>', unsafe_allow_html=True
     )
 
