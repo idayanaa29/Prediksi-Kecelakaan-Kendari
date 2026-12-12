@@ -8,40 +8,39 @@ def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
     st.markdown("## 🔍 Prediksi Tingkat Keparahan Kecelakaan")
     st.markdown("Masukkan parameter lokasi, waktu, dan kondisi kecelakaan untuk memprediksi tingkat keparahan menggunakan **Decision Tree** dan **Random Forest**.")
 
-    with st.form("form_prediksi_keparahan"):
-        st.markdown("### A. Informasi Lokasi Kejadian")
-        c_lok1, c_lok2 = st.columns(2)
-        with c_lok1:
-            nama_lokasi = st.text_input("Nama Lokasi / Jalan:", value="Jalan Abdullah Silondae")
-            lat_in = st.number_input("Latitude (Lintang):", value=-3.97146, format="%.5f")
-        with c_lok2:
-            kecamatan_in = st.text_input("Kecamatan:", value="Mandonga")
-            lon_in = st.number_input("Longitude (Bujur):", value=122.51948, format="%.5f")
+    st.markdown("### A. Informasi Lokasi Kejadian")
+    c_lok1, c_lok2 = st.columns(2)
+    with c_lok1:
+        nama_lokasi = st.text_input("Nama Lokasi / Jalan:", value="Jalan Abdullah Silondae")
+        lat_in = st.number_input("Latitude (Lintang):", value=-3.97146, format="%.5f")
+    with c_lok2:
+        kecamatan_in = st.text_input("Kecamatan:", value="Mandonga")
+        lon_in = st.number_input("Longitude (Bujur):", value=122.51948, format="%.5f")
 
-        st.markdown("---")
-        st.markdown("### B. Informasi Waktu Kejadian")
-        c_w1, c_w2, c_w3 = st.columns(3)
-        with c_w1:
-            tgl_kejadian = st.date_input("Tanggal Kejadian:", value=datetime.date(2026, 12, 12))
-        with c_w2:
-            nama_hari_id = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
-            nama_hari_en = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-            idx_hari = tgl_kejadian.weekday()
-            st.text_input("Hari Kejadian (Otomatis):", value=nama_hari_id[idx_hari], disabled=True)
-        with c_w3:
-            jam_kejadian = st.time_input("Jam Kejadian:", value=datetime.time(21, 35))
+    st.markdown("---")
+    st.markdown("### B. Informasi Waktu Kejadian")
+    c_w1, c_w2, c_w3 = st.columns(3)
+    with c_w1:
+        tgl_kejadian = st.date_input("Tanggal Kejadian:", value=datetime.date(2026, 12, 12))
+    with c_w2:
+        nama_hari_id = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+        nama_hari_en = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+        idx_hari = tgl_kejadian.weekday()
+        st.text_input("Hari Kejadian (Otomatis dari Tanggal):", value=nama_hari_id[idx_hari], disabled=True)
+    with c_w3:
+        jam_kejadian = st.time_input("Jam Kejadian:", value=datetime.time(21, 35))
 
-        st.markdown("---")
-        st.markdown("### C. Parameter Kondisi Kecelakaan")
-        c_p1, c_p2, c_p3 = st.columns(3)
-        with c_p1:
-            tipe_jalan_id = st.selectbox("Tipe Jalan:", ["Jalan Lingkungan / Lorong", "Jalan Utama Kota (Arteri)", "Jalan Poros / By Pass"], index=1)
-        with c_p2:
-            jml_kendaraan = st.number_input("Jumlah Kendaraan Terlibat:", min_value=1, max_value=10, value=2, step=1)
-        with c_p3:
-            pejalan_kaki = st.selectbox("Melibatkan Pejalan Kaki?", ["Tidak", "Ya (Melibatkan Pejalan Kaki)"])
+    st.markdown("---")
+    st.markdown("### C. Parameter Kondisi Kecelakaan")
+    c_p1, c_p2, c_p3 = st.columns(3)
+    with c_p1:
+        tipe_jalan_id = st.selectbox("Tipe Jalan:", ["Jalan Lingkungan / Lorong", "Jalan Utama Kota (Arteri)", "Jalan Poros / By Pass"], index=1)
+    with c_p2:
+        jml_kendaraan = st.number_input("Jumlah Kendaraan Terlibat:", min_value=1, max_value=10, value=2, step=1)
+    with c_p3:
+        pejalan_kaki = st.selectbox("Melibatkan Pejalan Kaki?", ["Tidak", "Ya (Melibatkan Pejalan Kaki)"])
 
-        submitted = st.form_submit_button("PREDIKSI TINGKAT KEPARAHAN", use_container_width=True)
+    submitted = st.button("PREDIKSI TINGKAT KEPARAHAN", use_container_width=True)
 
     if submitted:
         jam_int = jam_kejadian.hour
@@ -69,9 +68,9 @@ def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
         st.session_state.last_lokasi = f"{nama_lokasi}, Kec. {kecamatan_in}"
 
         badge_map = {
-            'Minor': ('RINGAN (Minor)', '#86A6DE', 'Prioritas Standar — Penanganan medis standar menuju fasilitas kesehatan terdekat.'),
-            'Moderate': ('SEDANG (Moderate)', '#5067AA', 'Prioritas Menengah — Pengurangan bobot penalti hambatan jalan sebesar 15%.'),
-            'Severe': ('BERAT / FATAL (Severe)', '#324F7B', 'DARURAT PRIORITAS TINGGI — Sirene ambulans aktif (-35% penalti hambatan) menuju RS rujukan IGD trauma lengkap.')
+            'Minor': ('RINGAN (Minor)', '#71899B', 'Prioritas Standar — Penanganan medis standar menuju fasilitas kesehatan terdekat.'),
+            'Moderate': ('SEDANG (Moderate)', '#405B72', 'Prioritas Menengah — Pengurangan bobot penalti hambatan jalan sebesar 15%.'),
+            'Severe': ('BERAT / FATAL (Severe)', '#141E2B', 'DARURAT PRIORITAS TINGGI — Sirene ambulans aktif (-35% penalti hambatan) menuju RS rujukan IGD trauma lengkap.')
         }
 
         lbl_dt, col_dt, _ = badge_map[pred_dt]
@@ -80,9 +79,9 @@ def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
         st.markdown("### E. Hasil Prediksi Klasifikasi Model")
         k1, k2 = st.columns(2)
         with k1:
-            st.markdown(f'<div style="background:#FFFFFF;padding:20px;border-radius:12px;border-top:5px solid {col_dt};border-left:1px solid #86A6DE;border-right:1px solid #86A6DE;border-bottom:1px solid #86A6DE;"><small style="color:#5067AA;font-weight:700;">MODEL DECISION TREE</small><h3 style="color:{col_dt};margin:6px 0;">{lbl_dt}</h3><small style="color:#64748B;">Hasil klasifikasi pohon keputusan tunggal</small></div>', unsafe_allow_html=True)
+            st.markdown(f'<div style="background:#FFFFFF;padding:20px;border-radius:12px;border-top:5px solid {col_dt};border:1px solid #B2C1C5;"><small style="color:#405B72;font-weight:700;">MODEL DECISION TREE</small><h3 style="color:{col_dt};margin:6px 0;">{lbl_dt}</h3><small style="color:#71899B;">Hasil klasifikasi pohon keputusan tunggal</small></div>', unsafe_allow_html=True)
         with k2:
-            st.markdown(f'<div style="background:#FFFFFF;padding:20px;border-radius:12px;border-top:5px solid {col_rf};border-left:1px solid #86A6DE;border-right:1px solid #86A6DE;border-bottom:1px solid #86A6DE;"><small style="color:#5067AA;font-weight:700;">MODEL RANDOM FOREST (UTAMA)</small><h3 style="color:{col_rf};margin:6px 0;">{lbl_rf}</h3><small style="color:#64748B;">Hasil klasifikasi ensemble 50 pohon (Akurasi 81,77%)</small></div>', unsafe_allow_html=True)
+            st.markdown(f'<div style="background:#FFFFFF;padding:20px;border-radius:12px;border-top:5px solid {col_rf};border:1px solid #B2C1C5;"><small style="color:#405B72;font-weight:700;">MODEL RANDOM FOREST (UTAMA)</small><h3 style="color:{col_rf};margin:6px 0;">{lbl_rf}</h3><small style="color:#71899B;">Hasil klasifikasi ensemble 50 pohon (Akurasi 81,77%)</small></div>', unsafe_allow_html=True)
 
         st.markdown("")
         if pred_dt != pred_rf:
@@ -102,9 +101,9 @@ def render_evaluasi_model():
     with c1:
         st.markdown(
             '<div class="sys-card">'
-            '<h4 style="color:#324F7B;">Decision Tree (Tuned)</h4>'
-            '<p style="color:#5067AA;font-size:13px;">Parameter: <code>max_depth=10, min_samples_split=10, class_weight=balanced</code></p>'
-            '<ul style="color:#334155;font-size:15px;line-height:1.8;">'
+            '<h4 style="color:#141E2B;">Decision Tree (Tuned)</h4>'
+            '<p style="color:#405B72;font-size:13px;">Parameter: <code>max_depth=10, min_samples_split=10, class_weight=balanced</code></p>'
+            '<ul style="color:#26394D;font-size:15px;line-height:1.8;">'
             '<li><b>Accuracy:</b> 74,59%</li>'
             '<li><b>Precision (Weighted):</b> 84,12%</li>'
             '<li><b>Recall (Weighted):</b> 74,59%</li>'
@@ -114,9 +113,9 @@ def render_evaluasi_model():
     with c2:
         st.markdown(
             '<div class="sys-card">'
-            '<h4 style="color:#5067AA;">Random Forest (Tuned — Model Terbaik)</h4>'
-            '<p style="color:#5067AA;font-size:13px;">Parameter: <code>n_estimators=50, max_depth=8, class_weight=balanced</code></p>'
-            '<ul style="color:#334155;font-size:15px;line-height:1.8;">'
+            '<h4 style="color:#26394D;">Random Forest (Tuned — Model Terbaik)</h4>'
+            '<p style="color:#405B72;font-size:13px;">Parameter: <code>n_estimators=50, max_depth=8, class_weight=balanced</code></p>'
+            '<ul style="color:#26394D;font-size:15px;line-height:1.8;">'
             '<li><b>Accuracy:</b> 81,77%</li>'
             '<li><b>Precision (Weighted):</b> 83,45%</li>'
             '<li><b>Recall (Weighted):</b> 81,77%</li>'
@@ -135,7 +134,7 @@ def render_evaluasi_model():
         fig_bar = px.bar(
             df_bar, x='Metrik', y='Skor (%)', color='Model', barmode='group', text='Skor (%)',
             title="Perbandingan Metrik Evaluasi (Sesudah Tuning)",
-            color_discrete_map={'Decision Tree': '#86A6DE', 'Random Forest': '#324F7B'}
+            color_discrete_map={'Decision Tree': '#71899B', 'Random Forest': '#26394D'}
         )
         fig_bar.update_traces(textposition='outside')
         fig_bar.update_layout(yaxis_range=[0, 100], paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
@@ -150,7 +149,7 @@ def render_evaluasi_model():
         fig_tune = px.bar(
             df_tune, x='Tahap', y='Akurasi (%)', color='Model', barmode='group', text='Akurasi (%)',
             title="Lonjakan Akurasi Sebelum vs Sesudah Tuning",
-            color_discrete_map={'Decision Tree': '#86A6DE', 'Random Forest': '#324F7B'}
+            color_discrete_map={'Decision Tree': '#71899B', 'Random Forest': '#26394D'}
         )
         fig_tune.update_traces(textposition='outside')
         fig_tune.update_layout(yaxis_range=[0, 100], paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
@@ -161,3 +160,8 @@ def render_evaluasi_model():
     labels = ['Ringan (Minor)', 'Sedang (Moderate)', 'Berat (Severe)']
     with cm1:
         z_dt = [[124, 1, 33], [0, 0, 1], [11, 0, 11]]
+        fig_cm_dt = px.imshow(z_dt, x=labels, y=labels, text_auto=True, color_continuous_scale=[[0, '#E8E9E2'], [0.5, '#71899B'], [1, '#141E2B']], title="Confusion Matrix: Decision Tree")
+        fig_cm_dt.update_layout(xaxis_title="Prediksi Model", yaxis_title="Label Aktual")
+        st.plotly_chart(fig_cm_dt, use_container_width=True)
+    with cm2:
+        z_rf = [[140, 0, 18], [0, 0, 1], [14, 0, 8]]
