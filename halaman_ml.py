@@ -2,20 +2,71 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import datetime
+import osmnx as ox
 import plotly.express as px
+
+@st.cache_data(show_spinner=False)
+def cari_koordinat_kendari(nama_jalan, kecamatan):
+    # 1. Coba cari koordinat presisi jalan/lokasi di Kota Kendari via OpenStreetMap
+    query_lengkap = f"{nama_jalan}, {kecamatan}, Kendari, Sulawesi Tenggara, Indonesia"
+    try:
+        lat, lon = ox.geocode(query_lengkap)
+        if -4.25 <= lat <= -3.85 and 122.35 <= lon <= 122.70:
+            return round(float(lat), 5), round(float(lon), 5), "Koordinat Jalan Ditemukan"
+    except Exception:
+        pass
+
+    # 2. Fallback koordinat pusat tiap kecamatan di Kota Kendari & sekitarnya
+    koordinat_kecamatan = {
+        "MANDONGA": (-3.97420, 122.51580),
+        "KADIA": (-3.98750, 122.51120),
+        "WUA-WUA": (-3.99420, 122.50760),
+        "WUAWUA": (-3.99420, 122.50760),
+        "KAMBU": (-4.00680, 122.52260),
+        "POASIA": (-4.00840, 122.54820),
+        "BARUGA": (-4.03090, 122.49520),
+        "KENDARI BARAT": (-3.96850, 122.54200),
+        "KENDARI": (-3.96650, 122.57500),
+        "ABELI": (-3.99150, 122.58300),
+        "NAMBO": (-4.01500, 122.61200),
+        "PUUWATU": (-3.96300, 122.48200),
+        "RANOMEETO": (-4.07250, 122.44100),
+        "KONDA": (-4.10560, 122.51430),
+        "WOLASI": (-4.16500, 122.47800)
+    }
+    kec_upper = str(kecamatan).upper().strip()
+    for key_kec, (lat_k, lon_k) in koordinat_kecamatan.items():
+        if key_kec in kec_upper:
+            return lat_k, lon_k, f"Koordinat Pusat Kec. {kecamatan.title()}"
+
+    return -3.99850, 122.51290, "Koordinat Pusat Kota Kendari"
 
 def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
     st.markdown("## 🔍 Prediksi Tingkat Keparahan Kecelakaan")
-    st.markdown("Masukkan parameter lokasi, waktu, dan kondisi kecelakaan untuk memprediksi tingkat keparahan menggunakan **Decision Tree** dan **Random Forest**.")
+    st.markdown("Masukkan parameter lokasi, waktu, dan kondisi kecelakaan. Setelah tombol ditekan, sistem akan memprediksi tingkat keparahan dan **otomatis mengarahkan ke peta rute darurat A***.")
 
     st.markdown("### A. Informasi Lokasi Kejadian")
     c_lok1, c_lok2 = st.columns(2)
     with c_lok1:
         nama_lokasi = st.text_input("Nama Lokasi / Jalan:", value="Jalan Abdullah Silondae")
-        lat_in = st.number_input("Latitude (Lintang):", value=-3.97146, format="%.5f")
     with c_lok2:
         kecamatan_in = st.text_input("Kecamatan:", value="Mandonga")
-        lon_in = st.number_input("Longitude (Bujur):", value=122.51948, format="%.5f")
+
+    # Deteksi otomatis perubahan teks jalan/kecamatan untuk memperbarui Latitude & Longitude
+    kunci_lokasi_sekarang = f"{nama_lokasi.strip()}|{kecamatan_in.strip()}"
+    if st.session_state.get('kunci_lokasi_terakhir') != kunci_lokasi_sekarang:
+        lat_auto, lon_auto, status_geo = cari_koordinat_kendari(nama_lokasi, kecamatan_in)
+        st.session_state.kunci_lokasi_terakhir = kunci_lokasi_sekarang
+        st.session_state.input_lat_val = lat_auto
+        st.session_state.input_lon_val = lon_auto
+        st.session_state.status_geo = status_geo
+
+    c_koor1, c_koor2 = st.columns(2)
+    with c_koor1:
+        lat_in = st.number_input("Latitude (Lintang):", key="input_lat_val", format="%.5f")
+    with c_koor2:
+        lon_in = st.number_input("Longitude (Bujur):", key="input_lon_val", format="%.5f")
+    st.caption(f"📍 Status Koordinat: **{st.session_state.get('status_geo', 'Koordinat Aktif')}** (Otomatis diperbarui saat nama jalan/kecamatan diubah, atau dapat disesuaikan manual).")
 
     st.markdown("---")
     st.markdown("### B. Informasi Waktu Kejadian")
@@ -40,7 +91,8 @@ def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
     with c_p3:
         pejalan_kaki = st.selectbox("Melibatkan Pejalan Kaki?", ["Tidak", "Ya (Melibatkan Pejalan Kaki)"])
 
-    submitted = st.button("PREDIKSI TINGKAT KEPARAHAN", use_container_width=True)
+    st.markdown("")
+    submitted = st.button("PREDIKSI KEPARAHAN & TAMPILKAN RUTE DARURAT KE RS", use_container_width=True)
 
     if submitted:
         jam_int = jam_kejadian.hour
@@ -62,35 +114,18 @@ def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
         pred_dt = dt_model.predict(X_in_enc)[0]
         pred_rf = rf_model.predict(X_in_enc)[0]
 
+        # Simpan hasil prediksi ke session_state lalu pindah otomatis ke halaman peta rute darurat
+        st.session_state.dari_prediksi = True
+        st.session_state.last_pred_dt = pred_dt
         st.session_state.last_pred_rf = pred_rf
-        st.session_state.last_lat = lat_in
-        st.session_state.last_lon = lon_in
+        st.session_state.last_lat = float(lat_in)
+        st.session_state.last_lon = float(lon_in)
         st.session_state.last_lokasi = f"{nama_lokasi}, Kec. {kecamatan_in}"
+        st.session_state.last_ringkasan = f"{nama_hari_id[idx_hari]}, {tgl_kejadian} pukul {jam_kejadian.strftime('%H:%M')} | {tipe_jalan_id} ({jml_kendaraan} kendaraan)"
 
-        badge_map = {
-            'Minor': ('RINGAN (Minor)', '#71899B', 'Prioritas Standar — Penanganan medis standar menuju fasilitas kesehatan terdekat.'),
-            'Moderate': ('SEDANG (Moderate)', '#405B72', 'Prioritas Menengah — Pengurangan bobot penalti hambatan jalan sebesar 15%.'),
-            'Severe': ('BERAT / FATAL (Severe)', '#141E2B', 'DARURAT PRIORITAS TINGGI — Sirene ambulans aktif (-35% penalti hambatan) menuju RS rujukan IGD trauma lengkap.')
-        }
+        st.session_state.menu_aktif = "Simulasi Jalur Darurat"
+        st.rerun()
 
-        lbl_dt, col_dt, _ = badge_map[pred_dt]
-        lbl_rf, col_rf, desc_rf = badge_map[pred_rf]
-
-        st.markdown("### E. Hasil Prediksi Klasifikasi Model")
-        k1, k2 = st.columns(2)
-        with k1:
-            st.markdown(f'<div style="background:#FFFFFF;padding:20px;border-radius:12px;border-top:5px solid {col_dt};border:1px solid #B2C1C5;"><small style="color:#405B72;font-weight:700;">MODEL DECISION TREE</small><h3 style="color:{col_dt};margin:6px 0;">{lbl_dt}</h3><small style="color:#71899B;">Hasil klasifikasi pohon keputusan tunggal</small></div>', unsafe_allow_html=True)
-        with k2:
-            st.markdown(f'<div style="background:#FFFFFF;padding:20px;border-radius:12px;border-top:5px solid {col_rf};border:1px solid #B2C1C5;"><small style="color:#405B72;font-weight:700;">MODEL RANDOM FOREST (UTAMA)</small><h3 style="color:{col_rf};margin:6px 0;">{lbl_rf}</h3><small style="color:#71899B;">Hasil klasifikasi ensemble 50 pohon (Akurasi 81,77%)</small></div>', unsafe_allow_html=True)
-
-        st.markdown("")
-        if pred_dt != pred_rf:
-            st.warning(f"Catatan Perbandingan: Kedua model memberikan hasil berbeda (**Decision Tree: {lbl_dt}** vs **Random Forest: {lbl_rf}**). Sistem menetapkan hasil **Random Forest** sebagai acuan prioritas karena memiliki stabilitas dan F1-Score lebih tinggi.")
-        else:
-            st.success(f"Konsistensi Model: Kedua algoritma sepakat memprediksi tingkat keparahan **{lbl_rf}**.")
-
-        st.info(f"**Aturan Prioritas Respons Darurat:** {desc_rf}\n\n**Ringkasan Input:** {nama_lokasi} (Kec. {kecamatan_in}) | {nama_hari_id[idx_hari]}, {tgl_kejadian} pukul {jam_kejadian.strftime('%H:%M')} | {tipe_jalan_id} ({jml_kendaraan} kendaraan).")
-        st.caption("*Keterangan: Prediksi di atas merupakan keluaran simulasi model Machine Learning berdasarkan data historis dan bukan penetapan resmi tingkat keparahan kecelakaan di lapangan.*")
 
 def render_evaluasi_model():
     st.markdown("## 📈 Evaluasi & Perbandingan Performa Model")
