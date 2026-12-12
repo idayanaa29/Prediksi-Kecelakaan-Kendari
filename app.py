@@ -19,7 +19,7 @@ css_style = (
     ".stApp { font-family: 'Inter', sans-serif; background-color: #E8E9E2; color: #141E2B; }"
     "h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif !important; color: #141E2B !important; }"
     "section[data-testid='stSidebar'] { background: linear-gradient(180deg, #141E2B 0%, #26394D 100%) !important; }"
-    "section[data-testid='stSidebar'] .stMarkdownContainer, section[data-testid='stSidebar'] label { color: #E8E9E2 !important; font-family: 'Inter', sans-serif !important; }"
+    "section[data-testid='stSidebar'] p, section[data-testid='stSidebar'] label, section[data-testid='stSidebar'] small, section[data-testid='stSidebar'] strong { color: #E8E9E2 !important; font-family: 'Inter', sans-serif !important; }"
     "section[data-testid='stSidebar'] h3 { color: #FFFFFF !important; font-family: 'Space Grotesk', sans-serif !important; }"
     ".hero-box { background-color: #FFFFFF; border-top: 6px solid #26394D; border-bottom: 2px solid #B2C1C5; padding: 26px; border-radius: 12px; margin-bottom: 20px; }"
     ".stat-card { background-color: #FFFFFF; padding: 18px; border-radius: 12px; border-left: 5px solid #405B72; border-top: 1px solid #B2C1C5; margin-bottom: 12px; }"
@@ -28,6 +28,7 @@ css_style = (
     "div.stButton > button:hover, div.stFormSubmitButton > button:hover { background-color: #405B72 !important; }"
     "</style>"
 )
+
 st.markdown(css_style, unsafe_allow_html=True)
 
 @st.cache_resource
@@ -69,12 +70,13 @@ menu_list = ["Beranda", "Ringkasan Dataset", "Eksplorasi Data", "Prediksi Kepara
 
 with st.sidebar:
     st.markdown("### 🚦 PREDIKSI & RUTE DARURAT")
-    st.caption("Sistem Prediksi Keparahan Kecelakaan & Penentuan Jalur Respons Darurat Kota Kendari")
+    st.markdown("<p style='font-size:13px; color:#B2C1C5 !important; line-height:1.5;'>Sistem Prediksi Keparahan Kecelakaan & Penentuan Jalur Respons Darurat Kota Kendari</p>", unsafe_allow_html=True)
     st.markdown("---")
     st.session_state.menu_aktif = st.radio("NAVIGASI UTAMA", menu_list, index=menu_list.index(st.session_state.menu_aktif))
     st.markdown("---")
-    st.markdown("**Metode Inti Sistem :**")
-    st.markdown("<p style='font-size:13px; line-height:1.6; color:#B2C1C5 !important;'>Sistem ini mengintegrasikan klasifikasi tingkat keparahan kecelakaan menggunakan algoritma Decision Tree dan Random Forest dengan pencarian jalur respons darurat tercepat pada jaringan jalan Kota Kendari menggunakan algoritma A* berbasis jarak heuristik Haversine.</p>", unsafe_allow_html=True)
+    st.markdown("<p style='font-size:14px; font-weight:700; color:#FFFFFF !important; margin-bottom:4px;'>Metode Inti Sistem :</p>", unsafe_allow_html=True)
+    st.markdown("<p style='font-size:13px; line-height:1.6; color:#E8E9E2 !important;'>Sistem ini mengintegrasikan klasifikasi tingkat keparahan kecelakaan menggunakan algoritma Decision Tree dan Random Forest dengan pencarian jalur respons darurat tercepat pada jaringan jalan Kota Kendari menggunakan algoritma A* berbasis jarak heuristik Haversine.</p>", unsafe_allow_html=True)
+
 
 def render_beranda():
     st.markdown('<div class="hero-box"><h2 style="color:#141E2B; margin-bottom:8px;">SISTEM PREDIKSI KEJADIAN KECELAKAAN LALU LINTAS KOTA KENDARI</h2><p style="color:#405B72; font-size:15px; margin:0;">Klasifikasi tingkat keparahan kecelakaan menggunakan <b>Decision Tree</b> dan <b>Random Forest</b> serta simulasi penentuan jalur respons darurat tercepat menuju fasilitas kesehatan menggunakan <b>Algoritma A*</b>.</p></div>', unsafe_allow_html=True)
