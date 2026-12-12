@@ -155,7 +155,7 @@ def render_evaluasi_model():
         fig_tune.update_layout(yaxis_range=[0, 100], paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
         st.plotly_chart(fig_tune, use_container_width=True)
 
-        st.markdown("### C. Perbandingan 4 Confusion Matrix (Sebelum vs Sesudah Tuning)")
+    st.markdown("### C. Perbandingan 4 Confusion Matrix (Sebelum vs Sesudah Tuning)")
     labels = ['Ringan (Minor)', 'Sedang (Moderate)', 'Berat (Severe)']
     skala_warna = [[0, '#E8E9E2'], [0.5, '#71899B'], [1, '#141E2B']]
 
