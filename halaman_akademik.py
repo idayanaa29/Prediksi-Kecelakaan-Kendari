@@ -16,15 +16,15 @@ def render_metodologi():
         ("8. Integrasi & Visualisasi Streamlit", "Menghubungkan keluaran tingkat keparahan model terbaik (Random Forest) ke dalam bobot biaya jalan A* pada aplikasi web interaktif.")
     ]
     for judul, desk in alur_steps:
-        st.markdown(f'<div class="stat-card" style="padding:12px 18px;"><b style="color:#324F7B;">{judul}</b><br><span style="color:#334155;font-size:14px;">{desk}</span></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="stat-card" style="padding:12px 18px;"><b style="color:#26394D;">{judul}</b><br><span style="color:#141E2B;font-size:14px;">{desk}</span></div>', unsafe_allow_html=True)
 
     st.markdown("### B. Penjelasan Tiga Algoritma Inti")
     c1, c2, c3 = st.columns(3)
     with c1:
         st.markdown(
             '<div class="sys-card">'
-            '<h4 style="color:#324F7B;">1. Decision Tree</h4>'
-            '<p style="color:#334155;font-size:14px;"><b>Pengertian:</b> Algoritma pembelajaran terawasi berbentuk struktur pohon keputusan hierarkis.<br>'
+            '<h4 style="color:#26394D;">1. Decision Tree</h4>'
+            '<p style="color:#141E2B;font-size:14px;"><b>Pengertian:</b> Algoritma pembelajaran terawasi berbentuk struktur pohon keputusan hierarkis.<br>'
             '<b>Cara Kerja:</b> Memecah dataset berdasarkan fitur paling informatif menggunakan kriteria Gini/Entropy hingga mencapai simpul daun kelas.<br>'
             '<b>Peran:</b> Model <i>baseline</i> yang cepat dan mudah diinterpretasikan aturannya.</p>'
             '</div>', unsafe_allow_html=True
@@ -32,8 +32,8 @@ def render_metodologi():
     with c2:
         st.markdown(
             '<div class="sys-card">'
-            '<h4 style="color:#324F7B;">2. Random Forest</h4>'
-            '<p style="color:#334155;font-size:14px;"><b>Pengertian:</b> Metode <i>ensemble learning</i> yang menggabungkan banyak pohon keputusan (50 pohon).<br>'
+            '<h4 style="color:#26394D;">2. Random Forest</h4>'
+            '<p style="color:#141E2B;font-size:14px;"><b>Pengertian:</b> Metode <i>ensemble learning</i> yang menggabungkan banyak pohon keputusan (50 pohon).<br>'
             '<b>Cara Kerja:</b> Melatih setiap pohon pada sampel acak (<i>bagging</i>) dan menentukan kelas akhir melalui pemungutan suara mayoritas.<br>'
             '<b>Peran:</b> Model utama penentu tingkat keparahan dengan akurasi tertinggi (81,77%).</p>'
             '</div>', unsafe_allow_html=True
@@ -41,8 +41,8 @@ def render_metodologi():
     with c3:
         st.markdown(
             '<div class="sys-card">'
-            '<h4 style="color:#324F7B;">3. A* Pathfinding</h4>'
-            '<p style="color:#334155;font-size:14px;"><b>Pengertian:</b> Algoritma pencarian jalur terpendek berbasis heuristik pada struktur graf.<br>'
+            '<h4 style="color:#26394D;">3. A* Pathfinding</h4>'
+            '<p style="color:#141E2B;font-size:14px;"><b>Pengertian:</b> Algoritma pencarian jalur terpendek berbasis heuristik pada struktur graf.<br>'
             '<b>Fungsi Heuristik:</b> Menggunakan jarak garis lurus permukaan bumi (<i>Haversine</i>) sebagai estimasi biaya <i>h(n)</i> yang bersifat <i>admissible</i>.<br>'
             '<b>Peran:</b> Menghitung rute respons darurat optimal <i>f(n) = g(n) + h(n)</i>.</p>'
             '</div>', unsafe_allow_html=True
@@ -50,7 +50,7 @@ def render_metodologi():
 
     st.markdown("### C. Diagram Arsitektur Integrasi Sistem")
     st.markdown(
-        '<div style="background:#FFFFFF;padding:18px;border-radius:12px;border:2px solid #86A6DE;text-align:center;font-weight:700;color:#324F7B;font-size:15px;">'
+        '<div style="background:#FFFFFF;padding:18px;border-radius:12px;border:2px solid #71899B;text-align:center;font-weight:700;color:#26394D;font-size:15px;">'
         'Dataset (Kaggle + Polres Kendari) &nbsp;➔&nbsp; Preprocessing & Encoding &nbsp;➔&nbsp; '
         'Model ML (DT & RF) &nbsp;➔&nbsp; Prediksi Keparahan &nbsp;➔&nbsp; '
         'Bobot Prioritas A* &nbsp;➔&nbsp; Visualisasi Peta Rute Darurat'
@@ -63,8 +63,8 @@ def render_tentang_penelitian():
 
     st.markdown(
         '<div class="sys-card" style="margin-bottom:16px;">'
-        '<h3 style="color:#324F7B;margin-bottom:6px;">Sistem Prediksi Keparahan Kecelakaan Lalu Lintas dan Penentuan Jalur Respons Darurat Kota Kendari Menggunakan Decision Tree, Random Forest, dan Algoritma A*</h3>'
-        '<p style="color:#5067AA;font-weight:600;margin:0;">Program Studi Ilmu Komputer / Teknik Informatika &bull; Universitas Halu Oleo (Kendari)</p>'
+        '<h3 style="color:#26394D;margin-bottom:6px;">Sistem Prediksi Keparahan Kecelakaan Lalu Lintas dan Penentuan Jalur Respons Darurat Kota Kendari Menggunakan Decision Tree, Random Forest, dan Algoritma A*</h3>'
+        '<p style="color:#405B72;font-weight:600;margin:0;">Program Studi Ilmu Komputer / Teknik Informatika &bull; Universitas Halu Oleo (Kendari)</p>'
         '</div>', unsafe_allow_html=True
     )
 
@@ -72,8 +72,8 @@ def render_tentang_penelitian():
     with col1:
         st.markdown(
             '<div class="sys-card">'
-            '<h4 style="color:#324F7B;">Latar Belakang & Rumusan Masalah</h4>'
-            '<p style="color:#334155;font-size:14px;line-height:1.6;">'
+            '<h4 style="color:#26394D;">Latar Belakang & Rumusan Masalah</h4>'
+            '<p style="color:#141E2B;font-size:14px;line-height:1.6;">'
             'Pertumbuhan volume kendaraan di Kota Kendari meningkatkan risiko kecelakaan lalu lintas dengan tingkat keparahan yang beragam. '
             'Keterlambatan identifikasi tingkat keparahan insiden dan pemilihan rute menuju fasilitas kesehatan dapat memperbesar risiko fatalitas korban. '
             'Penelitian ini merumuskan bagaimana mengintegrasikan klasifikasi tingkat keparahan kecelakaan (<i>Decision Tree</i> & <i>Random Forest</i>) '
@@ -83,8 +83,8 @@ def render_tentang_penelitian():
     with col2:
         st.markdown(
             '<div class="sys-card">'
-            '<h4 style="color:#324F7B;">Tujuan & Manfaat Penelitian</h4>'
-            '<ul style="color:#334155;font-size:14px;line-height:1.6;">'
+            '<h4 style="color:#26394D;">Tujuan & Manfaat Penelitian</h4>'
+            '<ul style="color:#141E2B;font-size:14px;line-height:1.6;">'
             '<li>Membangun model klasifikasi tingkat keparahan kecelakaan yang tervalidasi pada karakteristik lalu lintas Kota Kendari.</li>'
             '<li>Membandingkan kinerja empiris algoritma <i>Decision Tree</i> dan <i>Random Forest</i>.</li>'
             '<li>Mengintegrasikan hasil prediksi keparahan sebagai bobot prioritas jalur respons darurat menggunakan algoritma <i>A*</i>.</li>'
@@ -97,15 +97,15 @@ def render_tentang_penelitian():
     with s1:
         st.markdown(
             '<div class="stat-card">'
-            '<h4 style="color:#324F7B;margin:0 0 6px 0;">SDG 3: Kehidupan Sehat dan Sejahtera</h4>'
-            '<p style="color:#334155;font-size:14px;margin:0;">Mendukung <b>Target 3.6</b> untuk mengurangi jumlah kematian dan cedera akibat kecelakaan lalu lintas jalan raya melalui percepatan estimasi tingkat keparahan dan navigasi medis darurat.</p>'
+            '<h4 style="color:#26394D;margin:0 0 6px 0;">SDG 3: Kehidupan Sehat dan Sejahtera</h4>'
+            '<p style="color:#141E2B;font-size:14px;margin:0;">Mendukung <b>Target 3.6</b> untuk mengurangi jumlah kematian dan cedera akibat kecelakaan lalu lintas jalan raya melalui percepatan estimasi tingkat keparahan dan navigasi medis darurat.</p>'
             '</div>', unsafe_allow_html=True
         )
     with s2:
         st.markdown(
             '<div class="stat-card">'
-            '<h4 style="color:#324F7B;margin:0 0 6px 0;">SDG 11: Kota dan Permukiman Berkelanjutan</h4>'
-            '<p style="color:#334155;font-size:14px;margin:0;">Mendukung <b>Target 11.2</b> dalam menciptakan sistem transportasi perkotaan yang aman, tanggap darurat, dan berbasis analisis data spasial di wilayah Kota Kendari.</p>'
+            '<h4 style="color:#26394D;margin:0 0 6px 0;">SDG 11: Kota dan Permukiman Berkelanjutan</h4>'
+            '<p style="color:#141E2B;font-size:14px;margin:0;">Mendukung <b>Target 11.2</b> dalam menciptakan sistem transportasi perkotaan yang aman, tanggap darurat, dan berbasis analisis data spasial di wilayah Kota Kendari.</p>'
             '</div>', unsafe_allow_html=True
         )
 
