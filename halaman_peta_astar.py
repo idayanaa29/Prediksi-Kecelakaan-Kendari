@@ -31,9 +31,9 @@ def render_peta_kecelakaan(df_kendari):
     k1, k2, k3 = st.columns(3)
     kec_top = df_valid['Kecamatan'].mode()[0] if len(df_valid) > 0 else "-"
     sev_top = df_valid['Label_Keparahan'].mode()[0] if len(df_valid) > 0 else "-"
-    k1.markdown(f'<div class="stat-card"><small style="color:#5067AA;font-weight:700;">TOTAL TITIK VALID</small><h3 style="color:#324F7B;margin:4px 0;">{len(df_valid)} Titik</h3></div>', unsafe_allow_html=True)
-    k2.markdown(f'<div class="stat-card"><small style="color:#5067AA;font-weight:700;">KECAMATAN TERBANYAK</small><h3 style="color:#324F7B;margin:4px 0;">{kec_top}</h3></div>', unsafe_allow_html=True)
-    k3.markdown(f'<div class="stat-card"><small style="color:#5067AA;font-weight:700;">KATEGORI DOMINAN</small><h3 style="color:#324F7B;margin:4px 0;">{sev_top}</h3></div>', unsafe_allow_html=True)
+    k1.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">TOTAL TITIK VALID</small><h3 style="color:#26394D;margin:4px 0;">{len(df_valid)} Titik</h3></div>', unsafe_allow_html=True)
+    k2.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">KECAMATAN TERBANYAK</small><h3 style="color:#26394D;margin:4px 0;">{kec_top}</h3></div>', unsafe_allow_html=True)
+    k3.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">KATEGORI DOMINAN</small><h3 style="color:#26394D;margin:4px 0;">{sev_top}</h3></div>', unsafe_allow_html=True)
 
     st.caption("Legenda Warna Titik: 🟢 Hijau = Ringan (LL) | 🟡 Kuning = Sedang (CT) | 🔴 Merah = Berat/Fatal (MD)")
 
@@ -112,9 +112,9 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
     with col_map:
         st.markdown("### D. Hasil Simulasi Rute Tercepat A*")
         m1, m2, m3 = st.columns(3)
-        m1.markdown(f'<div class="stat-card"><small style="color:#5067AA;font-weight:700;">TOTAL JARAK</small><h3 style="color:#324F7B;margin:4px 0;">{total_jarak:.2f} km</h3></div>', unsafe_allow_html=True)
-        m2.markdown(f'<div class="stat-card"><small style="color:#5067AA;font-weight:700;">ESTIMASI WAKTU</small><h3 style="color:#324F7B;margin:4px 0;">{total_waktu/60.0:.2f} mnt</h3></div>', unsafe_allow_html=True)
-        m3.markdown(f'<div class="stat-card"><small style="color:#5067AA;font-weight:700;">SIMPUL DILALUI</small><h3 style="color:#324F7B;margin:4px 0;">{len(rute_nodes)} titik</h3></div>', unsafe_allow_html=True)
+        m1.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">TOTAL JARAK</small><h3 style="color:#26394D;margin:4px 0;">{total_jarak:.2f} km</h3></div>', unsafe_allow_html=True)
+        m2.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">ESTIMASI WAKTU</small><h3 style="color:#26394D;margin:4px 0;">{total_waktu/60.0:.2f} mnt</h3></div>', unsafe_allow_html=True)
+        m3.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">SIMPUL DILALUI</small><h3 style="color:#26394D;margin:4px 0;">{len(rute_nodes)} titik</h3></div>', unsafe_allow_html=True)
 
         s = chr(47)
         g_road = f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=m&x=" + "{x}&y={y}&z={z}"
@@ -125,7 +125,7 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
 
         if rute_nodes:
             coords = [(float(G_kendari.nodes[n]['y']), float(G_kendari.nodes[n]['x'])) for n in rute_nodes]
-            folium.PolyLine(coords, color='#5067AA', weight=6, opacity=0.95, tooltip="Jalur Optimal A*").add_to(peta_a)
+            folium.PolyLine(coords, color='#26394D', weight=6, opacity=0.95, tooltip="Jalur Optimal A*").add_to(peta_a)
 
         info_start = node_pos_layanan[pilihan_rs]
         folium.Marker([info_start['lat'], info_start['lon']], popup=f"START: {pilihan_rs}", tooltip=pilihan_rs, icon=folium.Icon(color='blue', icon='plus-sign')).add_to(peta_a)
