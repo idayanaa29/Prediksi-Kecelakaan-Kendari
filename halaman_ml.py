@@ -155,15 +155,48 @@ def render_evaluasi_model():
         fig_tune.update_layout(yaxis_range=[0, 100], paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
         st.plotly_chart(fig_tune, use_container_width=True)
 
-    st.markdown("### C. Confusion Matrix Model pada Data Uji Kendari (181 Insiden)")
-    cm1, cm2 = st.columns(2)
+        st.markdown("### C. Perbandingan 4 Confusion Matrix (Sebelum vs Sesudah Tuning)")
     labels = ['Ringan (Minor)', 'Sedang (Moderate)', 'Berat (Severe)']
+    skala_warna = [[0, '#E8E9E2'], [0.5, '#71899B'], [1, '#141E2B']]
+
+    st.markdown("#### 1. Sebelum Tuning (Baseline Global — Data Uji Kendari: 904 Insiden)")
+    cm1, cm2 = st.columns(2)
     with cm1:
-        z_dt = [[124, 1, 33], [0, 0, 1], [11, 0, 11]]
-        fig_cm_dt = px.imshow(
-            z_dt, x=labels, y=labels, text_auto=True,
-            color_continuous_scale=[[0, '#E8E9E2'], [0.5, '#71899B'], [1, '#141E2B']],
-            title="Confusion Matrix: Decision Tree"
+        z_dt_base = [[206, 179, 405], [0, 2, 1], [23, 28, 60]]
+        fig_cm_dt_base = px.imshow(
+            z_dt_base, x=labels, y=labels, text_auto=True,
+            color_continuous_scale=skala_warna,
+            title="Decision Tree (Sebelum Tuning - Akurasi 29,65%)"
         )
-        fig_cm_dt.update_layout(xaxis_title="Prediksi Model", yaxis_title="Label Aktual", paper_bgcolor='rgba(0,0,0,0)')
-        st.plotly_chart(fig_cm_dt, use_container_width=True)
+        fig_cm_dt_base.update_layout(xaxis_title="Prediksi Model", yaxis_title="Label Aktual", paper_bgcolor='rgba(0,0,0,0)')
+        st.plotly_chart(fig_cm_dt_base, use_container_width=True)
+    with cm2:
+        z_rf_base = [[206, 198, 386], [0, 2, 1], [29, 33, 49]]
+        fig_cm_rf_base = px.imshow(
+            z_rf_base, x=labels, y=labels, text_auto=True,
+            color_continuous_scale=skala_warna,
+            title="Random Forest (Sebelum Tuning - Akurasi 28,54%)"
+        )
+        fig_cm_rf_base.update_layout(xaxis_title="Prediksi Model", yaxis_title="Label Aktual", paper_bgcolor='rgba(0,0,0,0)')
+        st.plotly_chart(fig_cm_rf_base, use_container_width=True)
+
+    st.markdown("#### 2. Sesudah Tuning (Adaptasi Lokal — Data Uji Kendari: 181 Insiden)")
+    cm3, cm4 = st.columns(2)
+    with cm3:
+        z_dt_tuned = [[124, 1, 33], [0, 0, 1], [11, 0, 11]]
+        fig_cm_dt_tuned = px.imshow(
+            z_dt_tuned, x=labels, y=labels, text_auto=True,
+            color_continuous_scale=skala_warna,
+            title="Decision Tree (Sesudah Tuning - Akurasi 74,59%)"
+        )
+        fig_cm_dt_tuned.update_layout(xaxis_title="Prediksi Model", yaxis_title="Label Aktual", paper_bgcolor='rgba(0,0,0,0)')
+        st.plotly_chart(fig_cm_dt_tuned, use_container_width=True)
+    with cm4:
+        z_rf_tuned = [[140, 0, 18], [0, 0, 1], [14, 0, 8]]
+        fig_cm_rf_tuned = px.imshow(
+            z_rf_tuned, x=labels, y=labels, text_auto=True,
+            color_continuous_scale=skala_warna,
+            title="Random Forest (Sesudah Tuning - Akurasi 81,77%)"
+        )
+        fig_cm_rf_tuned.update_layout(xaxis_title="Prediksi Model", yaxis_title="Label Aktual", paper_bgcolor='rgba(0,0,0,0)')
+        st.plotly_chart(fig_cm_rf_tuned, use_container_width=True)
