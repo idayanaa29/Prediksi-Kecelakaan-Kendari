@@ -12,7 +12,7 @@ from halaman_peta_astar import render_peta_kecelakaan, render_simulasi_astar
 from halaman_akademik import render_metodologi, render_tentang_penelitian
 
 st.set_page_config(
-    page_title="Sistem Prediksi Keparahan Kecelakaan & Rute Darurat - Kota Kendari",
+    page_title="Sistem Prediksi Kecelakaan & Jalur Darurat - Kota Kendari",
     page_icon="🚦",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -21,16 +21,16 @@ st.set_page_config(
 css_style = (
     "<style>"
     "@import url('https://googleapis.com');"
-    "html, body, [class*='css'], .stApp { font-family: 'Inter', sans-serif !important; background-color: #DCE3EF; color: #111522; }"
-    "h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif !important; color: #1E263B !important; letter-spacing: -0.02em; }"
-    "section[data-testid='stSidebar'] { background: linear-gradient(180deg, #111522 0%, #1E263B 100%) !important; }"
-    "section[data-testid='stSidebar'] * { color: #DCE3EF !important; font-family: 'Inter', sans-serif !important; }"
+    "html, body, [class*='css'], .stApp { font-family: 'Inter', sans-serif !important; background-color: #F8F8F8; color: #324F7B; }"
+    "h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif !important; color: #324F7B !important; letter-spacing: -0.02em; }"
+    "section[data-testid='stSidebar'] { background-color: #324F7B !important; }"
+    "section[data-testid='stSidebar'] * { color: #F8F8F8 !important; font-family: 'Inter', sans-serif !important; }"
     "section[data-testid='stSidebar'] h3 { font-family: 'Space Grotesk', sans-serif !important; color: #FFFFFF !important; }"
-    ".hero-box { background-color: #FFFFFF; border-top: 6px solid #1E263B; border-bottom: 2px solid #9BA9C4; padding: 28px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(17,21,34,0.08); }"
-    ".stat-card { background-color: #FFFFFF; padding: 18px; border-radius: 12px; border-left: 5px solid #303D59; border-top: 1px solid #9BA9C4; box-shadow: 0 2px 6px rgba(17,21,34,0.06); margin-bottom: 12px; }"
-    ".sys-card { background-color: #FFFFFF; padding: 20px; border-radius: 12px; border-top: 4px solid #536684; border-left: 1px solid #9BA9C4; border-right: 1px solid #9BA9C4; border-bottom: 1px solid #9BA9C4; box-shadow: 0 2px 6px rgba(17,21,34,0.06); height: 100%; }"
-    "div.stButton > button, div.stFormSubmitButton > button { background-color: #303D59 !important; color: #FFFFFF !important; font-family: 'Space Grotesk', sans-serif !important; border-radius: 8px !important; border: none !important; font-weight: 600 !important; }"
-    "div.stButton > button:hover, div.stFormSubmitButton > button:hover { background-color: #536684 !important; }"
+    ".hero-box { background-color: #FFFFFF; border-top: 6px solid #324F7B; border-bottom: 2px solid #86A6DE; padding: 28px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(50,79,123,0.08); }"
+    ".stat-card { background-color: #FFFFFF; padding: 18px; border-radius: 12px; border-left: 5px solid #5067AA; border-top: 1px solid #86A6DE; box-shadow: 0 2px 6px rgba(50,79,123,0.06); margin-bottom: 12px; }"
+    ".sys-card { background-color: #FFFFFF; padding: 20px; border-radius: 12px; border-top: 4px solid #5067AA; border-left: 1px solid #86A6DE; border-right: 1px solid #86A6DE; border-bottom: 1px solid #86A6DE; box-shadow: 0 2px 6px rgba(50,79,123,0.06); height: 100%; }"
+    "div.stButton > button, div.stFormSubmitButton > button { background-color: #5067AA !important; color: #FFFFFF !important; font-family: 'Space Grotesk', sans-serif !important; border-radius: 8px !important; border: none !important; font-weight: 600 !important; }"
+    "div.stButton > button:hover, div.stFormSubmitButton > button:hover { background-color: #324F7B !important; }"
     "</style>"
 )
 st.markdown(css_style, unsafe_allow_html=True)
@@ -96,7 +96,7 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("**Metode Inti Sistem :**")
     st.markdown(
-        "<p style='font-size:13px; line-height:1.6; color:#9BA9C4 !important; margin-top:4px;'>"
+        "<p style='font-size:13px; line-height:1.6; color:#F8F8F8 !important; margin-top:4px;'>"
         "Sistem ini mengintegrasikan klasifikasi tingkat keparahan kecelakaan menggunakan algoritma "
         "Decision Tree dan Random Forest dengan pencarian jalur respons darurat tercepat pada jaringan "
         "jalan Kota Kendari menggunakan algoritma A* berbasis jarak heuristik Haversine."
@@ -104,11 +104,11 @@ with st.sidebar:
         unsafe_allow_html=True
     )
 
-if st.session_state.menu_aktif == "Beranda":
+def render_beranda():
     hero_html = (
         '<div class="hero-box">'
-        '<h2 style="color:#1E263B; margin-bottom:8px;">SISTEM PREDIKSI KEJADIAN KECELAKAAN LALU LINTAS KOTA KENDARI</h2>'
-        '<p style="color:#536684; font-size:15px; margin:0;">Klasifikasi tingkat keparahan kecelakaan menggunakan <b>Decision Tree</b> dan <b>Random Forest</b> serta simulasi penentuan jalur respons darurat tercepat menuju fasilitas kesehatan menggunakan <b>Algoritma A*</b>.</p>'
+        '<h2 style="color:#324F7B; margin-bottom:8px;">SISTEM PREDIKSI KEJADIAN KECELAKAAN LALU LINTAS KOTA KENDARI</h2>'
+        '<p style="color:#5067AA; font-size:15px; margin:0;">Klasifikasi tingkat keparahan kecelakaan menggunakan <b>Decision Tree</b> dan <b>Random Forest</b> serta simulasi penentuan jalur respons darurat tercepat menuju fasilitas kesehatan menggunakan <b>Algoritma A*</b>.</p>'
         '</div>'
     )
     st.markdown(hero_html, unsafe_allow_html=True)
@@ -129,15 +129,15 @@ if st.session_state.menu_aktif == "Beranda":
     kasus_fatal = int((df_kendari['Accident_Severity'] == 'Fatal').sum())
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.markdown(f'<div class="stat-card"><small style="color:#536684;font-weight:700;">TOTAL KECELAKAAN</small><h2 style="color:#1E263B;margin:4px 0;">{total_kasus}</h2><small style="color:#536684;">Insiden unik tervalidasi</small></div>', unsafe_allow_html=True)
-    c2.markdown(f'<div class="stat-card"><small style="color:#536684;font-weight:700;">KATEGORI RINGAN (LL)</small><h2 style="color:#1E263B;margin:4px 0;">{kasus_ringan}</h2><small style="color:#536684;">Insiden luka ringan</small></div>', unsafe_allow_html=True)
-    c3.markdown(f'<div class="stat-card"><small style="color:#536684;font-weight:700;">KATEGORI BERAT (MD)</small><h2 style="color:#1E263B;margin:4px 0;">{kasus_fatal}</h2><small style="color:#536684;">Insiden fatal / meninggal</small></div>', unsafe_allow_html=True)
-    c4.markdown('<div class="stat-card"><small style="color:#536684;font-weight:700;">PERIODE DATA</small><h2 style="color:#1E263B;margin:4px 0;">2023–2026</h2><small style="color:#536684;">Jan 2023 s/d Mei 2026</small></div>', unsafe_allow_html=True)
+    c1.markdown(f'<div class="stat-card"><small style="color:#5067AA;font-weight:700;">TOTAL KECELAKAAN</small><h2 style="color:#324F7B;margin:4px 0;">{total_kasus}</h2><small style="color:#5067AA;">Insiden unik tervalidasi</small></div>', unsafe_allow_html=True)
+    c2.markdown(f'<div class="stat-card"><small style="color:#5067AA;font-weight:700;">KATEGORI RINGAN (LL)</small><h2 style="color:#324F7B;margin:4px 0;">{kasus_ringan}</h2><small style="color:#5067AA;">Insiden luka ringan</small></div>', unsafe_allow_html=True)
+    c3.markdown(f'<div class="stat-card"><small style="color:#5067AA;font-weight:700;">KATEGORI BERAT (MD)</small><h2 style="color:#324F7B;margin:4px 0;">{kasus_fatal}</h2><small style="color:#5067AA;">Insiden fatal / meninggal</small></div>', unsafe_allow_html=True)
+    c4.markdown('<div class="stat-card"><small style="color:#5067AA;font-weight:700;">PERIODE DATA</small><h2 style="color:#324F7B;margin:4px 0;">2023–2026</h2><small style="color:#5067AA;">Jan 2023 s/d Mei 2026</small></div>', unsafe_allow_html=True)
 
     st.markdown("### Arsitektur Pilar Sistem")
     s1, s2, s3 = st.columns(3)
-    s1.markdown('<div class="sys-card"><h4 style="color:#1E263B;">1. Machine Learning</h4><p style="color:#303D59;font-size:14px;">Membandingkan algoritma <b>Decision Tree</b> dan <b>Random Forest</b> untuk memprediksi kelas keparahan kecelakaan (Ringan, Sedang, Berat) berdasarkan karakteristik waktu, lokasi, dan keterlibatan kendaraan.</p></div>', unsafe_allow_html=True)
-    s2.markdown('<div class="sys-card"><h4 style="color:#1E263B;">2. Geographic Visualization</h4><p style="color:#303D59;font-size:14px;">Pemetaan spasial interaktif persebaran lokasi kecelakaan tervalidasi di wilayah Kota Kendari beserta identifikasi titik fasilitas kesehatan rujukan.</p></div>', unsafe_allow_html=True)
-    s3.markdown('<div class="sys-card"><h4 style="color:#1E263B;">3. A* Pathfinding</h4><p style="color:#303D59;font-size:14px;">Penentuan rute respons darurat tercepat pada graf jaringan jalan Kota Kendari menggunakan fungsi evaluasi <i>f(n) = g(n) + h(n)</i> yang terintegrasi dengan tingkat keparahan kecelakaan.</p></div>', unsafe_allow_html=True)
+    s1.markdown('<div class="sys-card"><h4 style="color:#324F7B;">1. Machine Learning</h4><p style="color:#324F7B;font-size:14px;">Membandingkan algoritma <b>Decision Tree</b> dan <b>Random Forest</b> untuk memprediksi kelas keparahan kecelakaan berdasarkan karakteristik waktu, lokasi, dan keterlibatan kendaraan.</p></div>', unsafe_allow_html=True)
+    s2.markdown('<div class="sys-card"><h4 style="color:#324F7B;">2. Geographic Visualization</h4><p style="color:#324F7B;font-size:14px;">Pemetaan spasial interaktif persebaran lokasi kecelakaan tervalidasi di wilayah Kota Kendari beserta identifikasi titik fasilitas kesehatan rujukan.</p></div>', unsafe_allow_html=True)
+    s3.markdown('<div class="sys-card"><h4 style="color:#324F7B;">3. A* Pathfinding</h4><p style="color:#324F7B;font-size:14px;">Penentuan rute respons darurat tercepat pada graf jaringan jalan Kota Kendari menggunakan fungsi evaluasi <i>f(n) = g(n) + h(n)</i> yang terintegrasi dengan tingkat keparahan kecelakaan.</p></div>', unsafe_allow_html=True)
 
     st.markdown("### Relevansi Penelitian & Tujuan Pembangunan Berkelanjutan (SDGs)")
