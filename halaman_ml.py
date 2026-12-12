@@ -1,0 +1,163 @@
+import streamlit as st
+import pandas as pd
+import numpy as np
+import datetime
+import plotly.express as px
+
+def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
+    st.markdown("## 🔍 Prediksi Tingkat Keparahan Kecelakaan")
+    st.markdown("Masukkan parameter lokasi, waktu, dan kondisi kecelakaan untuk memprediksi tingkat keparahan menggunakan **Decision Tree** dan **Random Forest**.")
+
+    with st.form("form_prediksi_keparahan"):
+        st.markdown("### A. Informasi Lokasi Kejadian")
+        c_lok1, c_lok2 = st.columns(2)
+        with c_lok1:
+            nama_lokasi = st.text_input("Nama Lokasi / Jalan:", value="Jalan Abdullah Silondae")
+            lat_in = st.number_input("Latitude (Lintang):", value=-3.97146, format="%.5f")
+        with c_lok2:
+            kecamatan_in = st.text_input("Kecamatan:", value="Mandonga")
+            lon_in = st.number_input("Longitude (Bujur):", value=122.51948, format="%.5f")
+
+        st.markdown("---")
+        st.markdown("### B. Informasi Waktu Kejadian")
+        c_w1, c_w2, c_w3 = st.columns(3)
+        with c_w1:
+            tgl_kejadian = st.date_input("Tanggal Kejadian:", value=datetime.date(2026, 12, 12))
+        with c_w2:
+            nama_hari_id = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+            nama_hari_en = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+            idx_hari = tgl_kejadian.weekday()
+            st.text_input("Hari Kejadian (Otomatis):", value=nama_hari_id[idx_hari], disabled=True)
+        with c_w3:
+            jam_kejadian = st.time_input("Jam Kejadian:", value=datetime.time(21, 35))
+
+        st.markdown("---")
+        st.markdown("### C. Parameter Kondisi Kecelakaan")
+        c_p1, c_p2, c_p3 = st.columns(3)
+        with c_p1:
+            tipe_jalan_id = st.selectbox("Tipe Jalan:", ["Jalan Lingkungan / Lorong", "Jalan Utama Kota (Arteri)", "Jalan Poros / By Pass"], index=1)
+        with c_p2:
+            jml_kendaraan = st.number_input("Jumlah Kendaraan Terlibat:", min_value=1, max_value=10, value=2, step=1)
+        with c_p3:
+            pejalan_kaki = st.selectbox("Melibatkan Pejalan Kaki?", ["Tidak", "Ya (Melibatkan Pejalan Kaki)"])
+
+        submitted = st.form_submit_button("PREDIKSI TINGKAT KEPARAHAN", use_container_width=True)
+
+    if submitted:
+        jam_int = jam_kejadian.hour
+        time_of_day = 'Morning' if 6 <= jam_int < 12 else ('Afternoon' if 12 <= jam_int < 18 else ('Evening' if 18 <= jam_int < 21 else 'Night'))
+        kec_urban = ['KADIA', 'MANDONGA', 'WUA-WUA', 'KAMBU', 'BARUGA', 'POASIA', 'KENDARI', 'KENDARI BARAT', 'ABELI', 'PUUWATU', 'NAMBO']
+        urban_rural = 'Urban' if any(u in kecamatan_in.upper() for u in kec_urban) else 'Rural'
+        map_jalan = {"Jalan Lingkungan / Lorong": "Street", "Jalan Utama Kota (Arteri)": "Main Road", "Jalan Poros / By Pass": "Highway"}
+
+        df_input = pd.DataFrame([{
+            'Time of Day': time_of_day,
+            'Day of Week': nama_hari_en[idx_hari],
+            'Urban/Rural': urban_rural,
+            'Road Type': map_jalan[tipe_jalan_id],
+            'Number of Vehicles Involved': int(jml_kendaraan),
+            'Pedestrians Involved': 1 if "Ya" in pejalan_kaki else 0
+        }])
+        X_in_enc = pd.get_dummies(df_input).reindex(columns=feature_cols, fill_value=0)
+
+        pred_dt = dt_model.predict(X_in_enc)[0]
+        pred_rf = rf_model.predict(X_in_enc)[0]
+
+        st.session_state.last_pred_rf = pred_rf
+        st.session_state.last_lat = lat_in
+        st.session_state.last_lon = lon_in
+        st.session_state.last_lokasi = f"{nama_lokasi}, Kec. {kecamatan_in}"
+
+        badge_map = {
+            'Minor': ('RINGAN (Minor)', '#86A6DE', 'Prioritas Standar — Penanganan medis standar menuju fasilitas kesehatan terdekat.'),
+            'Moderate': ('SEDANG (Moderate)', '#5067AA', 'Prioritas Menengah — Pengurangan bobot penalti hambatan jalan sebesar 15%.'),
+            'Severe': ('BERAT / FATAL (Severe)', '#324F7B', 'DARURAT PRIORITAS TINGGI — Sirene ambulans aktif (-35% penalti hambatan) menuju RS rujukan IGD trauma lengkap.')
+        }
+
+        lbl_dt, col_dt, _ = badge_map[pred_dt]
+        lbl_rf, col_rf, desc_rf = badge_map[pred_rf]
+
+        st.markdown("### E. Hasil Prediksi Klasifikasi Model")
+        k1, k2 = st.columns(2)
+        with k1:
+            st.markdown(f'<div style="background:#FFFFFF;padding:20px;border-radius:12px;border-top:5px solid {col_dt};border-left:1px solid #86A6DE;border-right:1px solid #86A6DE;border-bottom:1px solid #86A6DE;"><small style="color:#5067AA;font-weight:700;">MODEL DECISION TREE</small><h3 style="color:{col_dt};margin:6px 0;">{lbl_dt}</h3><small style="color:#64748B;">Hasil klasifikasi pohon keputusan tunggal</small></div>', unsafe_allow_html=True)
+        with k2:
+            st.markdown(f'<div style="background:#FFFFFF;padding:20px;border-radius:12px;border-top:5px solid {col_rf};border-left:1px solid #86A6DE;border-right:1px solid #86A6DE;border-bottom:1px solid #86A6DE;"><small style="color:#5067AA;font-weight:700;">MODEL RANDOM FOREST (UTAMA)</small><h3 style="color:{col_rf};margin:6px 0;">{lbl_rf}</h3><small style="color:#64748B;">Hasil klasifikasi ensemble 50 pohon (Akurasi 81,77%)</small></div>', unsafe_allow_html=True)
+
+        st.markdown("")
+        if pred_dt != pred_rf:
+            st.warning(f"Catatan Perbandingan: Kedua model memberikan hasil berbeda (**Decision Tree: {lbl_dt}** vs **Random Forest: {lbl_rf}**). Sistem menetapkan hasil **Random Forest** sebagai acuan prioritas karena memiliki stabilitas dan F1-Score lebih tinggi.")
+        else:
+            st.success(f"Konsistensi Model: Kedua algoritma sepakat memprediksi tingkat keparahan **{lbl_rf}**.")
+
+        st.info(f"**Aturan Prioritas Respons Darurat:** {desc_rf}\n\n**Ringkasan Input:** {nama_lokasi} (Kec. {kecamatan_in}) | {nama_hari_id[idx_hari]}, {tgl_kejadian} pukul {jam_kejadian.strftime('%H:%M')} | {tipe_jalan_id} ({jml_kendaraan} kendaraan).")
+        st.caption("*Keterangan: Prediksi di atas merupakan keluaran simulasi model Machine Learning berdasarkan data historis dan bukan penetapan resmi tingkat keparahan kecelakaan di lapangan.*")
+
+def render_evaluasi_model():
+    st.markdown("## 📈 Evaluasi & Perbandingan Performa Model")
+    st.markdown("Hasil pengujian empiris algoritma **Decision Tree** dan **Random Forest** menggunakan skema pembagian data **80% Latih : 20% Uji** serta eksperimen *Hyperparameter Tuning* (`GridSearchCV`).")
+
+    st.markdown("### A. Perbandingan Performa Model Terbaik (Data Uji Kendari — 20% / 181 Kasus)")
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown(
+            '<div class="sys-card">'
+            '<h4 style="color:#324F7B;">Decision Tree (Tuned)</h4>'
+            '<p style="color:#5067AA;font-size:13px;">Parameter: <code>max_depth=10, min_samples_split=10, class_weight=balanced</code></p>'
+            '<ul style="color:#334155;font-size:15px;line-height:1.8;">'
+            '<li><b>Accuracy:</b> 74,59%</li>'
+            '<li><b>Precision (Weighted):</b> 84,12%</li>'
+            '<li><b>Recall (Weighted):</b> 74,59%</li>'
+            '<li><b>F1-Score (Weighted):</b> 78,15%</li>'
+            '</ul></div>', unsafe_allow_html=True
+        )
+    with c2:
+        st.markdown(
+            '<div class="sys-card">'
+            '<h4 style="color:#5067AA;">Random Forest (Tuned — Model Terbaik)</h4>'
+            '<p style="color:#5067AA;font-size:13px;">Parameter: <code>n_estimators=50, max_depth=8, class_weight=balanced</code></p>'
+            '<ul style="color:#334155;font-size:15px;line-height:1.8;">'
+            '<li><b>Accuracy:</b> 81,77%</li>'
+            '<li><b>Precision (Weighted):</b> 83,45%</li>'
+            '<li><b>Recall (Weighted):</b> 81,77%</li>'
+            '<li><b>F1-Score (Weighted):</b> 82,24%</li>'
+            '</ul></div>', unsafe_allow_html=True
+        )
+
+    st.markdown("### B. Grafik Perbandingan Metrik & Dampak Hyperparameter Tuning")
+    g1, g2 = st.columns(2)
+    with g1:
+        df_bar = pd.DataFrame({
+            'Metrik': ['Accuracy', 'Precision', 'Recall', 'F1-Score'] * 2,
+            'Skor (%)': [74.59, 84.12, 74.59, 78.15, 81.77, 83.45, 81.77, 82.24],
+            'Model': ['Decision Tree'] * 4 + ['Random Forest'] * 4
+        })
+        fig_bar = px.bar(
+            df_bar, x='Metrik', y='Skor (%)', color='Model', barmode='group', text='Skor (%)',
+            title="Perbandingan Metrik Evaluasi (Sesudah Tuning)",
+            color_discrete_map={'Decision Tree': '#86A6DE', 'Random Forest': '#324F7B'}
+        )
+        fig_bar.update_traces(textposition='outside')
+        fig_bar.update_layout(yaxis_range=[0, 100], paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
+        st.plotly_chart(fig_bar, use_container_width=True)
+
+    with g2:
+        df_tune = pd.DataFrame({
+            'Tahap': ['Sebelum Tuning (Baseline)', 'Sesudah Tuning (Adaptasi Lokal)'] * 2,
+            'Akurasi (%)': [29.65, 74.59, 28.54, 81.77],
+            'Model': ['Decision Tree', 'Decision Tree', 'Random Forest', 'Random Forest']
+        })
+        fig_tune = px.bar(
+            df_tune, x='Tahap', y='Akurasi (%)', color='Model', barmode='group', text='Akurasi (%)',
+            title="Lonjakan Akurasi Sebelum vs Sesudah Tuning",
+            color_discrete_map={'Decision Tree': '#86A6DE', 'Random Forest': '#324F7B'}
+        )
+        fig_tune.update_traces(textposition='outside')
+        fig_tune.update_layout(yaxis_range=[0, 100], paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
+        st.plotly_chart(fig_tune, use_container_width=True)
+
+    st.markdown("### C. Confusion Matrix Model pada Data Uji Kendari (181 Insiden)")
+    cm1, cm2 = st.columns(2)
+    labels = ['Ringan (Minor)', 'Sedang (Moderate)', 'Berat (Severe)']
+    with cm1:
+        z_dt = [[124, 1, 33], [0, 0, 1], [11, 0, 11]]
