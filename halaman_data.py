@@ -10,8 +10,8 @@ def render_ringkasan_dataset(df_kendari):
     with col_kgl:
         st.markdown(
             '<div class="sys-card">'
-            '<h4 style="color:#324F7B;">1. Dataset Global (Kaggle)</h4>'
-            '<ul style="color:#334155; font-size:14px; line-height:1.7;">'
+            '<h4 style="color:#26394D;">1. Dataset Global (Kaggle)</h4>'
+            '<ul style="color:#141E2B; font-size:14px; line-height:1.7;">'
             '<li><b>Nama Dataset:</b> Global Road Accidents Dataset</li>'
             '<li><b>Sumber:</b> Kaggle Public Repository (ankushpanday1)</li>'
             '<li><b>Ukuran Data:</b> 132.000 baris &times; 30 kolom (0 duplikat)</li>'
@@ -25,8 +25,8 @@ def render_ringkasan_dataset(df_kendari):
         jml_gps = int(df_kendari['Latitude'].notna().sum())
         st.markdown(
             '<div class="sys-card">'
-            '<h4 style="color:#324F7B;">2. Dataset Lokal (Polres Kota Kendari)</h4>'
-            '<ul style="color:#334155; font-size:14px; line-height:1.7;">'
+            '<h4 style="color:#26394D;">2. Dataset Lokal (Polres Kota Kendari)</h4>'
+            '<ul style="color:#141E2B; font-size:14px; line-height:1.7;">'
             '<li><b>Sumber Data:</b> Satlantas Polres Kota Kendari (Data Dinas)</li>'
             '<li><b>Periode Data:</b> Januari 2023 &ndash; Mei 2026</li>'
             f'<li><b>Jumlah Kejadian Tervalidasi:</b> {len(df_kendari)} insiden unik (dari 1.370 catatan korban)</li>'
@@ -40,11 +40,11 @@ def render_ringkasan_dataset(df_kendari):
     st.markdown("---")
     st.markdown("### Statistik Skema Pemodelan")
     s1, s2, s3, s4, s5 = st.columns(5)
-    s1.markdown(f'<div class="stat-card"><small style="color:#5067AA;font-weight:700;">TOTAL DATA LOKAL</small><h3 style="color:#324F7B;margin:4px 0;">{len(df_kendari)}</h3><small style="color:#64748B;">Insiden unik</small></div>', unsafe_allow_html=True)
-    s2.markdown('<div class="stat-card"><small style="color:#5067AA;font-weight:700;">KELAS TARGET</small><h3 style="color:#324F7B;margin:4px 0;">3 Kelas</h3><small style="color:#64748B;">Ringan, Sedang, Berat</small></div>', unsafe_allow_html=True)
-    s3.markdown('<div class="stat-card"><small style="color:#5067AA;font-weight:700;">JUMLAH FITUR</small><h3 style="color:#324F7B;margin:4px 0;">6 Fitur</h3><small style="color:#64748B;">18 fitur hasil encoding</small></div>', unsafe_allow_html=True)
-    s4.markdown('<div class="stat-card"><small style="color:#5067AA;font-weight:700;">DATA LATIH (80%)</small><h3 style="color:#324F7B;margin:4px 0;">5.723</h3><small style="color:#64748B;">5.000 Kaggle + 723 Kdr</small></div>', unsafe_allow_html=True)
-    s5.markdown('<div class="stat-card"><small style="color:#5067AA;font-weight:700;">DATA UJI (20%)</small><h3 style="color:#324F7B;margin:4px 0;">181</h3><small style="color:#64748B;">Data uji murni Kendari</small></div>', unsafe_allow_html=True)
+    s1.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">TOTAL DATA LOKAL</small><h3 style="color:#26394D;margin:4px 0;">{len(df_kendari)}</h3><small style="color:#405B72;">Insiden unik</small></div>', unsafe_allow_html=True)
+    s2.markdown('<div class="stat-card"><small style="color:#71899B;font-weight:700;">KELAS TARGET</small><h3 style="color:#26394D;margin:4px 0;">3 Kelas</h3><small style="color:#405B72;">Ringan, Sedang, Berat</small></div>', unsafe_allow_html=True)
+    s3.markdown('<div class="stat-card"><small style="color:#71899B;font-weight:700;">JUMLAH FITUR</small><h3 style="color:#26394D;margin:4px 0;">6 Fitur</h3><small style="color:#405B72;">18 fitur hasil encoding</small></div>', unsafe_allow_html=True)
+    s4.markdown('<div class="stat-card"><small style="color:#71899B;font-weight:700;">DATA LATIH (80%)</small><h3 style="color:#26394D;margin:4px 0;">5.723</h3><small style="color:#405B72;">5.000 Kaggle + 723 Kdr</small></div>', unsafe_allow_html=True)
+    s5.markdown('<div class="stat-card"><small style="color:#71899B;font-weight:700;">DATA UJI (20%)</small><h3 style="color:#26394D;margin:4px 0;">181</h3><small style="color:#405B72;">Data uji murni Kendari</small></div>', unsafe_allow_html=True)
 
     st.markdown("### Distribusi Data Polres Kota Kendari (2023–2026)")
     g1, g2 = st.columns(2)
@@ -55,7 +55,7 @@ def render_ringkasan_dataset(df_kendari):
             df_sev, names='Tingkat Keparahan', values='Jumlah', hole=0.45,
             title="1. Proporsi Tingkat Keparahan Kecelakaan",
             color='Tingkat Keparahan',
-            color_discrete_map={'Ringan': '#86A6DE', 'Sedang': '#5067AA', 'Berat': '#324F7B'}
+            color_discrete_map={'Ringan': '#71899B', 'Sedang': '#405B72', 'Berat': '#141E2B'}
         )
         fig_sev.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
         st.plotly_chart(fig_sev, use_container_width=True)
@@ -66,7 +66,7 @@ def render_ringkasan_dataset(df_kendari):
         fig_thn = px.bar(
             df_thn, x='Tahun', y='Jumlah Kejadian', text='Jumlah Kejadian',
             title="2. Jumlah Kecelakaan Berdasarkan Tahun",
-            color_discrete_sequence=['#5067AA']
+            color_discrete_sequence=['#405B72']
         )
         fig_thn.update_traces(textposition='outside')
         fig_thn.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
@@ -80,7 +80,7 @@ def render_ringkasan_dataset(df_kendari):
             df_korban, x='Kategori Korban', y='Total Pihak Terlibat', text='Total Pihak Terlibat',
             title="3. Distribusi Total Korban / Pihak Terlibat",
             color='Kategori Korban',
-            color_discrete_map={'Ringan': '#86A6DE', 'Sedang': '#5067AA', 'Berat': '#324F7B'}
+            color_discrete_map={'Ringan': '#71899B', 'Sedang': '#405B72', 'Berat': '#141E2B'}
         )
         fig_korban.update_traces(textposition='outside')
         fig_korban.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', showlegend=False)
@@ -92,7 +92,7 @@ def render_ringkasan_dataset(df_kendari):
         fig_kec = px.bar(
             top_kec.sort_values('Jumlah'), x='Jumlah', y='Kecamatan', orientation='h', text='Jumlah',
             title="4. 10 Kecamatan dengan Kejadian Terbanyak",
-            color_discrete_sequence=['#324F7B']
+            color_discrete_sequence=['#26394D']
         )
         fig_kec.update_traces(textposition='outside')
         fig_kec.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
@@ -132,7 +132,7 @@ def render_eksplorasi_data(df_kendari):
             df_jam, x='Hour', y='Jumlah', markers=True,
             title="Pola Waktu Kejadian Berdasarkan Jam (00:00 - 23:00)",
             labels={'Hour': 'Jam Kejadian', 'Jumlah': 'Jumlah Insiden'},
-            color_discrete_sequence=['#5067AA']
+            color_discrete_sequence=['#405B72']
         )
         fig_jam.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
         st.plotly_chart(fig_jam, use_container_width=True)
@@ -144,7 +144,7 @@ def render_eksplorasi_data(df_kendari):
         fig_jln = px.bar(
             df_jln, x='Jenis Jalan', y='Jumlah', text='Jumlah',
             title="Distribusi Kecelakaan Berdasarkan Jenis Jalan",
-            color_discrete_sequence=['#324F7B']
+            color_discrete_sequence=['#26394D']
         )
         fig_jln.update_traces(textposition='outside')
         fig_jln.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
@@ -157,7 +157,7 @@ def render_eksplorasi_data(df_kendari):
         fig_stack = px.histogram(
             df_sub_k, y='Kecamatan', color='Label_Keparahan', barmode='stack',
             title="Perbandingan Tingkat Keparahan pada Kecamatan Utama",
-            color_discrete_map={'Ringan': '#86A6DE', 'Sedang': '#5067AA', 'Berat': '#324F7B'}
+            color_discrete_map={'Ringan': '#71899B', 'Sedang': '#405B72', 'Berat': '#141E2B'}
         )
         fig_stack.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', yaxis={'categoryorder': 'total ascending'})
         st.plotly_chart(fig_stack, use_container_width=True)
@@ -168,7 +168,7 @@ def render_eksplorasi_data(df_kendari):
         fig_col = px.bar(
             df_col, x='Pola Tabrakan', y='Jumlah', text='Jumlah',
             title="Distribusi Pola Tabrakan (Collision Type)",
-            color_discrete_sequence=['#86A6DE']
+            color_discrete_sequence=['#71899B']
         )
         fig_col.update_traces(textposition='outside')
         fig_col.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
