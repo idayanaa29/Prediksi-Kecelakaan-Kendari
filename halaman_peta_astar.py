@@ -65,7 +65,7 @@ def render_peta_kecelakaan(df_kendari):
     st_folium(m, height=500, use_container_width=True)
 
 def render_simulasi_astar(G_kendari, node_pos_layanan):
-    st.markdown("## 🚑 Simulasi Jalur Respons Darurat (Algoritma A*)")
+    st.markdown("## 🚑 Hasil Prediksi & Jalur Respons Darurat (Algoritma A*)")
     st.markdown("Pencarian lintasan tercepat pada graf jaringan jalan Kota Kendari menggunakan fungsi evaluasi **$f(n) = g(n) + h(n)$** dengan heuristik jarak **Haversine**.")
 
     def heuristik_haversine(u, v):
@@ -78,22 +78,72 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
     default_lat = st.session_state.get('last_lat', -3.97146)
     default_lon = st.session_state.get('last_lon', 122.51948)
     default_sev = st.session_state.get('last_pred_rf', 'Severe')
+    default_dt = st.session_state.get('last_pred_dt', 'Severe')
+    lokasi_teks = st.session_state.get('last_lokasi', 'Jalan Abdullah Silondae, Kec. Mandonga')
+
+    # Jika pengguna baru saja menekan tombol dari halaman Prediksi Keparahan, tampilkan ringkasan hasil ML di atas peta
+    if st.session_state.get('dari_prediksi', False):
+        badge_map = {
+            'Minor': ('RINGAN (Minor)', '#71899B', 'Prioritas Standar — Penanganan medis standar menuju fasilitas kesehatan terdekat.'),
+            'Moderate': ('SEDANG (Moderate)', '#405B72', 'Prioritas Menengah — Pengurangan bobot penalti hambatan jalan sebesar 15%.'),
+            'Severe': ('BERAT / FATAL (Severe)', '#141E2B', 'DARURAT PRIORITAS TINGGI — Sirene ambulans aktif (-35% penalti hambatan) menuju RS rujukan IGD trauma lengkap.')
+        }
+        lbl_dt, col_dt, _ = badge_map[default_dt]
+        lbl_rf, col_rf, desc_rf = badge_map[default_sev]
+
+        st.markdown("### 1. Hasil Klasifikasi Tingkat Keparahan (Machine Learning)")
+        k1, k2 = st.columns(2)
+        with k1:
+            st.markdown(f'<div style="background:#FFFFFF;padding:16px 20px;border-radius:12px;border-top:5px solid {col_dt};border:1px solid #B2C1C5;"><small style="color:#405B72;font-weight:700;">MODEL DECISION TREE</small><h3 style="color:{col_dt};margin:4px 0;">{lbl_dt}</h3></div>', unsafe_allow_html=True)
+        with k2:
+            st.markdown(f'<div style="background:#FFFFFF;padding:16px 20px;border-radius:12px;border-top:5px solid {col_rf};border:1px solid #B2C1C5;"><small style="color:#405B72;font-weight:700;">MODEL RANDOM FOREST (UTAMA)</small><h3 style="color:{col_rf};margin:4px 0;">{lbl_rf}</h3></div>', unsafe_allow_html=True)
+
+        st.info(f"**Lokasi Kejadian:** {lokasi_teks} (`{default_lat:.5f}, {default_lon:.5f}`) | **Kondisi:** {st.session_state.get('last_ringkasan', '-')}\n\n**Aturan Prioritas A*:** {desc_rf}")
+        st.markdown("### 2. Navigasi Jalur Tercepat Menuju Rumah Sakit Rujukan")
+
+    # Hitung otomatis Rumah Sakit Rujukan tercepat berdasarkan bobot prioritas tingkat keparahan
+    penalti_auto = 0.65 if default_sev == 'Severe' else (0.85 if default_sev == 'Moderate' else 1.00)
+    kandidat_rs = {k: v for k, v in node_pos_layanan.items() if 'RSUD' in k or 'Bhayangkara' in k} if default_sev == 'Severe' else node_pos_layanan
+    goal_node_auto = ox.distance.nearest_nodes(G_kendari, X=float(default_lon), Y=float(default_lat))
+
+    def biaya_edge_auto(u, v, attr):
+        return min(float(d.get('travel_time', 10.0)) for d in attr.values()) * penalti_auto
+
+    rs_rekomendasi, biaya_terkecil = list(node_pos_layanan.keys())[0], float('inf')
+    for nama_rs, info_rs in kandidat_rs.items():
+        try:
+            b = nx.astar_path_length(G_kendari, int(info_rs['node_id']), goal_node_auto, heuristic=heuristik_haversine, weight=biaya_edge_auto)
+            if b < biaya_terkecil:
+                biaya_terkecil, rs_rekomendasi = b, nama_rs
+        except Exception:
+            continue
+
+    daftar_rs = list(node_pos_layanan.keys())
+    idx_rs_default = daftar_rs.index(rs_rekomendasi) if rs_rekomendasi in daftar_rs else 0
 
     col_ctrl, col_map = st.columns([1, 1.45], gap="large")
     with col_ctrl:
-        st.markdown("### A. Titik Awal (Fasilitas Darurat)")
-        pilihan_rs = st.selectbox("Pilih Pos / Rumah Sakit Rujukan:", list(node_pos_layanan.keys()))
+        st.markdown("#### A. Rumah Sakit Rujukan (Otomatis Terdekat)")
+        pilihan_rs = st.selectbox("Pos / Rumah Sakit Rujukan:", daftar_rs, index=idx_rs_default)
 
-        st.markdown("### B. Titik Tujuan (Lokasi Kejadian)")
+        st.markdown("#### B. Titik Koordinat Kejadian")
         lat_tujuan = st.number_input("Latitude Kejadian:", value=float(default_lat), format="%.5f")
         lon_tujuan = st.number_input("Longitude Kejadian:", value=float(default_lon), format="%.5f")
 
-        st.markdown("### C. Bobot Prioritas Hasil ML")
+        st.markdown("#### C. Bobot Prioritas Hasil ML")
         opsi_sev = ['Minor', 'Moderate', 'Severe']
         idx_sev = opsi_sev.index(default_sev) if default_sev in opsi_sev else 2
-        sev_pilih = st.selectbox("Tingkat Keparahan (Acuan Bobot g(n)):", opsi_sev, index=idx_sev, format_func=lambda x: {'Minor': 'Ringan (Minor) - Normal', 'Moderate': 'Sedang (Moderate) - Prioritas -15%', 'Severe': 'Berat/Fatal (Severe) - Sirene -35%'}[x])
+        sev_pilih = st.selectbox(
+            "Tingkat Keparahan (Acuan Bobot g(n)):",
+            opsi_sev,
+            index=idx_sev,
+            format_func=lambda x: {'Minor': 'Ringan (Minor) - Normal', 'Moderate': 'Sedang (Moderate) - Prioritas -15%', 'Severe': 'Berat/Fatal (Severe) - Sirene -35%'}[x]
+        )
 
-        st.info("**Rumus Evaluasi A*:**\n- **$g(n)$**: Waktu tempuh aktual ruas jalan $\\times$ bobot prioritas\n- **$h(n)$**: Estimasi jarak garis lurus Haversine menuju tujuan")
+        if st.button("⬅️ Input Kejadian Baru", use_container_width=True):
+            st.session_state.dari_prediksi = False
+            st.session_state.menu_aktif = "Prediksi Keparahan"
+            st.rerun()
 
     penalti = 0.65 if sev_pilih == 'Severe' else (0.85 if sev_pilih == 'Moderate' else 1.00)
     start_node = int(node_pos_layanan[pilihan_rs]['node_id'])
@@ -110,7 +160,7 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
         rute_nodes, total_waktu, total_jarak = [], 0.0, 0.0
 
     with col_map:
-        st.markdown("### D. Hasil Simulasi Rute Tercepat A*")
+        st.markdown("#### D. Rute Tercepat A* & Estimasi Tiba")
         m1, m2, m3 = st.columns(3)
         m1.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">TOTAL JARAK</small><h3 style="color:#26394D;margin:4px 0;">{total_jarak:.2f} km</h3></div>', unsafe_allow_html=True)
         m2.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">ESTIMASI WAKTU</small><h3 style="color:#26394D;margin:4px 0;">{total_waktu/60.0:.2f} mnt</h3></div>', unsafe_allow_html=True)
@@ -125,11 +175,11 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
 
         if rute_nodes:
             coords = [(float(G_kendari.nodes[n]['y']), float(G_kendari.nodes[n]['x'])) for n in rute_nodes]
-            folium.PolyLine(coords, color='#26394D', weight=6, opacity=0.95, tooltip="Jalur Optimal A*").add_to(peta_a)
+            folium.PolyLine(coords, color='#26394D', weight=6, opacity=0.95, tooltip=f"Rute Darurat A*: {total_jarak:.2f} km").add_to(peta_a)
 
         info_start = node_pos_layanan[pilihan_rs]
-        folium.Marker([info_start['lat'], info_start['lon']], popup=f"START: {pilihan_rs}", tooltip=pilihan_rs, icon=folium.Icon(color='blue', icon='plus-sign')).add_to(peta_a)
-        folium.Marker([lat_tujuan, lon_tujuan], popup="GOAL: Lokasi Kejadian", tooltip="Lokasi Kejadian", icon=folium.Icon(color='red', icon='exclamation-sign')).add_to(peta_a)
+        folium.Marker([info_start['lat'], info_start['lon']], popup=f"RS RUJUKAN: {pilihan_rs}", tooltip=pilihan_rs, icon=folium.Icon(color='blue', icon='plus-sign')).add_to(peta_a)
+        folium.Marker([lat_tujuan, lon_tujuan], popup=f"LOKASI KEJADIAN: {lokasi_teks}", tooltip="Lokasi Kejadian", icon=folium.Icon(color='red', icon='exclamation-sign')).add_to(peta_a)
 
         folium.LayerControl().add_to(peta_a)
         peta_a.fit_bounds([[info_start['lat'], info_start['lon']], [lat_tujuan, lon_tujuan]], padding=(35, 35))
