@@ -155,27 +155,15 @@ def render_evaluasi_model():
         fig_tune.update_layout(yaxis_range=[0, 100], paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
         st.plotly_chart(fig_tune, use_container_width=True)
 
-        st.markdown("### C. Confusion Matrix Model pada Data Uji Kendari (181 Insiden)")
+    st.markdown("### C. Confusion Matrix Model pada Data Uji Kendari (181 Insiden)")
     cm1, cm2 = st.columns(2)
     labels = ['Ringan (Minor)', 'Sedang (Moderate)', 'Berat (Severe)']
     with cm1:
         z_dt = [[124, 1, 33], [0, 0, 1], [11, 0, 11]]
         fig_cm_dt = px.imshow(
             z_dt, x=labels, y=labels, text_auto=True,
-            color_continuous_scale='Oranges',
+            color_continuous_scale=[[0, '#E8E9E2'], [0.5, '#71899B'], [1, '#141E2B']],
             title="Confusion Matrix: Decision Tree"
         )
         fig_cm_dt.update_layout(xaxis_title="Prediksi Model", yaxis_title="Label Aktual", paper_bgcolor='rgba(0,0,0,0)')
         st.plotly_chart(fig_cm_dt, use_container_width=True)
-    with cm2:
-        z_rf = [[140, 0, 18], [0, 0, 1], [14, 0, 8]]
-        fig_cm_rf = px.imshow(
-            z_rf, x=labels, y=labels, text_auto=True,
-            color_continuous_scale='Purples',
-            title="Confusion Matrix: Random Forest"
-        )
-        fig_cm_rf.update_layout(xaxis_title="Prediksi Model", yaxis_title="Label Aktual", paper_bgcolor='rgba(0,0,0,0)')
-        st.plotly_chart(fig_cm_rf, use_container_width=True)
-
-    with cm2:
-        z_rf = [[140, 0, 18], [0, 0, 1], [14, 0, 8]]
