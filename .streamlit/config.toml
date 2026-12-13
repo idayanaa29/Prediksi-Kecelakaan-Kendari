@@ -1,6 +1,7 @@
 [theme]
-primaryColor = "#405B72"
-backgroundColor = "#E8E9E2"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#141E2B"
+base = "light"
+primaryColor = "#1579E6"             # Royal Cobalt Blue untuk tombol aktif, radio button, & slider
+backgroundColor = "#EAF6FF"          # Soft Ice Blue untuk kanvas latar utama agar segar
+secondaryBackgroundColor = "#B9DEFF" # Sky Blue untuk kotak input & widget
+textColor = "#0A1F44"                # Deep Midnight Blue untuk teks utama berkonstanta tinggi
 font = "sans serif"
