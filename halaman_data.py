@@ -174,4 +174,33 @@ def render_eksplorasi_data(df_kendari):
         fig_col.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
         st.plotly_chart(fig_col, use_container_width=True)
 
-    st.markdown("### Matriks Korelasi Spearman antar Variabel (Sesuai Google Colab)")
+    st.markdown("### Matriks Korelasi Spearman antar Variabel")
+    import plotly.graph_objects as go
+    df_sp = df_kendari[['Time of Day', 'Day of Week', 'Urban/Rural', 'Road Type', 'Number of Vehicles Involved', 'Pedestrians Involved', 'Accident_Severity']].copy()
+    map_ord = {
+        'Time of Day': {'Morning': 1, 'Afternoon': 2, 'Evening': 3, 'Night': 4},
+        'Day of Week': {'Monday': 1, 'Tuesday': 2, 'Wednesday': 3, 'Thursday': 4, 'Friday': 5, 'Saturday': 6, 'Sunday': 7},
+        'Urban/Rural': {'Urban': 0, 'Rural': 1},
+        'Road Type': {'Street': 1, 'Main Road': 2, 'Highway': 3},
+        'Accident_Severity': {'Minor': 0, 'Serious': 1, 'Fatal': 2}
+    }
+    for col, m in map_ord.items():
+        df_sp[col] = df_sp[col].map(m)
+    corr_mat = df_sp.rank().corr().round(2)
+    cols_corr = corr_mat.columns.tolist()
+    fig_corr = go.Figure(data=go.Heatmap(
+        z=corr_mat.values,
+        x=cols_corr,
+        y=cols_corr,
+        colorscale='RdBu_r',
+        zmin=-1,
+        zmax=1,
+        text=corr_mat.values,
+        texttemplate="%{text:.2f}"
+    ))
+    fig_corr.update_layout(
+        title=f"Korelasi Spearman antar Variabel (n = {len(df_kendari)})",
+        height=550,
+        paper_bgcolor='rgba(0,0,0,0)'
+    )
+    st.plotly_chart(fig_corr, use_container_width=True)
