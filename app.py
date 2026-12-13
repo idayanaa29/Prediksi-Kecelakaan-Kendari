@@ -79,7 +79,7 @@ with st.sidebar:
 
 
 def render_beranda():
-    st.markdown('<div class="hero-box"><h2 style="color:#141E2B; margin-bottom:8px;">SISTEM PREDIKSI KEJADIAN KECELAKAAN LALU LINTAS KOTA KENDARI</h2><p style="color:#405B72; font-size:15px; margin:0;">Klasifikasi tingkat keparahan kecelakaan menggunakan <b>Decision Tree</b> dan <b>Random Forest</b> serta simulasi penentuan jalur respons darurat tercepat menuju fasilitas kesehatan menggunakan <b>Algoritma A*</b>.</p></div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero-box"><h2 style="color:#141E2B; margin-bottom:8px;">SISTEM PREDIKSI KEJADIAN KECELAKAAN LALU LINTAS </h2><p style="color:#405B72; font-size:15px; margin:0;">Klasifikasi tingkat keparahan kecelakaan menggunakan <b>Decision Tree</b> dan <b>Random Forest</b> serta simulasi penentuan jalur respons darurat tercepat menuju fasilitas kesehatan menggunakan <b>Algoritma A*</b>.</p></div>', unsafe_allow_html=True)
 
     b1, b2, _ = st.columns([1.2, 1.2, 4])
     if b1.button("Mulai Prediksi", use_container_width=True):
@@ -103,7 +103,7 @@ def render_beranda():
     s3.markdown('<div class="sys-card"><h4 style="color:#141E2B;">3. A* Pathfinding</h4><p style="color:#26394D;font-size:14px;">Penentuan rute respons darurat tercepat pada graf jaringan jalan Kota Kendari menggunakan fungsi evaluasi <i>f(n) = g(n) + h(n)</i> yang terintegrasi dengan tingkat keparahan kecelakaan.</p></div>', unsafe_allow_html=True)
 
     st.markdown("### Relevansi Penelitian & Tujuan Pembangunan Berkelanjutan (SDGs)")
-    st.info("Penelitian ini mendukung pencapaian **SDG 3 (Kehidupan Sehat dan Sejahtera — Target 3.6)** untuk menekan fatalitas kecelakaan lalu lintas melalui percepatan respons darurat, serta **SDG 11 (Kota dan Permukiman yang Berkelanjutan — Target 11.2)** untuk mewujudkan sistem transportasi perkotaan yang aman dan tanggap darurat di Kota Kendari.")
+    st.info("Penelitian ini mendukung pencapaian **SDG 3 (Kehidupan Sehat dan Sejahtera — Target 3.6)** untuk menekan fatalitas kecelakaan lalu lintas melalui percepatan respons darurat, serta **SDG 11 (Kota dan Permukiman yang Berkelanjutan — Target 11.2)** untuk mewujudkan sistem transportasi perkotaan yang aman dan tanggap darurat.")
 
 halaman_map = {
     "Beranda": lambda: render_beranda(),
