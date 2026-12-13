@@ -7,7 +7,7 @@ from streamlit_folium import st_folium
 from math import radians, sin, cos, sqrt, atan2
 
 def render_peta_kecelakaan(df_kendari):
-    st.markdown("## 🗺️ Peta Persebaran Lokasi Kecelakaan Kota Kendari")
+    st.markdown("## 🗺️ Peta Persebaran Lokasi Kecelakaan")
     st.markdown("Visualisasi titik koordinat GPS kejadian kecelakaan lalu lintas tervalidasi (2023–2026) berdasarkan tingkat keparahan.")
 
     df_valid = df_kendari[df_kendari['Latitude'].notna() & df_kendari['Longitude'].notna()].copy()
@@ -31,9 +31,9 @@ def render_peta_kecelakaan(df_kendari):
     k1, k2, k3 = st.columns(3)
     kec_top = df_valid['Kecamatan'].mode()[0] if len(df_valid) > 0 else "-"
     sev_top = df_valid['Label_Keparahan'].mode()[0] if len(df_valid) > 0 else "-"
-    k1.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">TOTAL TITIK VALID</small><h3 style="color:#26394D;margin:4px 0;">{len(df_valid)} Titik</h3></div>', unsafe_allow_html=True)
-    k2.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">KECAMATAN TERBANYAK</small><h3 style="color:#26394D;margin:4px 0;">{kec_top}</h3></div>', unsafe_allow_html=True)
-    k3.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">KATEGORI DOMINAN</small><h3 style="color:#26394D;margin:4px 0;">{sev_top}</h3></div>', unsafe_allow_html=True)
+    k1.markdown(f'<div class="stat-card"><small style="color:#1579E6;font-weight:700;">TOTAL TITIK VALID</small><h3 style="color:#0D3E7C;margin:4px 0;">{len(df_valid)} Titik</h3></div>', unsafe_allow_html=True)
+    k2.markdown(f'<div class="stat-card"><small style="color:#1579E6;font-weight:700;">KECAMATAN TERBANYAK</small><h3 style="color:#0D3E7C;margin:4px 0;">{kec_top}</h3></div>', unsafe_allow_html=True)
+    k3.markdown(f'<div class="stat-card"><small style="color:#1579E6;font-weight:700;">KATEGORI DOMINAN</small><h3 style="color:#0D3E7C;margin:4px 0;">{sev_top}</h3></div>', unsafe_allow_html=True)
 
     st.caption("Legenda Warna Titik: 🟢 Hijau = Ringan (LL) | 🟡 Kuning = Sedang (CT) | 🔴 Merah = Berat/Fatal (MD)")
 
@@ -66,7 +66,7 @@ def render_peta_kecelakaan(df_kendari):
 
 def render_simulasi_astar(G_kendari, node_pos_layanan):
     st.markdown("## 🚑 Hasil Prediksi & Jalur Respons Darurat (Algoritma A*)")
-    st.markdown("Pencarian lintasan tercepat pada graf jaringan jalan Kota Kendari menggunakan fungsi evaluasi **$f(n) = g(n) + h(n)$** dengan heuristik jarak **Haversine**.")
+    st.markdown("Pencarian lintasan tercepat pada graf jaringan jalan perkotaan menggunakan fungsi evaluasi **$f(n) = g(n) + h(n)$** dengan heuristik jarak **Haversine**.")
 
     def heuristik_haversine(u, v):
         lat1, lon1 = float(G_kendari.nodes[u]['y']), float(G_kendari.nodes[u]['x'])
@@ -81,12 +81,11 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
     default_dt = st.session_state.get('last_pred_dt', 'Severe')
     lokasi_teks = st.session_state.get('last_lokasi', 'Jalan Abdullah Silondae, Kec. Mandonga')
 
-    # Jika pengguna baru saja menekan tombol dari halaman Prediksi Keparahan, tampilkan ringkasan hasil ML di atas peta
     if st.session_state.get('dari_prediksi', False):
         badge_map = {
-            'Minor': ('RINGAN (Minor)', '#71899B', 'Prioritas Standar — Penanganan medis standar menuju fasilitas kesehatan terdekat.'),
-            'Moderate': ('SEDANG (Moderate)', '#405B72', 'Prioritas Menengah — Pengurangan bobot penalti hambatan jalan sebesar 15%.'),
-            'Severe': ('BERAT / FATAL (Severe)', '#141E2B', 'DARURAT PRIORITAS TINGGI — Sirene ambulans aktif (-35% penalti hambatan) menuju RS rujukan IGD trauma lengkap.')
+            'Minor': ('RINGAN (Minor)', '#5BAFF9', 'Prioritas Standar — Penanganan medis standar menuju fasilitas kesehatan terdekat.'),
+            'Moderate': ('SEDANG (Moderate)', '#1579E6', 'Prioritas Menengah — Pengurangan bobot penalti hambatan jalan sebesar 15%.'),
+            'Severe': ('BERAT / FATAL (Severe)', '#0A1F44', 'DARURAT PRIORITAS TINGGI — Sirene ambulans aktif (-35% penalti hambatan) menuju RS rujukan IGD trauma lengkap.')
         }
         lbl_dt, col_dt, _ = badge_map[default_dt]
         lbl_rf, col_rf, desc_rf = badge_map[default_sev]
@@ -94,14 +93,13 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
         st.markdown("### 1. Hasil Klasifikasi Tingkat Keparahan (Machine Learning)")
         k1, k2 = st.columns(2)
         with k1:
-            st.markdown(f'<div style="background:#FFFFFF;padding:16px 20px;border-radius:12px;border-top:5px solid {col_dt};border:1px solid #B2C1C5;"><small style="color:#405B72;font-weight:700;">MODEL DECISION TREE</small><h3 style="color:{col_dt};margin:4px 0;">{lbl_dt}</h3></div>', unsafe_allow_html=True)
+            st.markdown(f'<div style="background:#FFFFFF;padding:16px 20px;border-radius:12px;border-top:5px solid {col_dt};border:1px solid #B9DEFF;"><small style="color:#1579E6;font-weight:700;">MODEL DECISION TREE</small><h3 style="color:{col_dt};margin:4px 0;">{lbl_dt}</h3></div>', unsafe_allow_html=True)
         with k2:
-            st.markdown(f'<div style="background:#FFFFFF;padding:16px 20px;border-radius:12px;border-top:5px solid {col_rf};border:1px solid #B2C1C5;"><small style="color:#405B72;font-weight:700;">MODEL RANDOM FOREST (UTAMA)</small><h3 style="color:{col_rf};margin:4px 0;">{lbl_rf}</h3></div>', unsafe_allow_html=True)
+            st.markdown(f'<div style="background:#FFFFFF;padding:16px 20px;border-radius:12px;border-top:5px solid {col_rf};border:1px solid #B9DEFF;"><small style="color:#1579E6;font-weight:700;">MODEL RANDOM FOREST (UTAMA)</small><h3 style="color:{col_rf};margin:4px 0;">{lbl_rf}</h3></div>', unsafe_allow_html=True)
 
         st.info(f"**Lokasi Kejadian:** {lokasi_teks} (`{default_lat:.5f}, {default_lon:.5f}`) | **Kondisi:** {st.session_state.get('last_ringkasan', '-')}\n\n**Aturan Prioritas A*:** {desc_rf}")
         st.markdown("### 2. Navigasi Jalur Tercepat Menuju Rumah Sakit Rujukan")
 
-    # Hitung otomatis Rumah Sakit Rujukan tercepat berdasarkan bobot prioritas tingkat keparahan
     penalti_auto = 0.65 if default_sev == 'Severe' else (0.85 if default_sev == 'Moderate' else 1.00)
     kandidat_rs = {k: v for k, v in node_pos_layanan.items() if 'RSUD' in k or 'Bhayangkara' in k} if default_sev == 'Severe' else node_pos_layanan
     goal_node_auto = ox.distance.nearest_nodes(G_kendari, X=float(default_lon), Y=float(default_lat))
@@ -162,25 +160,4 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
     with col_map:
         st.markdown("#### D. Rute Tercepat A* & Estimasi Tiba")
         m1, m2, m3 = st.columns(3)
-        m1.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">TOTAL JARAK</small><h3 style="color:#26394D;margin:4px 0;">{total_jarak:.2f} km</h3></div>', unsafe_allow_html=True)
-        m2.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">ESTIMASI WAKTU</small><h3 style="color:#26394D;margin:4px 0;">{total_waktu/60.0:.2f} mnt</h3></div>', unsafe_allow_html=True)
-        m3.markdown(f'<div class="stat-card"><small style="color:#71899B;font-weight:700;">SIMPUL DILALUI</small><h3 style="color:#26394D;margin:4px 0;">{len(rute_nodes)} titik</h3></div>', unsafe_allow_html=True)
-
-        s = chr(47)
-        g_road = f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=m&x=" + "{x}&y={y}&z={z}"
-        g_hybrid = f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=y&x=" + "{x}&y={y}&z={z}"
-
-        peta_a = folium.Map(location=[lat_tujuan, lon_tujuan], zoom_start=14, tiles=g_road, attr='Google Maps', control_scale=True)
-        folium.TileLayer(tiles=g_hybrid, attr='Google Satellite Hybrid', name='Google Satelit (Hybrid)', overlay=False, control=True).add_to(peta_a)
-
-        if rute_nodes:
-            coords = [(float(G_kendari.nodes[n]['y']), float(G_kendari.nodes[n]['x'])) for n in rute_nodes]
-            folium.PolyLine(coords, color='#26394D', weight=6, opacity=0.95, tooltip=f"Rute Darurat A*: {total_jarak:.2f} km").add_to(peta_a)
-
-        info_start = node_pos_layanan[pilihan_rs]
-        folium.Marker([info_start['lat'], info_start['lon']], popup=f"RS RUJUKAN: {pilihan_rs}", tooltip=pilihan_rs, icon=folium.Icon(color='blue', icon='plus-sign')).add_to(peta_a)
-        folium.Marker([lat_tujuan, lon_tujuan], popup=f"LOKASI KEJADIAN: {lokasi_teks}", tooltip="Lokasi Kejadian", icon=folium.Icon(color='red', icon='exclamation-sign')).add_to(peta_a)
-
-        folium.LayerControl().add_to(peta_a)
-        peta_a.fit_bounds([[info_start['lat'], info_start['lon']], [lat_tujuan, lon_tujuan]], padding=(35, 35))
-        st_folium(peta_a, height=430, use_container_width=True)
+        m1.markdown(f'<div class="stat-card"><small style="color:#1579E6;font-weight:700;">TOTAL JARAK</small><h3 style="color:#0D3E7C;margin:4px 0;">{total_jarak:.2f} km</h3></div>', unsafe_allow_html=True)
