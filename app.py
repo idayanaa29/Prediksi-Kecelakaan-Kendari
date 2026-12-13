@@ -70,12 +70,12 @@ menu_list = ["Beranda", "Ringkasan Dataset", "Eksplorasi Data", "Prediksi Kepara
 
 with st.sidebar:
     st.markdown("### 🚦 PREDIKSI & RUTE DARURAT")
-    st.markdown("<p style='font-size:13px; color:#B2C1C5 !important; line-height:1.5;'>Sistem Prediksi Keparahan Kecelakaan & Penentuan Jalur Respons Darurat Kota Kendari</p>", unsafe_allow_html=True)
+    st.markdown("<p style='font-size:13px; color:#B2C1C5 !important; line-height:1.5;'>Sistem Prediksi Keparahan Kecelakaan & Penentuan Jalur Respons Darurat </p>", unsafe_allow_html=True)
     st.markdown("---")
     st.session_state.menu_aktif = st.radio("NAVIGASI UTAMA", menu_list, index=menu_list.index(st.session_state.menu_aktif))
     st.markdown("---")
     st.markdown("<p style='font-size:14px; font-weight:700; color:#FFFFFF !important; margin-bottom:4px;'>Metode Inti Sistem :</p>", unsafe_allow_html=True)
-    st.markdown("<p style='font-size:13px; line-height:1.6; color:#E8E9E2 !important;'>Sistem ini mengintegrasikan klasifikasi tingkat keparahan kecelakaan menggunakan algoritma Decision Tree dan Random Forest dengan pencarian jalur respons darurat tercepat pada jaringan jalan Kota Kendari menggunakan algoritma A* berbasis jarak heuristik Haversine.</p>", unsafe_allow_html=True)
+    st.markdown("<p style='font-size:13px; line-height:1.6; color:#E8E9E2 !important;'>Sistem ini mengintegrasikan klasifikasi tingkat keparahan kecelakaan menggunakan algoritma Decision Tree dan Random Forest dengan pencarian jalur respons darurat tercepat pada jaringan jalan Kota menggunakan algoritma A* berbasis jarak heuristik Haversine.</p>", unsafe_allow_html=True)
 
 
 def render_beranda():
