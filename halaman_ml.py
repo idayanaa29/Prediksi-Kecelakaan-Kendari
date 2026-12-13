@@ -7,7 +7,6 @@ import plotly.express as px
 
 @st.cache_data(show_spinner=False)
 def cari_koordinat_kendari(nama_jalan, kecamatan):
-    # 1. Coba cari koordinat presisi jalan/lokasi di Kota Kendari via OpenStreetMap
     query_lengkap = f"{nama_jalan}, {kecamatan}, Kendari, Sulawesi Tenggara, Indonesia"
     try:
         lat, lon = ox.geocode(query_lengkap)
@@ -16,7 +15,6 @@ def cari_koordinat_kendari(nama_jalan, kecamatan):
     except Exception:
         pass
 
-    # 2. Fallback koordinat pusat tiap kecamatan di Kota Kendari & sekitarnya
     koordinat_kecamatan = {
         "MANDONGA": (-3.97420, 122.51580),
         "KADIA": (-3.98750, 122.51120),
@@ -52,7 +50,6 @@ def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
     with c_lok2:
         kecamatan_in = st.text_input("Kecamatan:", value="Mandonga")
 
-    # Deteksi otomatis perubahan teks jalan/kecamatan untuk memperbarui Latitude & Longitude
     kunci_lokasi_sekarang = f"{nama_lokasi.strip()}|{kecamatan_in.strip()}"
     if st.session_state.get('kunci_lokasi_terakhir') != kunci_lokasi_sekarang:
         lat_auto, lon_auto, status_geo = cari_koordinat_kendari(nama_lokasi, kecamatan_in)
@@ -114,7 +111,6 @@ def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
         pred_dt = dt_model.predict(X_in_enc)[0]
         pred_rf = rf_model.predict(X_in_enc)[0]
 
-        # Simpan hasil prediksi ke session_state lalu pindah otomatis ke halaman peta rute darurat
         st.session_state.dari_prediksi = True
         st.session_state.last_pred_dt = pred_dt
         st.session_state.last_pred_rf = pred_rf
@@ -126,8 +122,7 @@ def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
         st.session_state.menu_aktif = "Simulasi Jalur Darurat"
         st.rerun()
 
-
-def render_evaluasi_model():
+def render_evaluasi_model(rf_model=None, feature_cols=None):
     st.markdown("## 📈 Evaluasi & Perbandingan Performa Model")
     st.markdown("Hasil pengujian empiris algoritma **Decision Tree** dan **Random Forest** menggunakan skema pembagian data **80% Latih : 20% Uji** serta eksperimen *Hyperparameter Tuning* (`GridSearchCV`).")
 
@@ -136,9 +131,9 @@ def render_evaluasi_model():
     with c1:
         st.markdown(
             '<div class="sys-card">'
-            '<h4 style="color:#141E2B;">Decision Tree (Tuned)</h4>'
-            '<p style="color:#405B72;font-size:13px;">Parameter: <code>max_depth=10, min_samples_split=10, class_weight=balanced</code></p>'
-            '<ul style="color:#26394D;font-size:15px;line-height:1.8;">'
+            '<h4 style="color:#0D3E7C;">Decision Tree (Tuned)</h4>'
+            '<p style="color:#1579E6;font-size:13px;">Parameter: <code>max_depth=10, min_samples_split=10, class_weight=balanced</code></p>'
+            '<ul style="color:#0A1F44;font-size:15px;line-height:1.8;">'
             '<li><b>Accuracy:</b> 74,59%</li>'
             '<li><b>Precision (Weighted):</b> 84,12%</li>'
             '<li><b>Recall (Weighted):</b> 74,59%</li>'
@@ -148,9 +143,9 @@ def render_evaluasi_model():
     with c2:
         st.markdown(
             '<div class="sys-card">'
-            '<h4 style="color:#26394D;">Random Forest (Tuned — Model Terbaik)</h4>'
-            '<p style="color:#405B72;font-size:13px;">Parameter: <code>n_estimators=50, max_depth=8, class_weight=balanced</code></p>'
-            '<ul style="color:#26394D;font-size:15px;line-height:1.8;">'
+            '<h4 style="color:#0D3E7C;">Random Forest (Tuned — Model Terbaik)</h4>'
+            '<p style="color:#1579E6;font-size:13px;">Parameter: <code>n_estimators=50, max_depth=8, class_weight=balanced</code></p>'
+            '<ul style="color:#0A1F44;font-size:15px;line-height:1.8;">'
             '<li><b>Accuracy:</b> 81,77%</li>'
             '<li><b>Precision (Weighted):</b> 83,45%</li>'
             '<li><b>Recall (Weighted):</b> 81,77%</li>'
@@ -169,7 +164,7 @@ def render_evaluasi_model():
         fig_bar = px.bar(
             df_bar, x='Metrik', y='Skor (%)', color='Model', barmode='group', text='Skor (%)',
             title="Perbandingan Metrik Evaluasi (Sesudah Tuning)",
-            color_discrete_map={'Decision Tree': '#71899B', 'Random Forest': '#26394D'}
+            color_discrete_map={'Decision Tree': '#5BAFF9', 'Random Forest': '#0D3E7C'}
         )
         fig_bar.update_traces(textposition='outside')
         fig_bar.update_layout(yaxis_range=[0, 100], paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
@@ -184,54 +179,19 @@ def render_evaluasi_model():
         fig_tune = px.bar(
             df_tune, x='Tahap', y='Akurasi (%)', color='Model', barmode='group', text='Akurasi (%)',
             title="Lonjakan Akurasi Sebelum vs Sesudah Tuning",
-            color_discrete_map={'Decision Tree': '#71899B', 'Random Forest': '#26394D'}
+            color_discrete_map={'Decision Tree': '#5BAFF9', 'Random Forest': '#0D3E7C'}
         )
         fig_tune.update_traces(textposition='outside')
         fig_tune.update_layout(yaxis_range=[0, 100], paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
         st.plotly_chart(fig_tune, use_container_width=True)
 
-    st.markdown("### C. Perbandingan 4 Confusion Matrix (Sebelum vs Sesudah Tuning)")
-    labels = ['Ringan (Minor)', 'Sedang (Moderate)', 'Berat (Severe)']
-    skala_warna = [[0, '#E8E9E2'], [0.5, '#71899B'], [1, '#141E2B']]
-
-    st.markdown("#### 1. Sebelum Tuning (Baseline Global — Data Uji Kendari: 904 Insiden)")
-    cm1, cm2 = st.columns(2)
-    with cm1:
-        z_dt_base = [[206, 179, 405], [0, 2, 1], [23, 28, 60]]
-        fig_cm_dt_base = px.imshow(
-            z_dt_base, x=labels, y=labels, text_auto=True,
-            color_continuous_scale=skala_warna,
-            title="Decision Tree (Sebelum Tuning - Akurasi 29,65%)"
-        )
-        fig_cm_dt_base.update_layout(xaxis_title="Prediksi Model", yaxis_title="Label Aktual", paper_bgcolor='rgba(0,0,0,0)')
-        st.plotly_chart(fig_cm_dt_base, use_container_width=True)
-    with cm2:
-        z_rf_base = [[206, 198, 386], [0, 2, 1], [29, 33, 49]]
-        fig_cm_rf_base = px.imshow(
-            z_rf_base, x=labels, y=labels, text_auto=True,
-            color_continuous_scale=skala_warna,
-            title="Random Forest (Sebelum Tuning - Akurasi 28,54%)"
-        )
-        fig_cm_rf_base.update_layout(xaxis_title="Prediksi Model", yaxis_title="Label Aktual", paper_bgcolor='rgba(0,0,0,0)')
-        st.plotly_chart(fig_cm_rf_base, use_container_width=True)
-
-    st.markdown("#### 2. Sesudah Tuning (Adaptasi Lokal — Data Uji Kendari: 181 Insiden)")
-    cm3, cm4 = st.columns(2)
-    with cm3:
-        z_dt_tuned = [[124, 1, 33], [0, 0, 1], [11, 0, 11]]
-        fig_cm_dt_tuned = px.imshow(
-            z_dt_tuned, x=labels, y=labels, text_auto=True,
-            color_continuous_scale=skala_warna,
-            title="Decision Tree (Sesudah Tuning - Akurasi 74,59%)"
-        )
-        fig_cm_dt_tuned.update_layout(xaxis_title="Prediksi Model", yaxis_title="Label Aktual", paper_bgcolor='rgba(0,0,0,0)')
-        st.plotly_chart(fig_cm_dt_tuned, use_container_width=True)
-    with cm4:
-        z_rf_tuned = [[140, 0, 18], [0, 0, 1], [14, 0, 8]]
-        fig_cm_rf_tuned = px.imshow(
-            z_rf_tuned, x=labels, y=labels, text_auto=True,
-            color_continuous_scale=skala_warna,
-            title="Random Forest (Sesudah Tuning - Akurasi 81,77%)"
-        )
-        fig_cm_rf_tuned.update_layout(xaxis_title="Prediksi Model", yaxis_title="Label Aktual", paper_bgcolor='rgba(0,0,0,0)')
-        st.plotly_chart(fig_cm_rf_tuned, use_container_width=True)
+    st.markdown("### C. Distribusi Kelas Data & Feature Importance (Sesuai Google Colab)")
+    fi1, fi2 = st.columns(2)
+    with fi1:
+        df_dist = pd.DataFrame({
+            'Kelas Keparahan': ['Ringan (Minor)', 'Berat / Fatal (Severe)', 'Sedang (Moderate)'],
+            'Jumlah Insiden':,
+            'Persentase': ['790 (87.4%)', '111 (12.3%)', '3 (0.3%)']
+        })
+        fig_dist = px.bar(
+            df_dist, x='Kelas Keparahan', y='Jumlah Insiden', text='Persentase',
