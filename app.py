@@ -21,10 +21,10 @@ st.set_page_config(
 css_style = (
     "<style>"
     "@import url('https://googleapis.com');"
-    "html, body, [class*='css'], .stApp { font-family: 'Inter', sans-serif !important; background-color: #EAF6FF; color: #0A1F44; }"
+    "html, body, .stApp { font-family: 'Inter', sans-serif !important; background-color: #EAF6FF; color: #0A1F44; }"
     "h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif !important; color: #0D3E7C !important; letter-spacing: -0.02em; }"
     "section[data-testid='stSidebar'] { background-color: #0A1F44 !important; }"
-    "section[data-testid='stSidebar'] * { color: #EAF6FF !important; font-family: 'Inter', sans-serif !important; }"
+    "section[data-testid='stSidebar'] p, section[data-testid='stSidebar'] label, section[data-testid='stSidebar'] div[data-testid='stMarkdownContainer'] { color: #EAF6FF !important; font-family: 'Inter', sans-serif !important; }"
     "section[data-testid='stSidebar'] h3 { font-family: 'Space Grotesk', sans-serif !important; color: #FFFFFF !important; }"
     ".hero-box { background-color: #FFFFFF; border-top: 6px solid #1579E6; border-bottom: 2px solid #5BAFF9; padding: 28px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(10,31,68,0.08); }"
     ".stat-card { background-color: #FFFFFF; padding: 18px; border-radius: 12px; border-left: 5px solid #1579E6; border-top: 1px solid #B9DEFF; box-shadow: 0 2px 8px rgba(10,31,68,0.06); margin-bottom: 12px; }"
