@@ -185,7 +185,8 @@ def render_evaluasi_model(rf_model=None, feature_cols=None):
         fig_tune.update_layout(yaxis_range=list((0, 100)), paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
         st.plotly_chart(fig_tune, use_container_width=True)
 
-    st.markdown("### C. Distribusi Kelas Data & Feature Importance (Sesuai Google Colab)")
+    st.markdown("### C. Distribusi Kelas Data & Feature Importance")
+    import plotly.graph_objects as go
     fi1, fi2 = st.columns(2)
     with fi1:
         df_dist = pd.DataFrame({
@@ -193,3 +194,68 @@ def render_evaluasi_model(rf_model=None, feature_cols=None):
             'Jumlah Insiden': list((790, 111, 3)),
             'Persentase': list(('790 (87.4%)', '111 (12.3%)', '3 (0.3%)'))
         })
+        fig_dist = px.bar(
+            df_dist, x='Kelas Keparahan', y='Jumlah Insiden', text='Persentase',
+            title="Distribusi Kelas Data Kecelakaan (n = 904)",
+            color='Kelas Keparahan',
+            color_discrete_map={'Ringan (Minor)': '#1579E6', 'Berat / Fatal (Severe)': '#0A1F44', 'Sedang (Moderate)': '#5BAFF9'}
+        )
+        fig_dist.update_traces(textposition='outside')
+        fig_dist.update_layout(yaxis_range=list((0, 920)), paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', showlegend=False)
+        st.plotly_chart(fig_dist, use_container_width=True)
+
+    with fi2:
+        if rf_model is not None and feature_cols is not None:
+            imp = pd.Series(rf_model.feature_importances_, index=feature_cols).sort_values(ascending=True).tail(8)
+            df_imp = pd.DataFrame({'Fitur': imp.index, 'Kepentingan (%)': (imp.values * 100).round(1)})
+        else:
+            df_imp = pd.DataFrame({
+                'Fitur': list(('Time of Day_Night', 'Time of Day_Afternoon', 'Time of Day_Morning', 'Road Type_Main Road', 'Urban/Rural_Urban', 'Urban/Rural_Rural', 'Pedestrians Involved', 'Number of Vehicles Involved')),
+                'Kepentingan (%)': list((5.2, 5.4, 5.6, 5.7, 6.2, 6.4, 21.8, 30.2))
+            })
+        fig_imp = px.bar(
+            df_imp, x='Kepentingan (%)', y='Fitur', orientation='h', text='Kepentingan (%)',
+            title="8 Fitur Paling Berpengaruh (Random Forest)",
+            color_discrete_sequence=list(('#0D3E7C',))
+        )
+        fig_imp.update_traces(texttemplate='%{text:.1f}%', textposition='outside')
+        fig_imp.update_layout(xaxis_range=list((0, max(df_imp['Kepentingan (%)']) + 7)), paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
+        st.plotly_chart(fig_imp, use_container_width=True)
+
+    st.markdown("### D. Perbandingan 4 Confusion Matrix")
+    labels = list(('Minor', 'Moderate', 'Severe'))
+
+    def buat_cm(z_data, judul, warna_skala):
+        fig = go.Figure(data=go.Heatmap(
+            z=z_data, x=labels, y=labels,
+            colorscale=warna_skala,
+            text=z_data, texttemplate="%{text}"
+        ))
+        fig.update_layout(
+            title=judul,
+            xaxis_title="Prediksi Model",
+            yaxis_title="Label Aktual",
+            yaxis=dict(autorange="reversed"),
+            height=380,
+            paper_bgcolor='rgba(0,0,0,0)'
+        )
+        return fig
+
+    st.markdown("#### 1. Sebelum Tuning (Baseline Global — Data Uji Kaggle: 26.400 Insiden)")
+    cm1, cm2 = st.columns(2)
+    with cm1:
+        z_dt_kgl = list((list((2950, 2990, 2873)), list((2954, 2979, 2867)), list((2869, 2994, 2924))))
+        st.plotly_chart(buat_cm(z_dt_kgl, "Decision Tree - Data Uji Kaggle (26.400)", "Blues"), use_container_width=True)
+    with cm2:
+        z_rf_kgl = list((list((2956, 2816, 3041)), list((2945, 2835, 3020)), list((2889, 2758, 3140))))
+        st.plotly_chart(buat_cm(z_rf_kgl, "Random Forest - Data Uji Kaggle (26.400)", "Greens"), use_container_width=True)
+
+    st.markdown("#### 2. Sebelum Tuning pada Data Lokal (Data Polres Kendari: 904 Insiden)")
+    cm3, cm4 = st.columns(2)
+    with cm3:
+        z_dt_base = list((list((206, 179, 405)), list((0, 2, 1)), list((23, 28, 60))))
+        st.plotly_chart(buat_cm(z_dt_base, "Decision Tree - Data Polres Kendari (904)", "Oranges"), use_container_width=True)
+    with cm4:
+        z_rf_base = list((list((206, 198, 386)), list((0, 2, 1)), list((29, 33, 49))))
+        st.plotly_chart(buat_cm(z_rf_base, "Random Forest - Data Polres Kendari (904)", "Purples"), use_container_width=True)
+
