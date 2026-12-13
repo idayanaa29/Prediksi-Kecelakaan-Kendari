@@ -59,11 +59,11 @@ def render_metodologi():
 
 def render_tentang_penelitian():
     st.markdown("## 🎓 Tentang Penelitian")
-    st.markdown("Informasi identitas akademik, latar belakang, tujuan penelitian, serta kontribusi terhadap pembangunan berkelanjutan di Kota Kendari.")
+    st.markdown("Informasi identitas akademik, latar belakang, tujuan penelitian, serta kontribusi terhadap pembangunan berkelanjutan.")
 
     st.markdown(
         '<div class="sys-card" style="margin-bottom:16px;">'
-        '<h3 style="color:#26394D;margin-bottom:6px;">Sistem Prediksi Keparahan Kecelakaan Lalu Lintas dan Penentuan Jalur Respons Darurat Kota Kendari Menggunakan Decision Tree, Random Forest, dan Algoritma A*</h3>'
+        '<h3 style="color:#26394D;margin-bottom:6px;">Sistem Prediksi Keparahan Kecelakaan Lalu Lintas dan Penentuan Jalur Respons Darurat Menggunakan Decision Tree, Random Forest, dan Algoritma A*</h3>'
         '<p style="color:#405B72;font-weight:600;margin:0;">Program Studi Teknik Informatika, Fakultas Teknik &bull; Universitas Halu Oleo</p>'
         '</div>', unsafe_allow_html=True
     )
@@ -74,10 +74,10 @@ def render_tentang_penelitian():
             '<div class="sys-card">'
             '<h4 style="color:#26394D;">Latar Belakang & Rumusan Masalah</h4>'
             '<p style="color:#141E2B;font-size:14px;line-height:1.6;">'
-            'Pertumbuhan volume kendaraan di Kota Kendari meningkatkan risiko kecelakaan lalu lintas dengan tingkat keparahan yang beragam. '
+            'Pertumbuhan volume kendaraan meningkatkan risiko kecelakaan lalu lintas dengan tingkat keparahan yang beragam. '
             'Keterlambatan identifikasi tingkat keparahan insiden dan pemilihan rute menuju fasilitas kesehatan dapat memperbesar risiko fatalitas korban. '
             'Penelitian ini merumuskan bagaimana mengintegrasikan klasifikasi tingkat keparahan kecelakaan (<i>Decision Tree</i> & <i>Random Forest</i>) '
-            'dengan pencarian rute tercepat berbasis graf (<i>Algoritma A*</i>) pada jaringan jalan Kota Kendari.'
+            'dengan pencarian rute tercepat berbasis graf (<i>Algoritma A*</i>) pada jaringan jalan.'
             '</p></div>', unsafe_allow_html=True
         )
     with col2:
@@ -85,7 +85,7 @@ def render_tentang_penelitian():
             '<div class="sys-card">'
             '<h4 style="color:#26394D;">Tujuan & Manfaat Penelitian</h4>'
             '<ul style="color:#141E2B;font-size:14px;line-height:1.6;">'
-            '<li>Membangun model klasifikasi tingkat keparahan kecelakaan yang tervalidasi pada karakteristik lalu lintas Kota Kendari.</li>'
+            '<li>Membangun model klasifikasi tingkat keparahan kecelakaan yang tervalidasi pada karakteristik lalu lintas Kota.</li>'
             '<li>Membandingkan kinerja empiris algoritma <i>Decision Tree</i> dan <i>Random Forest</i>.</li>'
             '<li>Mengintegrasikan hasil prediksi keparahan sebagai bobot prioritas jalur respons darurat menggunakan algoritma <i>A*</i>.</li>'
             '<li>Menyediakan prototipe sistem pendukung keputusan berbasis web interaktif bagi pemangku kepentingan terkait.</li>'
