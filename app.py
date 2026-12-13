@@ -140,7 +140,7 @@ def render_beranda():
     s2.markdown('<div class="sys-card"><h4 style="color:#0D3E7C;">2. Geographic Visualization</h4><p style="color:#0A1F44;font-size:14px;">Pemetaan spasial interaktif persebaran lokasi kecelakaan tervalidasi di wilayah perkotaan beserta identifikasi titik fasilitas kesehatan rujukan.</p></div>', unsafe_allow_html=True)
     s3.markdown('<div class="sys-card"><h4 style="color:#0D3E7C;">3. A* Pathfinding</h4><p style="color:#0A1F44;font-size:14px;">Penentuan rute respons darurat tercepat pada graf jaringan jalan menggunakan fungsi evaluasi <i>f(n) = g(n) + h(n)</i> yang terintegrasi dengan tingkat keparahan kecelakaan.</p></div>', unsafe_allow_html=True)
 
-        st.markdown("### Relevansi Penelitian & Tujuan Pembangunan Berkelanjutan (SDGs)")
+    st.markdown("### Relevansi Penelitian & Tujuan Pembangunan Berkelanjutan (SDGs)")
     st.info(
         "Penelitian ini mendukung pencapaian **SDG 3 (Kehidupan Sehat dan Sejahtera — Target 3.6)** untuk menekan "
         "fatalitas kecelakaan lalu lintas melalui percepatan respons darurat, serta **SDG 11 (Kota dan Permukiman "
