@@ -88,15 +88,18 @@ menu_list = [
 ]
 
 with st.sidebar:
-    st.markdown("### 🚦 PREDIKSI & RUTE DARURAT")
-    st.caption("Prediksi Keparahan Kecelakaan Lalu Lintas dan Optimasi Jalur Darurat")
-    st.markdown("---")
+    st.markdown("<div style='margin-top: 24px;'></div>", unsafe_allow_html=True)
+    st.markdown("<h3 style='margin-bottom: 4px;'>🚦 PREDIKSI & RUTE DARURAT</h3>", unsafe_allow_html=True)
+    st.markdown("<p style='font-size:13px; color:#B9DEFF !important; margin-bottom: 10px;'>Prediksi Keparahan Kecelakaan Lalu Lintas dan Optimasi Jalur Darurat</p>", unsafe_allow_html=True)
+    st.markdown("<hr style='margin: 10px 0 14px 0; border-color: rgba(234,246,255,0.2);'>", unsafe_allow_html=True)
+    
     pilihan_menu = st.radio("NAVIGASI UTAMA", menu_list, index=menu_list.index(st.session_state.menu_aktif))
     st.session_state.menu_aktif = pilihan_menu
-    st.markdown("---")
-    st.markdown("**Metode Inti Sistem :**")
+    
+    st.markdown("<hr style='margin: 10px 0 12px 0; border-color: rgba(234,246,255,0.2);'>", unsafe_allow_html=True)
+    st.markdown("<p style='font-weight:700; font-size:14px; margin-bottom: 4px;'>Metode Inti Sistem :</p>", unsafe_allow_html=True)
     st.markdown(
-        "<p style='font-size:13px; line-height:1.6; color:#EAF6FF !important; margin-top:4px;'>"
+        "<p style='font-size:13px; line-height:1.5; color:#EAF6FF !important; margin-top:0px;'>"
         "Sistem ini mengintegrasikan klasifikasi tingkat keparahan kecelakaan menggunakan algoritma "
         "Decision Tree dan Random Forest dengan pencarian jalur respons darurat tercepat pada jaringan "
         "jalan perkotaan menggunakan algoritma A* berbasis jarak heuristik Haversine."
