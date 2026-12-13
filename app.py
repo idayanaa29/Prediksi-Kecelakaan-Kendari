@@ -11,7 +11,7 @@ from halaman_ml import render_prediksi_keparahan, render_evaluasi_model
 from halaman_peta_astar import render_peta_kecelakaan, render_simulasi_astar
 from halaman_akademik import render_metodologi, render_tentang_penelitian
 
-st.set_page_config(page_title="Prediksi Kecelakaan & Jalur Darurat Kendari", page_icon="🚦", layout="wide")
+st.set_page_config(page_title="Prediksi Keparahan Kecelakaan & Optimasi Jalur Darurat", page_icon="🚦", layout="wide")
 
 css_style = (
     "<style>"
