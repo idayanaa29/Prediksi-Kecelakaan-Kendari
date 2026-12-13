@@ -180,7 +180,7 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
         folium.Marker(list((info_start['lat'], info_start['lon'])), popup=f"RS RUJUKAN: {pilihan_rs}", tooltip=pilihan_rs, icon=folium.Icon(color='blue', icon='plus-sign')).add_to(peta_a)
         folium.Marker(list((lat_tujuan, lon_tujuan)), popup=f"LOKASI KEJADIAN: {lokasi_teks}", tooltip="Lokasi Kejadian", icon=folium.Icon(color='red', icon='exclamation-sign')).add_to(peta_a)
 
-                folium.LayerControl().add_to(peta_a)
+        folium.LayerControl().add_to(peta_a)
         peta_a.fit_bounds(list((list((info_start['lat'], info_start['lon'])), list((lat_tujuan, lon_tujuan)))), padding=(35, 35))
         st_folium(
             peta_a, 
