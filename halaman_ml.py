@@ -188,9 +188,9 @@ def render_evaluasi_model(rf_model=None, feature_cols=None):
     st.markdown("### C. Distribusi Kelas Data & Feature Importance (Sesuai Google Colab)")
     fi1, fi2 = st.columns(2)
     with fi1:
-        df_dist = pd.DataFrame({
+                df_dist = pd.DataFrame({
             'Kelas Keparahan': ['Ringan (Minor)', 'Berat / Fatal (Severe)', 'Sedang (Moderate)'],
-            'Jumlah Insiden':,
+            'Jumlah Insiden': list((790, 111, 3)),
             'Persentase': ['790 (87.4%)', '111 (12.3%)', '3 (0.3%)']
         })
         fig_dist = px.bar(
