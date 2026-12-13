@@ -71,8 +71,8 @@ def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
     with c_w1:
         tgl_kejadian = st.date_input("Tanggal Kejadian:", value=datetime.date(2026, 12, 12))
     with c_w2:
-        nama_hari_id = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
-        nama_hari_en = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+        nama_hari_id = list(("Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"))
+        nama_hari_en = list(("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"))
         idx_hari = tgl_kejadian.weekday()
         st.text_input("Hari Kejadian (Otomatis dari Tanggal):", value=nama_hari_id[idx_hari], disabled=True)
     with c_w3:
@@ -82,11 +82,11 @@ def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
     st.markdown("### C. Parameter Kondisi Kecelakaan")
     c_p1, c_p2, c_p3 = st.columns(3)
     with c_p1:
-        tipe_jalan_id = st.selectbox("Tipe Jalan:", ["Jalan Lingkungan / Lorong", "Jalan Utama Kota (Arteri)", "Jalan Poros / By Pass"], index=1)
+        tipe_jalan_id = st.selectbox("Tipe Jalan:", list(("Jalan Lingkungan / Lorong", "Jalan Utama Kota (Arteri)", "Jalan Poros / By Pass")), index=1)
     with c_p2:
         jml_kendaraan = st.number_input("Jumlah Kendaraan Terlibat:", min_value=1, max_value=10, value=2, step=1)
     with c_p3:
-        pejalan_kaki = st.selectbox("Melibatkan Pejalan Kaki?", ["Tidak", "Ya (Melibatkan Pejalan Kaki)"])
+        pejalan_kaki = st.selectbox("Melibatkan Pejalan Kaki?", list(("Tidak", "Ya (Melibatkan Pejalan Kaki)")))
 
     st.markdown("")
     submitted = st.button("PREDIKSI KEPARAHAN & TAMPILKAN RUTE DARURAT KE RS", use_container_width=True)
@@ -94,18 +94,18 @@ def render_prediksi_keparahan(dt_model, rf_model, feature_cols):
     if submitted:
         jam_int = jam_kejadian.hour
         time_of_day = 'Morning' if 6 <= jam_int < 12 else ('Afternoon' if 12 <= jam_int < 18 else ('Evening' if 18 <= jam_int < 21 else 'Night'))
-        kec_urban = ['KADIA', 'MANDONGA', 'WUA-WUA', 'KAMBU', 'BARUGA', 'POASIA', 'KENDARI', 'KENDARI BARAT', 'ABELI', 'PUUWATU', 'NAMBO']
+        kec_urban = list(('KADIA', 'MANDONGA', 'WUA-WUA', 'KAMBU', 'BARUGA', 'POASIA', 'KENDARI', 'KENDARI BARAT', 'ABELI', 'PUUWATU', 'NAMBO'))
         urban_rural = 'Urban' if any(u in kecamatan_in.upper() for u in kec_urban) else 'Rural'
         map_jalan = {"Jalan Lingkungan / Lorong": "Street", "Jalan Utama Kota (Arteri)": "Main Road", "Jalan Poros / By Pass": "Highway"}
 
-        df_input = pd.DataFrame([{
+        df_input = pd.DataFrame(list(({
             'Time of Day': time_of_day,
             'Day of Week': nama_hari_en[idx_hari],
             'Urban/Rural': urban_rural,
             'Road Type': map_jalan[tipe_jalan_id],
             'Number of Vehicles Involved': int(jml_kendaraan),
             'Pedestrians Involved': 1 if "Ya" in pejalan_kaki else 0
-        }])
+        },)))
         X_in_enc = pd.get_dummies(df_input).reindex(columns=feature_cols, fill_value=0)
 
         pred_dt = dt_model.predict(X_in_enc)[0]
@@ -157,9 +157,9 @@ def render_evaluasi_model(rf_model=None, feature_cols=None):
     g1, g2 = st.columns(2)
     with g1:
         df_bar = pd.DataFrame({
-            'Metrik': ['Accuracy', 'Precision', 'Recall', 'F1-Score'] * 2,
-            'Skor (%)': [74.59, 84.12, 74.59, 78.15, 81.77, 83.45, 81.77, 82.24],
-            'Model': ['Decision Tree'] * 4 + ['Random Forest'] * 4
+            'Metrik': list(('Accuracy', 'Precision', 'Recall', 'F1-Score')) * 2,
+            'Skor (%)': list((74.59, 84.12, 74.59, 78.15, 81.77, 83.45, 81.77, 82.24)),
+            'Model': list(('Decision Tree',)) * 4 + list(('Random Forest',)) * 4
         })
         fig_bar = px.bar(
             df_bar, x='Metrik', y='Skor (%)', color='Model', barmode='group', text='Skor (%)',
@@ -167,14 +167,14 @@ def render_evaluasi_model(rf_model=None, feature_cols=None):
             color_discrete_map={'Decision Tree': '#5BAFF9', 'Random Forest': '#0D3E7C'}
         )
         fig_bar.update_traces(textposition='outside')
-        fig_bar.update_layout(yaxis_range=[0, 100], paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
+        fig_bar.update_layout(yaxis_range=list((0, 100)), paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
         st.plotly_chart(fig_bar, use_container_width=True)
 
     with g2:
         df_tune = pd.DataFrame({
-            'Tahap': ['Sebelum Tuning (Baseline)', 'Sesudah Tuning (Adaptasi Lokal)'] * 2,
-            'Akurasi (%)': [29.65, 74.59, 28.54, 81.77],
-            'Model': ['Decision Tree', 'Decision Tree', 'Random Forest', 'Random Forest']
+            'Tahap': list(('Sebelum Tuning (Baseline)', 'Sesudah Tuning (Adaptasi Lokal)')) * 2,
+            'Akurasi (%)': list((29.65, 74.59, 28.54, 81.77)),
+            'Model': list(('Decision Tree', 'Decision Tree', 'Random Forest', 'Random Forest'))
         })
         fig_tune = px.bar(
             df_tune, x='Tahap', y='Akurasi (%)', color='Model', barmode='group', text='Akurasi (%)',
@@ -182,15 +182,14 @@ def render_evaluasi_model(rf_model=None, feature_cols=None):
             color_discrete_map={'Decision Tree': '#5BAFF9', 'Random Forest': '#0D3E7C'}
         )
         fig_tune.update_traces(textposition='outside')
-        fig_tune.update_layout(yaxis_range=[0, 100], paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
+        fig_tune.update_layout(yaxis_range=list((0, 100)), paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
         st.plotly_chart(fig_tune, use_container_width=True)
 
     st.markdown("### C. Distribusi Kelas Data & Feature Importance (Sesuai Google Colab)")
     fi1, fi2 = st.columns(2)
     with fi1:
         df_dist = pd.DataFrame({
-            'Kelas Keparahan': ['Ringan (Minor)', 'Berat / Fatal (Severe)', 'Sedang (Moderate)'],
+            'Kelas Keparahan': list(('Ringan (Minor)', 'Berat / Fatal (Severe)', 'Sedang (Moderate)')),
             'Jumlah Insiden': list((790, 111, 3)),
-            'Persentase': ['790 (87.4%)', '111 (12.3%)', '3 (0.3%)']
+            'Persentase': list(('790 (87.4%)', '111 (12.3%)', '3 (0.3%)'))
         })
-        fig_dist = px.bar(
