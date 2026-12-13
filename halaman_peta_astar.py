@@ -13,9 +13,9 @@ def render_peta_kecelakaan(df_kendari):
     df_valid = df_kendari[df_kendari['Latitude'].notna() & df_kendari['Longitude'].notna()].copy()
 
     f1, f2, f3 = st.columns(3)
-    thn_list = ['Semua Tahun'] + sorted(df_valid['Tahun'].astype(str).unique().tolist())
-    kec_list = ['Semua Kecamatan'] + sorted(df_valid['Kecamatan'].dropna().unique().tolist())
-    sev_list = ['Semua Kategori', 'Ringan', 'Sedang', 'Berat']
+    thn_list = list(('Semua Tahun',)) + sorted(df_valid['Tahun'].astype(str).unique().tolist())
+    kec_list = list(('Semua Kecamatan',)) + sorted(df_valid['Kecamatan'].dropna().unique().tolist())
+    sev_list = list(('Semua Kategori', 'Ringan', 'Sedang', 'Berat'))
 
     p_thn = f1.selectbox("Filter Tahun Kejadian:", thn_list, key="peta_thn")
     p_kec = f2.selectbox("Filter Kecamatan:", kec_list, key="peta_kec")
@@ -41,7 +41,7 @@ def render_peta_kecelakaan(df_kendari):
     g_road = f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=m&x=" + "{x}&y={y}&z={z}"
     g_hybrid = f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=y&x=" + "{x}&y={y}&z={z}"
 
-    m = folium.Map(location=[-3.9985, 122.5129], zoom_start=12, tiles=g_road, attr='Google Maps', control_scale=True)
+    m = folium.Map(location=list((-3.9985, 122.5129)), zoom_start=12, tiles=g_road, attr='Google Maps', control_scale=True)
     folium.TileLayer(tiles=g_hybrid, attr='Google Satellite Hybrid', name='Google Satelit (Hybrid)', overlay=False, control=True).add_to(m)
 
     color_map = {'Ringan': 'green', 'Sedang': 'orange', 'Berat': 'red'}
@@ -55,7 +55,7 @@ def render_peta_kecelakaan(df_kendari):
             f"<b>Pihak Terlibat:</b> {row['Casualties_Count']} orang"
         )
         folium.CircleMarker(
-            location=[row['Latitude'], row['Longitude']],
+            location=list((row['Latitude'], row['Longitude'])),
             radius=6, color=warna, fill=True, fill_color=warna, fill_opacity=0.8,
             popup=folium.Popup(popup_txt, max_width=250),
             tooltip=f"{row['Incident_ID']} - {row['Label_Keparahan']}"
@@ -119,7 +119,7 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
     daftar_rs = list(node_pos_layanan.keys())
     idx_rs_default = daftar_rs.index(rs_rekomendasi) if rs_rekomendasi in daftar_rs else 0
 
-    col_ctrl, col_map = st.columns([1, 1.45], gap="large")
+    col_ctrl, col_map = st.columns(list((1, 1.45)), gap="large")
     with col_ctrl:
         st.markdown("#### A. Rumah Sakit Rujukan (Otomatis Terdekat)")
         pilihan_rs = st.selectbox("Pos / Rumah Sakit Rujukan:", daftar_rs, index=idx_rs_default)
@@ -129,7 +129,7 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
         lon_tujuan = st.number_input("Longitude Kejadian:", value=float(default_lon), format="%.5f")
 
         st.markdown("#### C. Bobot Prioritas Hasil ML")
-        opsi_sev = ['Minor', 'Moderate', 'Severe']
+        opsi_sev = list(('Minor', 'Moderate', 'Severe'))
         idx_sev = opsi_sev.index(default_sev) if default_sev in opsi_sev else 2
         sev_pilih = st.selectbox(
             "Tingkat Keparahan (Acuan Bobot g(n)):",
@@ -155,30 +155,9 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
         total_waktu = nx.astar_path_length(G_kendari, start_node, goal_node, heuristic=heuristik_haversine, weight=biaya_edge)
         total_jarak = sum(min(float(d.get('length', 0.0)) for d in G_kendari.get_edge_data(u, v).values()) for u, v in zip(rute_nodes[:-1], rute_nodes[1:])) / 1000.0
     except Exception:
-        rute_nodes, total_waktu, total_jarak = [], 0.0, 0.0
+        rute_nodes, total_waktu, total_jarak = list(()), 0.0, 0.0
 
-        with col_map:
+    with col_map:
         st.markdown("#### D. Rute Tercepat A* & Estimasi Tiba")
         m1, m2, m3 = st.columns(3)
         m1.markdown(f'<div class="stat-card"><small style="color:#1579E6;font-weight:700;">TOTAL JARAK</small><h3 style="color:#0D3E7C;margin:4px 0;">{total_jarak:.2f} km</h3></div>', unsafe_allow_html=True)
-        m2.markdown(f'<div class="stat-card"><small style="color:#1579E6;font-weight:700;">ESTIMASI WAKTU</small><h3 style="color:#0D3E7C;margin:4px 0;">{total_waktu/60.0:.2f} mnt</h3></div>', unsafe_allow_html=True)
-        m3.markdown(f'<div class="stat-card"><small style="color:#1579E6;font-weight:700;">SIMPUL DILALUI</small><h3 style="color:#0D3E7C;margin:4px 0;">{len(rute_nodes)} titik</h3></div>', unsafe_allow_html=True)
-
-        s = chr(47)
-        g_road = f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=m&x=" + "{x}&y={y}&z={z}"
-        g_hybrid = f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=y&x=" + "{x}&y={y}&z={z}"
-
-        peta_a = folium.Map(location=[lat_tujuan, lon_tujuan], zoom_start=14, tiles=g_road, attr='Google Maps', control_scale=True)
-        folium.TileLayer(tiles=g_hybrid, attr='Google Satellite Hybrid', name='Google Satelit (Hybrid)', overlay=False, control=True).add_to(peta_a)
-
-        if rute_nodes:
-            coords = list(((float(G_kendari.nodes[n]['y']), float(G_kendari.nodes[n]['x'])) for n in rute_nodes))
-            folium.PolyLine(coords, color='#1579E6', weight=6, opacity=0.95, tooltip=f"Rute Darurat A*: {total_jarak:.2f} km").add_to(peta_a)
-
-        info_start = node_pos_layanan[pilihan_rs]
-        folium.Marker(list((info_start['lat'], info_start['lon'])), popup=f"RS RUJUKAN: {pilihan_rs}", tooltip=pilihan_rs, icon=folium.Icon(color='blue', icon='plus-sign')).add_to(peta_a)
-        folium.Marker(list((lat_tujuan, lon_tujuan)), popup=f"LOKASI KEJADIAN: {lokasi_teks}", tooltip="Lokasi Kejadian", icon=folium.Icon(color='red', icon='exclamation-sign')).add_to(peta_a)
-
-        folium.LayerControl().add_to(peta_a)
-        peta_a.fit_bounds(list((list((info_start['lat'], info_start['lon'])), list((lat_tujuan, lon_tujuan)))), padding=(35, 35))
-        st_folium(peta_a, height=430, use_container_width=True)
