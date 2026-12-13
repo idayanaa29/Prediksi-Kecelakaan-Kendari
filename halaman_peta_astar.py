@@ -42,7 +42,7 @@ def render_peta_kecelakaan(df_kendari):
     g_hybrid = f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=y&x=" + "{x}&y={y}&z={z}"
 
     m = folium.Map(location=list((-3.9985, 122.5129)), zoom_start=12, tiles=g_road, attr='Google Maps', control_scale=True)
-    folium.TileLayer(tiles=g_hybrid, attr='Google Satellite Hybrid', name='Google Satelit (Hybrid)', overlay=False, control=True).add_to(m)
+    folium.TileLayer(tiles=g_hybrid, attr='Google Satellite Hybrid', name='Google Satellite Hybrid', overlay=False, control=True).add_to(m)
 
     color_map = {'Ringan': 'green', 'Sedang': 'orange', 'Berat': 'red'}
     for _, row in df_valid.iterrows():
@@ -156,6 +156,7 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
         total_jarak = sum(min(float(d.get('length', 0.0)) for d in G_kendari.get_edge_data(u, v).values()) for u, v in zip(rute_nodes[:-1], rute_nodes[1:])) / 1000.0
     except Exception:
         rute_nodes, total_waktu, total_jarak = list(()), 0.0, 0.0
+
 
         with col_map:
         st.markdown("#### D. Rute Tercepat A* & Estimasi Tiba")
