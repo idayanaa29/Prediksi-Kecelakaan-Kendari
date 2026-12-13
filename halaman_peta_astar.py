@@ -158,7 +158,7 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
         rute_nodes, total_waktu, total_jarak = list(()), 0.0, 0.0
 
 
-        with col_map:
+    with col_map:
         st.markdown("#### D. Rute Tercepat A* & Estimasi Tiba")
         m1, m2, m3 = st.columns(3)
         m1.markdown(f'<div class="stat-card"><small style="color:#1579E6;font-weight:700;">TOTAL JARAK</small><h3 style="color:#0D3E7C;margin:4px 0;">{total_jarak:.2f} km</h3></div>', unsafe_allow_html=True)
