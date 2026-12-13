@@ -157,7 +157,28 @@ def render_simulasi_astar(G_kendari, node_pos_layanan):
     except Exception:
         rute_nodes, total_waktu, total_jarak = [], 0.0, 0.0
 
-    with col_map:
+        with col_map:
         st.markdown("#### D. Rute Tercepat A* & Estimasi Tiba")
         m1, m2, m3 = st.columns(3)
         m1.markdown(f'<div class="stat-card"><small style="color:#1579E6;font-weight:700;">TOTAL JARAK</small><h3 style="color:#0D3E7C;margin:4px 0;">{total_jarak:.2f} km</h3></div>', unsafe_allow_html=True)
+        m2.markdown(f'<div class="stat-card"><small style="color:#1579E6;font-weight:700;">ESTIMASI WAKTU</small><h3 style="color:#0D3E7C;margin:4px 0;">{total_waktu/60.0:.2f} mnt</h3></div>', unsafe_allow_html=True)
+        m3.markdown(f'<div class="stat-card"><small style="color:#1579E6;font-weight:700;">SIMPUL DILALUI</small><h3 style="color:#0D3E7C;margin:4px 0;">{len(rute_nodes)} titik</h3></div>', unsafe_allow_html=True)
+
+        s = chr(47)
+        g_road = f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=m&x=" + "{x}&y={y}&z={z}"
+        g_hybrid = f"https:{s}{s}mt1." + "goo" + f"gle.com{s}vt{s}lyrs=y&x=" + "{x}&y={y}&z={z}"
+
+        peta_a = folium.Map(location=[lat_tujuan, lon_tujuan], zoom_start=14, tiles=g_road, attr='Google Maps', control_scale=True)
+        folium.TileLayer(tiles=g_hybrid, attr='Google Satellite Hybrid', name='Google Satelit (Hybrid)', overlay=False, control=True).add_to(peta_a)
+
+        if rute_nodes:
+            coords = list(((float(G_kendari.nodes[n]['y']), float(G_kendari.nodes[n]['x'])) for n in rute_nodes))
+            folium.PolyLine(coords, color='#1579E6', weight=6, opacity=0.95, tooltip=f"Rute Darurat A*: {total_jarak:.2f} km").add_to(peta_a)
+
+        info_start = node_pos_layanan[pilihan_rs]
+        folium.Marker(list((info_start['lat'], info_start['lon'])), popup=f"RS RUJUKAN: {pilihan_rs}", tooltip=pilihan_rs, icon=folium.Icon(color='blue', icon='plus-sign')).add_to(peta_a)
+        folium.Marker(list((lat_tujuan, lon_tujuan)), popup=f"LOKASI KEJADIAN: {lokasi_teks}", tooltip="Lokasi Kejadian", icon=folium.Icon(color='red', icon='exclamation-sign')).add_to(peta_a)
+
+        folium.LayerControl().add_to(peta_a)
+        peta_a.fit_bounds(list((list((info_start['lat'], info_start['lon'])), list((lat_tujuan, lon_tujuan)))), padding=(35, 35))
+        st_folium(peta_a, height=430, use_container_width=True)
