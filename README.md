@@ -7,7 +7,7 @@ Sistem Prediksi Keparahan Kecelakaan Lalu Lintas & Penentuan Jalur Respons Darur
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org)
 [![OSMnx & NetworkX](https://img.shields.io/badge/OSMnx%20%26%20NetworkX-Graph-4C8EDA)](https://osmnx.readthedocs.io)
 
-Aplikasi web interaktif berbasis kecerdasan buatan yang mengintegrasikan klasifikasi tingkat keparahan kecelakaan lalu lintas menggunakan algoritma Decision Tree dan Random Forest dengan pencarian jalur respons darurat tercepat berbasis graf menggunakan algoritma A-Star (\(A^{*}\)) pada jaringan jalan Kota Kendari.
+Aplikasi web interaktif berbasis kecerdasan buatan yang mengintegrasikan klasifikasi tingkat keparahan kecelakaan lalu lintas menggunakan algoritma Decision Tree dan Random Forest dengan pencarian jalur respons darurat tercepat berbasis graf menggunakan algoritma A-Star (\(A*) pada jaringan jalan Kota Kendari.
 
 
 ## Latar Belakang & Tujuan Penelitian
@@ -17,7 +17,7 @@ Pertumbuhan volume kendaraan meningkatkan potensi insiden kecelakaan lalu lintas
 Tujuan Utama Sistem:
 1. Mengklasifikasikan tingkat keparahan kecelakaan lalu lintas (Ringan/Minor, Sedang/Moderate, dan Berat/Severe) berdasarkan karakteristik spasial, temporal, dan kondisi kejadian.
 2. Membandingkan kinerja empiris algoritma Decision Tree dan Random Forest melalui skema adaptasi domain lokal Kota Kendari.
-3. Mengintegrasikan keluaran tingkat keparahan model terbaik ke dalam fungsi biaya jalan algoritma A-Star (\(A^{*}\)) untuk merekomendasikan rumah sakit rujukan dan lintasan evakuasi darurat tercepat.
+3. Mengintegrasikan keluaran tingkat keparahan model terbaik ke dalam fungsi biaya jalan algoritma A-Star (A*) untuk merekomendasikan rumah sakit rujukan dan lintasan evakuasi darurat tercepat.
 
 Kontribusi terhadap Sustainable Development Goals (SDGs)
 • SDG 3 (Target 3.6): Menekan angka kematian dan cedera akibat kecelakaan lalu lintas jalan raya melalui estimasi cepat tingkat keparahan dan navigasi medis darurat.
@@ -54,8 +54,7 @@ Random Forest
 	Sesudah Tuning (Model Utama)	80% Gabungan (5.723) : 20% Kendari (181)	81,77%	83,45%	81,77%	82,24%
 
 
-#
-Integrasi Graf Jalan Kota Kendari & Algoritma A*
+# Integrasi Graf Jalan Kota Kendari & Algoritma A*
 
 • Pemodelan Jaringan Jalan (OSMnx & NetworkX): graf berarah jalan raya Kota Kendari dan sekitarnya (radius 15 km) terdiri atas 15.813 simpul persimpangan (nodes) dan 36.687 ruas jalan (edges).
 • Rumah Sakit Rujukan Terpetakan:
